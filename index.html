@@ -33,7 +33,7 @@ button,input,textarea{font:inherit;color:inherit}
 <header class="nav">
   <button class="brand" data-go="home"><span class="b1">ท้าย</span><span class="b2">แว้น</span><span class="b3">หมวย</span></button>
   <div class="tabs"><button class="tab tabhome" data-go="home">Home</button><button class="tab" data-go="details">รายละเอียด</button>
-  <button class="tab" data-go="giveaway">Give Away</button>
+  <button class="tab" data-go="giveaway">Donation Gifts</button>
   <button class="tab" data-go="donate">ช่องทาง Donate</button>
   <button class="tab" data-go="history">ประวัติการโดเนท</button></div>
   <div class="total"><span class="live"><i></i>Real time</span><small>ยอด</small><b id="total">0</b><span>บ.</span></div>
@@ -158,8 +158,8 @@ main{flex:1;display:flex;flex-direction:column}
 </style>
 <section class="view" id="v-giveaway">
   <div class="page">
-    <h2>Give Away</h2>
-    <p class="note" style="margin:0 0 16px">DONATION GIFTS: โดเนทตามยอด รับของที่ระลึกตามการ์ด (รูปของเป็นตัวอย่าง)</p>
+    <h2>Donation Gifts</h2>
+    <p class="note" style="margin:0 0 16px">โดเนทตามยอด รับของที่ระลึกตามการ์ด (รูปของเป็นตัวอย่าง)</p>
     <div class="gwrap">
       <div class="ghead">DONATION GIFTS</div>
       <div class="grow">
@@ -220,14 +220,14 @@ main{flex:1;display:flex;flex-direction:column}
     <div class="dgrid">
       <div class="panel">
         <h3>Donate</h3>
-        <div class="qr">QR</div>
+        <div class="qr"><img src="qr.png" alt="QR Code สำหรับโดเนท"></div>
         <p class="note" style="text-align:center">สแกนโอน แล้วกรอกข้อมูลและแนบสลิปทางขวา</p>
       </div>
       <form class="panel" id="form" novalidate>
         <h3>กรอกข้อมูล</h3>
         <label for="f-name">ชื่อ</label>
         <input id="f-name" type="text" autocomplete="name">
-        <label for="f-addr">ที่อยู่ (สำหรับส่งของ Give Away)</label>
+        <label for="f-addr">ที่อยู่ (สำหรับส่งของ Donation Gifts)</label>
         <textarea id="f-addr" rows="2"></textarea>
         <label for="f-amt">จำนวนเงินที่โอน (บาท)</label>
         <input id="f-amt" type="number" min="1" step="1" inputmode="numeric" placeholder="เช่น 300">
@@ -568,6 +568,9 @@ html body #v-home .lbhome.moved .lb{grid-template-rows:repeat(7,40px)}
 html body .madd button{flex:1;border:3px solid var(--ink);background:var(--yellow);border-radius:10px;padding:6px 0;font:800 .95rem 'Kanit','Prompt',sans-serif;box-shadow:2px 2px 0 var(--ink);cursor:pointer}
 html body .madd select{flex:1 1 100%;order:5;min-width:0;border:2px solid var(--ink);border-radius:8px;padding:6px;background:#fff;color:#14161a;font:600 .85rem 'Prompt',sans-serif}
 html body .madd #callGo{flex:1 1 100%;order:6;background:var(--pink);color:#fff;font-weight:800}
+/* QR Code จริง */
+html body .qr{padding:0;overflow:hidden;background:#000;line-height:0}
+html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
 /* ---------- แท็บด้านบน: จอแคบกว่า 700px เป็น Hamburger ---------- */
 .tabs{display:contents}
 .burger{display:none;width:42px;height:38px;border:3px solid var(--ink);border-radius:10px;background:var(--yellow);box-shadow:3px 3px 0 var(--ink);cursor:pointer;padding:0;place-content:center;gap:5px;flex:none}
@@ -1300,7 +1303,7 @@ html body .madd #callGo{flex:1 1 100%;order:6;background:var(--pink);color:#fff;
   var amt=$('#f-amt'), reward=$('#reward'), slip=$('#f-slip'), prev=$('#prev'), dropTxt=$('#dropTxt'), err=$('#err');
   function updReward(){
     var v=+amt.value;
-    reward.textContent = v>=500 ? 'ได้รับ Give Away การ์ด 500 ฿' : v>=300 ? 'ได้รับ Give Away การ์ด 300 ฿' : '';
+    reward.textContent = v>=500 ? 'ได้รับ Donation Gifts การ์ด 500 ฿' : v>=300 ? 'ได้รับ Donation Gifts การ์ด 300 ฿' : '';
   }
   amt.addEventListener('input',updReward);
   $$('[data-fill]').forEach(function(b){b.addEventListener('click',function(){amt.value=b.dataset.fill;updReward()})});
