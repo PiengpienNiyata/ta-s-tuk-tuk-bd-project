@@ -32,7 +32,7 @@ button,input,textarea{font:inherit;color:inherit}
 </style>
 <header class="nav">
   <button class="brand" data-go="home"><span class="b1">ท้าย</span><span class="b2">แว้น</span><span class="b3">หมวย</span></button>
-  <div class="tabs"><button class="tab" data-go="details">รายละเอียด</button>
+  <div class="tabs"><button class="tab tabhome" data-go="home">Home</button><button class="tab" data-go="details">รายละเอียด</button>
   <button class="tab" data-go="giveaway">Give Away</button>
   <button class="tab" data-go="donate">ช่องทาง Donate</button>
   <button class="tab" data-go="history">ประวัติการโดเนท</button></div>
@@ -46,7 +46,8 @@ main{flex:1;display:flex;flex-direction:column}
 .view.on{display:flex;flex-direction:column}
 .hero{position:relative;flex:1;min-height:260px;overflow:hidden;background:#d9ecf7}
 /* MOCK: แผ่น PNG ยาว = ไล่เฉดดำ 100% → 0% เพื่อให้เห็นรอยต่อของลูป */
-.strip{position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,1),rgba(0,0,0,0)),linear-gradient(#58c6ff 0 55%,#ffd84d 55% 100%);background-size:1600px 100%,1600px 100%;background-repeat:repeat-x;background-position:var(--bgx,0px) 0,var(--bgx,0px) 0}
+.strip{position:absolute;inset:0 0 var(--rh,0px) 0;background-image:url(BG1.jpg),url(BG2.jpg),url(BG3.jpg),url(BG4.jpg),url(BG5.jpg),url(BG1.jpg),url(BG2.jpg);background-size:auto 100%;background-repeat:no-repeat;background-position:var(--bgx,0px) 0,calc(var(--bgx,0px) + var(--tw,1600px) * 1) 0,calc(var(--bgx,0px) + var(--tw,1600px) * 2) 0,calc(var(--bgx,0px) + var(--tw,1600px) * 3) 0,calc(var(--bgx,0px) + var(--tw,1600px) * 4) 0,calc(var(--bgx,0px) + var(--tw,1600px) * 5) 0,calc(var(--bgx,0px) + var(--tw,1600px) * 6) 0}
+/* พื้นหลัง 5 ภาพ BG1–BG5 (เช้า → บ่าย → เย็น → โพล้เพล้ → กลางคืน) ต่อกันยาว 8000px แล้ววนลูป */
 .mockTag{position:absolute;left:12px;top:10px;font-size:.7rem;background:rgba(255,255,255,.85);padding:3px 8px;border-radius:6px;z-index:5}
 .headline{position:absolute;right:5%;top:12%;z-index:6;text-align:right;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.55)}
 .headline h1{font-size:clamp(1.4rem,3.4vw,2.4rem);font-weight:700}
@@ -97,16 +98,15 @@ main{flex:1;display:flex;flex-direction:column}
 <section class="view on" id="v-home">
   <div class="hero">
     <div class="strip"></div>
-    <span class="mockTag">MOCK: พื้นหลังลูป (gradient ดำ 100%→0% ทุก 1600px)</span>
     <div class="headline">
       <h1>ขณะนี้ มีตุ๊กๆ</h1>
       <div><span class="count" id="carCount">0</span> <span style="font-size:1.6rem;font-weight:600">คัน</span></div>
       <span class="rate">เพิ่มทุก 1,500 บาท</span>
     </div>
     <div class="tlight" id="tlight"><i class="r"></i><i class="g"></i><span id="tlTxt">ไฟแดงในอีก 60 วิ</span></div>
-    <div class="demo">เพิ่มรถ: <button data-add="1500">+1</button><button data-add="7500">+5</button><button data-add="15000">+10</button><button id="refreshCars">รีเฟรชรถ</button><button id="summonTruck" class="hid">อัญเชิญรถบรรทุก</button><button id="redNow" class="hid">เจอไฟแดง</button><button id="callDog" class="hid">หมาโผล่ (ขับหลบ)</button><select id="callSel" aria-label="เลือกสิ่งที่จะเรียก"><option value="dog">หมาโผล่ (ขับหลบ)</option><option value="red">เจอไฟแดง</option><option value="truck">รถบรรทุก</option><option value="p1">เครื่องบิน อันดับ 1</option><option value="p2">เครื่องบิน อันดับ 2</option><option value="p3">เครื่องบิน อันดับ 3</option><option value="pall">เครื่องบิน อันดับ 1 → 2 → 3 ต่อกัน</option></select><button id="callGo">เรียก</button><span id="inScene" style="border:1.5px solid var(--ink);border-radius:6px;padding:3px 10px;font-weight:600;background:#fff">รถในฉาก 0 / 0 คัน</span></div>
+    <div class="demo">เพิ่มรถ: <button data-add="1500">+1</button><button data-add="7500">+5</button><button data-add="15000">+10</button><button id="refreshCars">รีเฟรชรถ</button><button id="summonTruck" class="hid">อัญเชิญรถบรรทุก</button><button id="redNow" class="hid">เจอไฟแดง</button><button id="callDog" class="hid">หมาโผล่ (ขับหลบ)</button><select id="callSel" aria-label="เลือกสิ่งที่จะเรียก"><option value="dog">หมาโผล่ (ขับหลบ)</option><option value="red">เจอไฟแดง</option><option value="truck">รถบรรทุก</option><option value="refresh">รีเฟรชรถ</option><option value="p1">เครื่องบิน อันดับ 1</option><option value="p2">เครื่องบิน อันดับ 2</option><option value="p3">เครื่องบิน อันดับ 3</option><option value="pall">เครื่องบิน อันดับ 1 → 2 → 3 ต่อกัน</option></select><button id="callGo">เรียก</button><span id="inScene" style="border:1.5px solid var(--ink);border-radius:6px;padding:3px 10px;font-weight:600;background:#fff">รถในฉาก 0 / 0 คัน</span></div>
     <div class="road"><aside class="lbhome">
-      <h4>Top Donate 10 อันดับ <small>Mock: ข้อมูลตัวอย่าง</small></h4>
+      <h4>Top Donate 7 อันดับ <small>Mock: ข้อมูลตัวอย่าง</small></h4>
       <ol class="lb">
         <li class="top" style="--c:#8cff3f;--w:100%"><span class="rk">1</span><span class="nm">จุย</span><span class="am">12,800 ฿</span></li>
         <li class="top" style="--c:#ff4fb8;--w:75%"><span class="rk">2</span><span class="nm">คุกกี้</span><span class="am">9,600 ฿</span></li>
@@ -115,9 +115,6 @@ main{flex:1;display:flex;flex-direction:column}
         <li style="--c:#ff4fb8;--w:12%"><span class="rk">5</span><span class="nm">Mint Mint</span><span class="am">1,500 ฿</span></li>
         <li style="--c:#3db8ff;--w:9%"><span class="rk">6</span><span class="nm">ลุงแว้น</span><span class="am">1,200 ฿</span></li>
         <li style="--c:#ff4fb8;--w:7%"><span class="rk">7</span><span class="nm">Bangkok Tuk</span><span class="am">900 ฿</span></li>
-        <li style="--c:#3db8ff;--w:5%"><span class="rk">8</span><span class="nm">ป้าเจน</span><span class="am">700 ฿</span></li>
-        <li style="--c:#ff4fb8;--w:4%"><span class="rk">9</span><span class="nm">Beam_7</span><span class="am">500 ฿</span></li>
-        <li style="--c:#3db8ff;--w:2%"><span class="rk">10</span><span class="nm">แมวส้ม</span><span class="am">300 ฿</span></li>
       </ol>
     </aside><div class="zebra" id="zebra"></div><div class="lanes" id="lanes"></div></div>
   </div>
@@ -163,30 +160,33 @@ main{flex:1;display:flex;flex-direction:column}
   <div class="page">
     <h2>Give Away</h2>
     <p class="note" style="margin:0 0 16px">DONATION GIFTS: โดเนทตามยอด รับของที่ระลึกตามการ์ด (รูปของเป็นตัวอย่าง)</p>
-    <div class="cards">
-      <article class="gcard pinkc">
-        <div class="price"><b>3</b><b>0</b><b>0</b><em>บาท</em></div>
-        <div class="gbody">
-          <h3>Ta's Photocard + Sticker</h3>
-          <div class="gitems">
-            <div class="photo">Photocard</div>
-            <div class="stk">ท้ายแว้นหมวย</div>
+    <div class="gwrap">
+      <div class="ghead">DONATION GIFTS</div>
+      <div class="grow">
+        <article class="gc">
+          <div class="gp pk"><span class="gn"><b>3</b><b>0</b><b>0</b></span><em>บาท</em></div>
+          <div class="gb">
+            <h3>Ta's Photocard<br>+ Sticker Pack</h3>
+            <div class="gi">
+              <i class="o-photo"></i>
+              <i class="o-pack"></i>
+            </div>
+            <button class="cta" data-pick="300">โดเนท 300 ฿</button>
           </div>
-          <button class="cta" data-pick="300">โดเนท 300 ฿</button>
-        </div>
-      </article>
-      <article class="gcard cyanc">
-        <div class="price"><b>5</b><b>0</b><b>0</b><em>บาท</em></div>
-        <div class="gbody">
-          <h3>Ta's Photocard + Sticker<br>+ P'Chen Keychain</h3>
-          <div class="gitems">
-            <div class="photo">Photocard</div>
-            <div class="stk">ท้ายแว้นหมวย</div>
-            <div class="key"><i></i><b></b></div>
+        </article>
+        <article class="gc">
+          <div class="gp cy"><span class="gn"><b>5</b><b>0</b><b>0</b></span><em>บาท</em></div>
+          <div class="gb">
+            <h3>Ta's Photocard + Sticker Pack<br>+ P'Chen Keychain</h3>
+            <div class="gi">
+              <i class="o-pack back"></i>
+              <i class="o-photo front"></i>
+              <i class="o-key"><s></s><u></u></i>
+            </div>
+            <button class="cta" data-pick="500">โดเนท 500 ฿</button>
           </div>
-          <button class="cta" data-pick="500">โดเนท 500 ฿</button>
-        </div>
-      </article>
+        </article>
+      </div>
     </div>
   </div>
 </section>
@@ -458,6 +458,116 @@ main,.view{min-height:0}
 </style>
 <style>
 @supports(height:100dvh){body{min-height:100dvh}}
+/* ---------- เลขอันดับ: ติดมุมซ้ายบนของแต่ละแถว (ล้นออกนอกกรอบเล็กน้อย) ---------- */
+.lbhome .lb li{position:relative;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:none!important;padding:0 10px 0 26px!important}
+.lbhome .lb li .rk{position:absolute!important;left:calc(100cqh*-.16);top:calc(100cqh*-.2);width:calc(100cqh*.62)!important;height:calc(100cqh*.62)!important;min-width:20px;min-height:20px;font-size:max(10px,calc(100cqh*.3))!important;z-index:2;border:2px solid #14161a;box-shadow:1px 1px 0 #14161a}
+.lbhome .lb li:nth-child(1) .rk{width:calc(100cqh*.7)!important;height:calc(100cqh*.7)!important;font-size:max(12px,calc(100cqh*.36))!important}
+.lbhome .lb li:nth-child(1){padding-left:34px!important}
+.lbhome .lb li .nm{grid-row:auto!important;grid-column:1}
+.lbhome .lb li .am{grid-row:auto!important;grid-column:2}
+@media (max-width:1000px){
+.lbhome .lb li:nth-child(n+2){grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;padding:0 8px 0 24px!important}
+.lbhome .lb li:nth-child(n+2) .nm{grid-row:1!important;grid-column:1}
+.lbhome .lb li:nth-child(n+2) .am{grid-row:2!important;grid-column:1}
+.lbhome .lb li:nth-child(1){grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:none!important;padding:0 10px 0 34px!important}
+.lbhome .lb li:nth-child(1) .nm,.lbhome .lb li:nth-child(1) .am{grid-row:auto!important}
+.lbhome .lb li:nth-child(1) .am{grid-column:2}
+}
+.lbhome .lb{padding:6px 0 0 6px}
+.tab.tabhome{display:none}
+@media (max-width:699px){.tab.tabhome{display:block}}
+/* ---------- Give Away: ตามโปสเตอร์ DONATION GIFTS ---------- */
+.gwrap{border:4px solid var(--red);border-radius:20px;background:#fff;overflow:hidden;max-width:1000px;width:100%;margin:6px auto 0;box-shadow:6px 6px 0 var(--orange);flex:none}
+.ghead{background:#ffd84d;border-bottom:4px solid var(--red);text-align:center;font:900 italic clamp(1.6rem,5vw,2.8rem)/1.15 'Kanit','Prompt',sans-serif;color:#1d4fd8;padding:6px 10px;letter-spacing:.5px;text-shadow:2px 2px 0 #fff}
+.grow{display:grid;grid-template-columns:1fr 1fr}
+.gc{display:flex;min-width:0}
+.gc+.gc{border-left:4px solid var(--red)}
+.gp{flex:0 0 clamp(54px,9vw,84px);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:8px 0 6px;border-right:4px solid var(--red)}
+.gp.pk{background:#ff5cbf}.gp.cy{background:#45c3ee}
+.gn{display:flex;flex-direction:column;align-items:center;gap:2px}
+.gn b{font:400 clamp(1.7rem,4.4vw,2.6rem)/.95 'Bungee',sans-serif;color:#fff;-webkit-text-stroke:2px #8a1010;paint-order:stroke fill;text-shadow:2px 2px 0 rgba(0,0,0,.25)}
+.gp em{font:800 clamp(1rem,2.4vw,1.5rem)/1 'Mitr','Kanit',sans-serif;font-style:normal;color:#8cff3f;-webkit-text-stroke:2px #14161a;paint-order:stroke fill}
+.gb{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;padding:10px 8px 10px;gap:8px}
+.gb h3{font:700 clamp(.78rem,1.7vw,1.05rem)/1.25 'Times New Roman',Times,serif;color:#1a1a8c;text-align:center}
+.gi{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;min-height:clamp(86px,16vw,130px);width:100%}
+.o-photo,.o-pack,.o-key{display:block;position:relative}
+.o-photo{width:clamp(40px,8vw,64px);height:clamp(58px,11.5vw,92px);background:#f9cd1b;border:3px solid #c0151f;border-radius:8px}
+.o-pack{width:clamp(62px,12vw,96px);height:clamp(44px,8.5vw,68px);background:#fff;border:3px solid #c0151f;border-radius:6px;overflow:hidden}
+.o-pack::before{content:"";position:absolute;left:0;right:0;top:0;height:34%;background:#f9cd1b;border-bottom:3px solid #c0151f}
+.o-key{width:clamp(36px,7vw,56px);aspect-ratio:1/1.8}
+.o-key s{position:absolute;left:50%;top:0;width:36%;height:54%;transform:translateX(-50%);border:3px solid #6a8fd6;border-radius:40% 40% 50% 50%;background:#d7e4ff;text-decoration:none}
+.o-key u{position:absolute;left:0;right:0;bottom:0;aspect-ratio:1;border-radius:50%;background:#f9cd1b;border:3px solid #c0151f;text-decoration:none}
+.gi .back{margin-right:-34px}
+.gi .front{z-index:1;margin-left:-6px;margin-right:6px}
+.gc .cta{margin:0;width:auto;padding:6px 18px;font:800 .9rem 'Kanit','Prompt',sans-serif;border:3px solid #14161a;border-radius:10px;background:var(--pink);color:#fff;box-shadow:3px 3px 0 #14161a;cursor:pointer}.gc .cta:hover{background:var(--red)}
+@media (max-width:699px){
+.grow{grid-template-columns:1fr}
+.gc+.gc{border-left:0;border-top:4px solid var(--red)}
+.gp{flex-basis:58px}
+.gn b{font-size:1.7rem}
+.gi{min-height:96px}
+}
+/* ---------- Top Donate v3: ตัวอักษรสมดุล ขนาดเท่ากันในแต่ละระดับ จัดกึ่งกลาง เลขอันดับติดมุม ---------- */
+html .lbhome .lb{gap:8px;padding:8px 0 0 8px}
+html .lbhome .lb li{display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:0;padding:0 8px 0 18px!important;border:2px solid #14161a;border-radius:10px;box-shadow:2px 2px 0 #14161a;container-type:normal;overflow:visible;grid-template-columns:none!important;grid-template-rows:none!important;min-width:0}
+html .lbhome .lb li::before{border-radius:8px}
+html .lbhome .lb li .nm,html .lbhome .lb li .am{grid-row:auto!important;grid-column:auto!important;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.15;color:#14161a}
+html .lbhome .lb li .nm{font-family:'Mitr','Prompt',sans-serif;font-weight:700}
+html .lbhome .lb li .am{font-family:'Russo One','Prompt',sans-serif;font-weight:400;opacity:.85}
+html .lbhome .lb li .rk{position:absolute!important;left:-9px;top:-9px;width:24px!important;height:24px!important;min-width:0;min-height:0;font-size:12px!important;border:2px solid #14161a;box-shadow:1px 1px 0 #14161a;z-index:2}
+/* อันดับ 1-3: ชื่อกับยอดอยู่บรรทัดเดียวกัน กึ่งกลาง */
+html .lbhome .lb li:nth-child(-n+3){flex-direction:row;justify-content:center;gap:12px}
+html .lbhome .lb li:nth-child(1) .nm{font-size:clamp(18px,1.5vw,24px)!important}
+html .lbhome .lb li:nth-child(1) .am{font-size:clamp(16px,1.3vw,21px)!important}
+html .lbhome .lb li:nth-child(1) .rk{width:28px!important;height:28px!important;font-size:14px!important}
+html .lbhome .lb li:nth-child(2) .nm,html .lbhome .lb li:nth-child(3) .nm{font-size:clamp(15px,1.2vw,19px)!important}
+html .lbhome .lb li:nth-child(2) .am,html .lbhome .lb li:nth-child(3) .am{font-size:clamp(13px,1vw,16px)!important}
+/* อันดับ 4-10: ชื่อบน ยอดล่าง ขนาดเดียวกันทุกช่อง */
+html .lbhome .lb li:nth-child(n+4) .nm{font-size:clamp(12px,.95vw,15px)!important}
+html .lbhome .lb li:nth-child(n+4) .am{font-size:clamp(11px,.8vw,13px)!important}
+@media (max-width:699px){
+html .lbhome .lb li:nth-child(n+7){grid-column:span 6}
+html #v-home .lbhome.moved .lb{grid-template-rows:repeat(5,46px)}
+html .lbhome .lb li:nth-child(1) .nm{font-size:20px!important}
+html .lbhome .lb li:nth-child(1) .am{font-size:17px!important}
+html .lbhome .lb li:nth-child(2) .nm,html .lbhome .lb li:nth-child(3) .nm{font-size:16px!important}
+html .lbhome .lb li:nth-child(2) .am,html .lbhome .lb li:nth-child(3) .am{font-size:13px!important}
+html .lbhome .lb li:nth-child(n+4) .nm{font-size:13px!important}
+html .lbhome .lb li:nth-child(n+4) .am{font-size:11px!important}
+html .lbhome .lb li:nth-child(2),html .lbhome .lb li:nth-child(3){gap:8px}
+}
+@media (min-width:700px) and (max-width:1000px){
+html .lbhome .lb li:nth-child(n+4) .nm{font-size:12px!important}
+html .lbhome .lb li:nth-child(n+4) .am{font-size:10.5px!important}
+html .lbhome .lb li:nth-child(1) .nm{font-size:18px!important}
+html .lbhome .lb li:nth-child(2) .nm,html .lbhome .lb li:nth-child(3) .nm{font-size:14px!important}
+}
+/* ---------- v4: Top Donate เรียงลงล่างชิดซ้าย อยู่ซ้ายของฉาก / แถบเพิ่มรถไว้กลางฉาก ---------- */
+html body .demo{display:none!important}
+html body .madd{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font:600 .8rem 'Prompt',sans-serif}
+html body .hero>.madd{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:min(320px,30%);min-width:230px;margin:0;z-index:7;background:rgba(255,255,255,.93);border:3px solid var(--ink);border-radius:12px;padding:8px;box-shadow:3px 3px 0 var(--ink)}
+html body .hero>.madd button{padding:5px 0;font-size:.9rem}
+html body .hero>.madd select{padding:5px 6px;font-size:.8rem;border-width:2px;border-radius:8px}
+html body .hero>.madd #callGo{padding:6px 0;font-size:.9rem}
+@media (max-height:500px){
+html body .hero>.madd{width:min(600px,56%);top:8px;padding:6px}
+html body .hero>.madd select{flex:1 1 120px;order:0}
+html body .hero>.madd #callGo{flex:0 0 76px;order:0}
+}
+html body .lbhome:not(.moved){left:12px!important;width:clamp(190px,17vw,250px)!important;min-width:0}
+html body .lbhome{padding:10px}
+html body .lbhome h4{font-size:.95rem;margin-bottom:6px;white-space:nowrap}
+html body .lbhome h4 small{display:none}
+html body .lbhome .lb{display:grid;grid-template-columns:1fr;grid-template-rows:repeat(7,minmax(0,1fr));gap:3px;padding:0}
+html body .lbhome .lb li:nth-child(n){grid-column:1/-1!important;flex-direction:row;justify-content:flex-start;text-align:left;gap:8px;padding:0 8px 0 4px!important;border-radius:8px;min-height:0;box-shadow:1px 1px 0 #14161a}
+html body .lbhome .lb li .rk{position:static!important;flex:none;width:18px!important;height:18px!important;font-size:11px!important}
+html body .lbhome .lb li .nm,html body .lbhome .lb li:nth-child(n) .nm{flex:1;min-width:0;text-align:left;font-size:14px!important}
+html body .lbhome .lb li .am,html body .lbhome .lb li:nth-child(n) .am{flex:none;font-size:12px!important}
+html body .lbhome .lb li:nth-child(n) .rk{width:18px!important;height:18px!important;font-size:11px!important}
+html body #v-home .lbhome.moved .lb{grid-template-rows:repeat(7,40px)}
+html body .madd button{flex:1;border:3px solid var(--ink);background:var(--yellow);border-radius:10px;padding:6px 0;font:800 .95rem 'Kanit','Prompt',sans-serif;box-shadow:2px 2px 0 var(--ink);cursor:pointer}
+html body .madd select{flex:1 1 100%;order:5;min-width:0;border:2px solid var(--ink);border-radius:8px;padding:6px;background:#fff;color:#14161a;font:600 .85rem 'Prompt',sans-serif}
+html body .madd #callGo{flex:1 1 100%;order:6;background:var(--pink);color:#fff;font-weight:800}
 /* ---------- แท็บด้านบน: จอแคบกว่า 700px เป็น Hamburger ---------- */
 .tabs{display:contents}
 .burger{display:none;width:42px;height:38px;border:3px solid var(--ink);border-radius:10px;background:var(--yellow);box-shadow:3px 3px 0 var(--ink);cursor:pointer;padding:0;place-content:center;gap:5px;flex:none}
@@ -640,7 +750,7 @@ main,.view{min-height:0}
      รถสองคันอยู่ซ้อนแนวตั้งได้ก็ต่อเมื่อห่างกันพอ (ประมาณ 3-4 path) นอกนั้นต้องเหลื่อมกันทางซ้าย-ขวา
      การแซง: คันที่แซงลง path ล่าง คันที่ถูกแซงหลบขึ้น path บน (ถ้าคันที่แซงอยู่ล่างสุดแล้ว คันที่ถูกแซงขึ้นแทน) แล้วพุ่งผ่าน
      ขนาดรถเต็ม = กว้าง 290 สูง 185 + ล้อ 9 (ตรงกับ .car ใน CSS ที่คูณด้วย var(--s)) */
-  var lanesEl=$('#lanes'), heroEl=$('.hero'), GX=-14, GY=8, NP=20, MINX=12, FRAC=.4, MAXCARS=Infinity, ROADH=374, NEED=0;
+  var lanesEl=$('#lanes'), heroEl=$('.hero'), GX=-14, GY=8, NP=20, MINR=0, MINX=12, FRAC=.4, MAXCARS=Infinity, ROADH=374, NEED=0;
   var RH0=0, S=0, SW=290, CH=194, EXT=112, ROWH=58;     /* ขนาดจริงของรถ/ระยะ path คำนวณใหม่ใน layout() ตามความกว้างจอ */
   var colors=['#ff4fb8','#3db8ff','#ff6a1a','#2fb344','#d6201f'];
   var cars=[], simReady=false, WW=0;
@@ -654,8 +764,9 @@ main,.view{min-height:0}
     if(ns===S && np===NP && ROADH===RH0) return; RH0=ROADH;
     var oS=S,oR=ROWH,oN=NP; S=ns; NP=np; SW=290*S; CH=194*S; EXT=112*S; ROWH=(ROADH+EXT-CH)/(NP-1); CH=ROWH-GY-1;   /* ชนกันเฉพาะรถที่อยู่ path เดียวกัน (ขอบล่าง X,Y เดียวกัน) ต่าง path ซ้อนกันได้ */
     heroEl.style.setProperty('--s',S);
+    updMinr();
     lanesEl.style.top=(-EXT)+'px';                                   /* path บนสุดยื่นขึ้นไปเหนือขอบถนน path ล่างสุดชิดล่างถนน */
-    if(oS>0) cars.forEach(function(c){ c.x*=S/oS; if(oN!==NP) c.r=Math.round(c.r*(NP-1)/(oN-1)); c.y=c.r*ROWH; });  /* เปลี่ยนขนาดจอ -> ให้รถเข้าฉากใหม่ */
+    if(oS>0) cars.forEach(function(c){ c.x*=S/oS; if(oN!==NP) c.r=Math.max(MINR,Math.round(c.r*(NP-1)/(oN-1))); c.y=c.r*ROWH; });  /* เปลี่ยนขนาดจอ -> ให้รถเข้าฉากใหม่ */
   }
   function capFor(W,s){ var cols=Math.floor((W*FRAC-MINX+GX)/(290*s+GX)), rows=Math.floor((ROADH+112*s+GY)/(194*s+GY)); return Math.max(1,cols)*Math.max(1,rows); }
   function xmax(W){ return Math.max(MINX+20,W*FRAC-SW); }                          /* ขอบขวาของรถไม่เกิน 60% ของภาพ */
@@ -667,9 +778,11 @@ main,.view{min-height:0}
       return o!==c && !o.wait && x<o.x+SW+mx && o.x<x+SW+mx && y<o.y+CH+GY && o.y<y+CH+GY;
     });
   }
+  /* path บนสุดที่ใกล้กล่อง Top Donate ที่สุด: ตัดออก ไม่ให้รถยื่นขึ้นไปทับกล่อง (เว้น gap ~26px เหนือถนน) */
+  function updMinr(){ var m=0;   /* คืน path บนสุดทั้งหมดแล้ว (กล่อง Top Donate หนีหัวรถแทน) */ if(m!==MINR){ MINR=m; cars.forEach(function(c){ if(!c.dog&&c.r<MINR){ c.r=MINR; c.y=c.r*ROWH; } }); } }
   function freePaths(c){
     var used={}; cars.forEach(function(o){ if(o!==c&&!o.wait) used[o.r]=1; });
-    var out=[]; for(var r=0;r<NP;r++) if(!used[r]) out.push(r);
+    var out=[]; for(var r=MINR;r<NP;r++) if(!used[r]) out.push(r);
     return out;
   }
   function ensureCars(n){
@@ -690,7 +803,7 @@ main,.view{min-height:0}
   }
   /* ปล่อยรถเข้าจากขอบซ้ายนอกจอแล้วให้ขับเลื่อนเข้ามา: ต้องเป็น path ที่ว่าง และตรงนั้นไม่มีรถอยู่ (เว้นกว้างกว่าปกติ) */
   function trySpawn(c){
-    var ps=[]; for(var q=0;q<NP;q++) ps.push(q); shuffle(ps);
+    var ps=[]; for(var q=MINR;q<NP;q++) ps.push(q); shuffle(ps);
     for(var k=0;k<ps.length;k++){
       var x=-SW-4, y=ps[k]*ROWH;
       if(!hitsAt(c,x,y,GX+6)){
@@ -741,7 +854,7 @@ main,.view{min-height:0}
     var rA=Math.round(c.y/ROWH), rB=Math.round(B.y/ROWH), K=Math.ceil((CH+GY+1)/ROWH), d=K-(rA-rB), a=0, b=0;
     if(d>0){ a=Math.min(d,NP-1-rA); b=d-a; }
     var rA2=rA+a, rB2=rB-b;
-    if(rB2<0||rA2-rB2<K) return null;
+    if(rB2<MINR||rA2-rB2<K) return null;
     var yA=rA2*ROWH, yB=rB2*ROWH;
     if(regionHit(c.x,c.x+SW,Math.min(c.y,yA),Math.max(c.y,yA)+CH,c,B)) return null;
     if(regionHit(c.x,Math.max(c.x,B.x+60)+SW,yA,yA+CH,c,B)) return null;
@@ -751,7 +864,7 @@ main,.view{min-height:0}
   /* ไฟแดง: รถต่อแถวชิดกัน คอลัมน์ละ 3 คัน (บน/กลาง/ล่าง) ไล่จากเส้นหยุดไปทางซ้าย */
   function buildQ(W){
     if(!(apT>0||redT>0)){ cars.forEach(function(c){ c.qx=undefined; }); return; }
-    var xm=xmax(W), rows=[0,Math.round((NP-1)/2),NP-1];
+    var xm=xmax(W), rows=[MINR,Math.round((NP-1+MINR)/2),NP-1];
     var L=cars.filter(function(c){ return !c.dog&&!c.wait&&!c.fly&&c.in&&!c.by&&c.state==='cruise'; }).sort(function(a,b){ return b.x-a.x; });
     L.forEach(function(c,i){ c.qx=xm-Math.floor(i/3)*(SW+4); c.qr=rows[i%3]; });
   }
@@ -778,7 +891,7 @@ main,.view{min-height:0}
     }
     
     if(c.in&&dogO&&(dogBad(c,c.r)||dogBad(c,c.y/ROWH))){ release(c); c.by=null; want=0;
-       var bestR=-1,bestD=1e9; for(var rr=0;rr<NP;rr++){ if(dogBad(c,rr)||hitsAt(c,c.x,rr*ROWH)) continue; var dd=Math.abs(rr*ROWH-c.y); if(dd<bestD){bestD=dd;bestR=rr;} }
+       var bestR=-1,bestD=1e9; for(var rr=MINR;rr<NP;rr++){ if(dogBad(c,rr)||hitsAt(c,c.x,rr*ROWH)) continue; var dd=Math.abs(rr*ROWH-c.y); if(dd<bestD){bestD=dd;bestR=rr;} }
        if(bestR>=0) c.r=bestR;
      }
      if(c.parkT>0){ c.parkT-=dt; want=0; c.speed*=.9; }
@@ -795,7 +908,7 @@ main,.view{min-height:0}
                 /* path ซ้ำกับคันอื่นหลังแซง -> รีบย้ายไป path ที่ว่าง */
       if(c.wt<=0){
         c.wt=rnd(2.5,6);
-        var ps=[0,1,2,3,4,5,6,7,8,9,10,11,12].map(function(k){ return c.r-6+k; }).filter(function(r){ return r>=0 && r<NP && r!==c.r && Math.abs(r-c.r)<=6 && !hitsAt(c,c.x,r*ROWH) && !dogBad(c,r); });
+        var ps=[0,1,2,3,4,5,6,7,8,9,10,11,12].map(function(k){ return c.r-6+k; }).filter(function(r){ return r>=MINR && r<NP && r!==c.r && Math.abs(r-c.r)<=6 && !hitsAt(c,c.x,r*ROWH) && !dogBad(c,r); });
         if(ps.length) c.r=ps[Math.floor(Math.random()*ps.length)];
       }
     }
@@ -904,8 +1017,8 @@ main,.view{min-height:0}
   var dogO=null, dogPend=false, dogT=0;
   function dogTick(dt,W){
     if(dogPend){
-      var xm=xmax(W), x=Math.max(MINX,xm/2), mid=Math.floor(NP/2), order=[];
-      for(var k=0;k<NP;k++){ var r=mid+(k%2?(k+1)/2:-k/2); if(r>=0&&r<NP) order.push(r); }
+      var xm=xmax(W), x=Math.max(MINX,xm/2), mid=Math.floor((NP+MINR)/2), order=[];
+      for(var k=0;k<NP;k++){ var r=mid+(k%2?(k+1)/2:-k/2); if(r>=MINR&&r<NP) order.push(r); }
       for(var j=0;j<order.length;j++){
         var y=order[j]*ROWH;
         if(!hitsAt({},x,y,GX+6)){
@@ -950,7 +1063,7 @@ main,.view{min-height:0}
   }
 
   /* ถนนกับพื้นหลังเลื่อนเร็ว ไล่เร่งความเร็วขึ้นเรื่อยๆ (ปรับความเร็วสูงสุดที่ BG_MAX / RD_MAX หน่วย px/วินาที) */
-  var BG_MAX=1200, RD_MAX=1920, bgT=0, bgOff=0, rdOff=0;
+  var BGW=1600, BG_MAX=1200, RD_MAX=1920, bgT=0, bgOff=0, rdOff=0;
   var still=typeof window!=='undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var redT=0, nextRed=60;
   var apT=0, AP=3.5, pole=null, poleX=0, rdV=0;
@@ -1003,7 +1116,7 @@ main,.view{min-height:0}
     if(apT>0) v*=Math.max(0,1-Math.pow(Math.min(1,apT/AP),1.5));   /* เบรกก่อนถึงไฟแดง */
     rdV=RD_MAX*v;
     bgOff+=BG_MAX*v*dt; rdOff+=RD_MAX*v*dt;
-    heroEl.style.setProperty('--bgx',(-(bgOff%1600)).toFixed(1)+'px');
+    heroEl.style.setProperty('--bgx',(-(bgOff%(5*BGW))).toFixed(1)+'px');
     heroEl.style.setProperty('--rdx',(-(rdOff%100)).toFixed(1)+'px');
   }
 
@@ -1047,22 +1160,27 @@ main,.view{min-height:0}
   function isNarrow(){ return window.innerHeight>window.innerWidth && window.innerWidth<700; }
   /* มือถือแนวตั้ง: ย้ายกล่อง Top Donate และฟอร์ม Donate มาต่อท้ายหน้าแรก (หน้าแรก scroll ได้) กลับจอใหญ่แล้วย้ายกลับ */
   function place(){
-    var nar=isNarrow();
-    if(nar&&!lbMoved){ var hv=$('#v-home'); lbEl.removeAttribute('style'); hv.appendChild(lbEl); lbEl.classList.add('moved'); lbMoved=true; var ma=$('.madd'); ma.appendChild($('#callSel')); ma.appendChild($('#callGo')); }
-    else if(!nar&&lbMoved){ var rd=$('.road'); rd.insertBefore(lbEl,rd.firstChild); lbEl.classList.remove('moved'); lbMoved=false; var dm=$('.demo'), ins=$('#inScene'); dm.insertBefore($('#callSel'),ins); dm.insertBefore($('#callGo'),ins); }
+    var nar=isNarrow(), ma=$('.madd'), hv=$('#v-home'), cs=$('#callSel'), cg=$('#callGo');
+    if(cs.parentNode!==ma){ ma.appendChild(cs); ma.appendChild(cg); }   /* ดรอปดาวน์เรียก + ปุ่มเรียก อยู่ในแถบเพิ่มรถ */
+    if(nar){ if(ma.parentNode!==hv) hv.insertBefore(ma, lbMoved?lbEl:null); }
+    else if(ma.parentNode!==heroEl) heroEl.appendChild(ma);   /* จอใหญ่/ไอแพด: แถบเพิ่มรถอยู่กลางฉาก */
+    if(nar&&!lbMoved){ lbEl.removeAttribute('style'); hv.appendChild(lbEl); lbEl.classList.add('moved'); lbMoved=true; }
+    else if(!nar&&lbMoved){ var rd=$('.road'); rd.insertBefore(lbEl,rd.firstChild); lbEl.classList.remove('moved'); lbMoved=false; }
   }
   function fitLb(){
     place();
     /* หน้าหลักเต็มจอ: แนวนอนถนนสูงราวครึ่งหนึ่ง (สูงสุด 380px) แนวตั้งถนนสูงขึ้น (สูงสุด 640px) และเพิ่มจำนวน path ตามความสูง */
     var H=heroEl.clientHeight, port=window.innerHeight>window.innerWidth, narrow=port&&window.innerWidth<700;
-    var rh=Math.round(Math.max(120,Math.min(port?640:380,H*(narrow?.56:port?.62:.5)))), roadEl=$('.road');
+    var rh=Math.round(Math.max(120,Math.min(port?640:380,H*(narrow?.56:port?.55:.5)))), roadEl=$('.road');
     if(roadEl.offsetHeight!==rh){ roadEl.style.height=rh+'px'; ROADH=rh-6; }
+    BGW=1600*Math.max(1,heroEl.clientHeight-rh)/700; heroEl.style.setProperty('--tw',BGW.toFixed(1)+'px'); heroEl.style.setProperty('--rh',rh+'px');   /* ภาพพื้นหลัง 1600x700 ย่อให้พอดีความสูงเหนือถนน */
     var rt=$('.headline .rate'), rb=rt?rt.getBoundingClientRect().bottom-heroEl.getBoundingClientRect().top:260, topY, botY;
-    if(narrow){ topY=rb+10; botY=H-rh-14; } else { topY=19; botY=Math.min(rb,H-rh-16); }
+    if(narrow){ topY=rb+10; botY=H-rh-14; } else { topY=12; botY=H-rh-Math.max(30,Math.round(EXT)+6); }   /* กล่องหยุดเหนือหัวรถ path บนสุด */
     var av=botY-topY;
-    if(!lbMoved){ lbEl.style.display=av<150?'none':'flex'; lbEl.style.bottom='auto'; lbEl.style.top=(topY-(H-rh+6))+'px'; lbEl.style.height=Math.max(150,av)+'px'; }
+    if(!lbMoved){ lbEl.style.display=av<230?'none':'flex'; lbEl.style.bottom='auto'; lbEl.style.top=(topY-(H-rh+6))+'px'; lbEl.style.height=Math.max(0,av)+'px'; } updMinr();
     ensureCars(Math.floor(shown/STEP));
-  } fitLb(); if(window.ResizeObserver) new ResizeObserver(fitLb).observe(heroEl); window.addEventListener('resize',fitLb);
+    if(Math.abs(EXT-lastExt)>1){ lastExt=EXT; fitLb(); }
+  } var lastExt=-1; fitLb(); if(window.ResizeObserver) new ResizeObserver(fitLb).observe(heroEl); window.addEventListener('resize',fitLb);
   ensureCars(Math.floor(shown/STEP));
   requestAnimationFrame(frame);
 
@@ -1139,12 +1257,13 @@ main,.view{min-height:0}
     if(v==='dog') $('#callDog').click();
     else if(v==='red') $('#redNow').click();
     else if(v==='truck') $('#summonTruck').click();
+    else if(v==='refresh') $('#refreshCars').click();
     else if(v==='pall') flyPlane(1,function(){ flyPlane(2,function(){ flyPlane(3); }); });
     else flyPlane(+v.slice(1));
   });
 
   /* ---------- ป้าย LED รายชื่อผู้โดเนททุกคน (mock): ไม่แสดงยอดเงิน ไม่รวม 10 อันดับบน วิ่งวนไม่มีสะดุด ---------- */
-  var LEDN=['พี่ต้น','น้องมายด์','ป้าหน่อย','ลุงชัย','Boss_99','ไอซ์ครีม','ตุ๊กตา','แม็กซ์','ฟ้าใส','เจ๊นก','Pun','ก้อง','หมวยน้อย','Nina','อาจารย์ปิง','พี่โอ๊ต','เบนซ์','มะลิ','โอ๋','Ploy','ต้นกล้า','ครูแอน','พี่บี','Kritsada','เจนนี่','ลุงหมู','น้องเกม','พลอย','Tum','แพรวา','ตั้ม','ส้มโอ','Mook','พี่หนุ่ย','แพท','Yok','ป้านิด','ปอนด์','ฝน','อาอ้อย','Gift','มาร์ค','น้องบอล','ป้าแดง','Fern','พี่เจน','แบ็ค'];
+  var LEDN=['ป้าเจน','Beam_7','แมวส้ม','พี่ต้น','น้องมายด์','ป้าหน่อย','ลุงชัย','Boss_99','ไอซ์ครีม','ตุ๊กตา','แม็กซ์','ฟ้าใส','เจ๊นก','Pun','ก้อง','หมวยน้อย','Nina','อาจารย์ปิง','พี่โอ๊ต','เบนซ์','มะลิ','โอ๋','Ploy','ต้นกล้า','ครูแอน','พี่บี','Kritsada','เจนนี่','ลุงหมู','น้องเกม','พลอย','Tum','แพรวา','ตั้ม','ส้มโอ','Mook','พี่หนุ่ย','แพท','Yok','ป้านิด','ปอนด์','ฝน','อาอ้อย','Gift','มาร์ค','น้องบอล','ป้าแดง','Fern','พี่เจน','แบ็ค'];
   (function(){
     var tr=$('#ledTrack'); if(!tr) return;
     var one='<span class="ledg">★ ขอบคุณทุกการโดเนท ★</span><span class="ledd">●</span>'+LEDN.map(function(n){ return '<span class="ledn">'+n+'</span><span class="ledd">●</span>'; }).join('');
