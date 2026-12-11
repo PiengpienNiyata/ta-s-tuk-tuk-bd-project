@@ -1181,7 +1181,8 @@ html body .madd #callGo{flex:1 1 100%;order:6;background:var(--pink);color:#fff;
     var rt=$('.headline .rate'), rb=rt?rt.getBoundingClientRect().bottom-heroEl.getBoundingClientRect().top:260, topY, botY;
     if(narrow){ topY=rb+10; botY=H-rh-14; } else { topY=12; botY=H-rh-Math.max(30,Math.round(EXT)+6); }   /* กล่องหยุดเหนือหัวรถ path บนสุด */
     var av=botY-topY;
-    if(!lbMoved){ lbEl.style.display=av<230?'none':'flex'; lbEl.style.bottom='auto'; lbEl.style.top=(topY-(H-rh+6))+'px'; lbEl.style.height=Math.max(0,av)+'px'; } updMinr();
+    if(!narrow&&av<230){ botY=H-rh-30; av=botY-topY; }   /* จอเตี้ย: ไม่พอให้หนีหัวรถ -> ลดเหลือ gap 30px เพื่อไม่ให้กล่องหาย */
+    if(!lbMoved){ lbEl.style.display=av<200?'none':'flex'; lbEl.style.bottom='auto'; lbEl.style.top=(topY-(H-rh+6))+'px'; lbEl.style.height=Math.max(0,av)+'px'; } updMinr();
     ensureCars(Math.floor(shown/STEP));
     if(Math.abs(EXT-lastExt)>1){ lastExt=EXT; fitLb(); }
   } var lastExt=-1; fitLb(); if(window.ResizeObserver) new ResizeObserver(fitLb).observe(heroEl); window.addEventListener('resize',fitLb);
