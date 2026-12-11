@@ -32,11 +32,12 @@ button,input,textarea{font:inherit;color:inherit}
 </style>
 <header class="nav">
   <button class="brand" data-go="home"><span class="b1">ท้าย</span><span class="b2">แว้น</span><span class="b3">หมวย</span></button>
-  <button class="tab" data-go="details">รายละเอียด</button>
+  <div class="tabs"><button class="tab" data-go="details">รายละเอียด</button>
   <button class="tab" data-go="giveaway">Give Away</button>
   <button class="tab" data-go="donate">ช่องทาง Donate</button>
-  <button class="tab" data-go="history">ประวัติการโดเนท</button>
+  <button class="tab" data-go="history">ประวัติการโดเนท</button></div>
   <div class="total"><span class="live"><i></i>Real time</span><small>ยอด</small><b id="total">0</b><span>บ.</span></div>
+  <button class="burger" id="burger" aria-label="เมนู" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>
 
 <style>
@@ -454,14 +455,81 @@ main,.view{min-height:0}
 /* ประวัติ: scroll ในรายการ */
 #histList{flex:1;min-height:0;overflow-y:auto;margin-top:0;padding:4px 10px 10px 4px;align-content:start;scrollbar-width:thin;scrollbar-color:var(--red) #fff2c4}
 </style>
-<div class="rotatemsg" id="rotateMsg" role="alert"><div><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="6" width="24" height="52" rx="5" fill="none" stroke="#fff" stroke-width="4"/><circle cx="32" cy="51" r="2.5" fill="#fff"/></svg><p>กรุณาหมุนจอเป็นแนวนอน</p><small>เว็บนี้ใช้งานได้เฉพาะในแนวนอน</small></div></div>
 <style>
 @supports(height:100dvh){body{min-height:100dvh}}
-.rotatemsg{display:none;position:fixed;inset:0;z-index:2147483600;background:#14161a;color:#fff;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:'Prompt',sans-serif}
-.rotatemsg p{font:800 1.6rem 'Kanit','Prompt',sans-serif;margin:18px 0 6px;color:#ffd84d}
-.rotatemsg svg{width:84px;height:84px;animation:rotphone 2.2s ease-in-out infinite}
-@keyframes rotphone{0%,25%{rotate:0deg}60%,100%{rotate:-90deg}}
-@media (orientation:portrait) and (max-width:1100px){.rotatemsg{display:flex}}
+/* ---------- แท็บด้านบน: จอแคบกว่า 700px เป็น Hamburger ---------- */
+.tabs{display:contents}
+.burger{display:none;width:42px;height:38px;border:3px solid var(--ink);border-radius:10px;background:var(--yellow);box-shadow:3px 3px 0 var(--ink);cursor:pointer;padding:0;place-content:center;gap:5px;flex:none}
+.burger span{display:block;width:20px;height:3px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+.nav.open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.nav.open .burger span:nth-child(2){opacity:0}
+.nav.open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+@media (max-width:699px){
+.nav{flex-wrap:nowrap}
+.burger{display:grid}
+.tabs{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:10px;padding:12px 14px 16px;background:#fff;border-bottom:5px solid var(--red);box-shadow:0 5px 0 var(--orange);z-index:30}
+.nav.open .tabs{display:flex}
+.tabs .tab{width:100%;text-align:left;padding:10px 16px;font-size:1rem}
+.nav .total{margin-left:auto}
+.nav .brand,.nav .live{white-space:nowrap}
+.nav .brand{font-size:1.25rem}
+.nav .live{font-size:.7rem}
+}
+
+/* ---------- responsive: มือถือ / ไอแพด ได้ทั้งแนวตั้งและแนวนอน ---------- */
+.catimg{height:min(233px,33vh)}
+.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+@media (orientation:portrait){.cards{grid-auto-rows:minmax(460px,1fr)}}
+@media (orientation:portrait) and (max-width:699px){
+.headline{top:46px;left:8px;right:8px;text-align:center}
+.headline h1{display:inline;font-size:1.15rem;margin-right:8px}
+.headline>div{display:inline}
+.headline .count{font-size:2.2rem}
+.headline>div span:last-child{font-size:1rem!important}
+.headline .rate{display:block;width:max-content;margin:4px auto 0;font-size:.75rem;padding:2px 10px}
+.lbhome{left:3%;width:94%;min-width:0}
+.demo{display:none}
+.tlight{right:8px;top:8px;font-size:.72rem;padding:4px 10px}
+.mockTag{display:none}
+#v-home{overflow-y:auto;overflow-x:hidden}
+#v-home .hero{flex:none;height:max(300px,44vh)}
+#v-home .lbhome.moved{position:static;width:auto;height:auto;margin:16px 14px 0;min-width:0;display:flex}
+#v-home .lbhome.moved .lb{flex:none;grid-template-rows:repeat(4,52px)}
+}
+@media (max-width:620px){
+.nav{padding:6px 8px;gap:5px}
+.brand{font-size:1.4rem;margin-right:2px}
+.tab{padding:3px 10px;font-size:.78rem;border-width:2px;box-shadow:2px 2px 0 var(--ink)}
+.total{font-size:.8rem;gap:6px}.total b{font-size:1.15rem}
+.view .page{width:calc(100% - 28px);padding:10px 12px}
+.lbhome h4 small{display:none}
+.ledtrack{font-size:1.8rem}.led{height:60px}
+}
+@media (max-width:720px){
+.dgrid{overflow:auto;grid-template-rows:none}
+.dgrid .panel{overflow:visible;flex:none}
+}
+/* ---------- Top Donate: ระยะมาตรฐาน (หน่วย 8px) ขนาดตัวหนังสือ/วงกลมอันดับผูกกับความสูงแถว ---------- */
+.lbhome{padding:12px}
+.lbhome h4{margin-bottom:8px}
+.lbhome .lb{gap:8px}
+.lbhome .lb li{container-type:size;padding:0 10px;column-gap:8px;border-width:2px;border-radius:10px;box-shadow:none}
+.lbhome .lb .rk{width:calc(100cqh - 12px);height:calc(100cqh - 12px);font-size:max(9px,calc(100cqh*.38));-webkit-text-stroke:0}
+.lbhome .lb .nm{font-size:max(10px,calc(100cqh*.46));line-height:1.1;font-weight:700}
+.lbhome .lb .am{font-size:max(9px,calc(100cqh*.38));line-height:1.1}
+.lbhome .lb li:nth-child(1) .nm{font-size:max(11px,calc(100cqh*.54))}
+.lbhome .lb li:nth-child(n+4){grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-content:center;row-gap:0;padding:0 8px;column-gap:6px}
+.lbhome .lb li:nth-child(n+4) .rk{grid-row:1/3;width:calc(100cqh - 14px);height:calc(100cqh - 14px)}
+.lbhome .lb li:nth-child(n+4) .nm{grid-row:1;font-size:max(10px,calc(100cqh*.36))}
+.lbhome .lb li:nth-child(n+4) .am{grid-row:2;font-size:max(9px,calc(100cqh*.3))}
+@media (min-width:700px) and (max-width:1000px){.lbhome{left:224px;width:calc(100% - 454px)}}
+@media (max-width:1000px){
+.lbhome .lb li:nth-child(n+2){grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-content:center;row-gap:0;padding:0 8px;column-gap:6px}
+.lbhome .lb li:nth-child(n+2) .rk{grid-row:1/3;width:calc(100cqh - 20px);height:calc(100cqh - 20px)}
+.lbhome .lb li:nth-child(n+2) .nm{grid-row:1;font-size:max(10px,calc(100cqh*.34))}
+.lbhome .lb li:nth-child(n+2) .am{grid-row:2;font-size:max(9px,calc(100cqh*.27))}
+.lbhome .lb li:nth-child(n+4) .rk{width:calc(100cqh - 26px);height:calc(100cqh - 26px)}
+}
 @media (max-height:560px){
 .nav{padding:4px 10px;gap:5px}
 .brand{font-size:1.25rem;padding:0 6px}
@@ -491,6 +559,14 @@ main,.view{min-height:0}
   }
   function go(name){ try{location.hash=name}catch(e){} show(name); }
   $$('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(b.dataset.go)})});
+  /* Hamburger: จอแคบ (<700px) แท็บซ่อนในเมนู กดสลับเปิด/ปิดได้ */
+  var navEl=$('.nav'), burger=$('#burger');
+  function navClose(){ navEl.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }
+  burger.addEventListener('click',function(e){ e.stopPropagation(); var o=navEl.classList.toggle('open'); burger.setAttribute('aria-expanded',o?'true':'false'); });
+  document.addEventListener('click',function(e){ if(!navEl.contains(e.target)) navClose(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') navClose(); });
+  $$('[data-go]').forEach(function(b){ b.addEventListener('click',navClose); });
+  window.addEventListener('resize',function(){ if(window.innerWidth>=700) navClose(); });
   window.addEventListener('hashchange',function(){show(location.hash.replace('#',''))});
   show(location.hash.replace('#','')||'home');
 
@@ -528,7 +604,7 @@ main,.view{min-height:0}
   function rnd(a,b){ return a+Math.random()*(b-a); }
   function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t; } return a; }
   function layout(W){
-    var nd=NEED<=1?NEED:Math.ceil(NEED*1.3), np=20, cols=Math.max(1,Math.ceil(nd/np));
+    var nd=NEED<=1?NEED:Math.ceil(NEED*1.3), np=Math.max(12,Math.round(20*ROADH/374)), cols=Math.max(1,Math.ceil(nd/np));
     var ns=Math.floor(.7*Math.max(.3,Math.min(ROADH*2/3/194,((W*FRAC-MINX+GX)/cols-GX)/290))*100)/100;   /* พอดี 3 คอลัมน์ในช่วง 60% */
     var need=NEED<=1?NEED:Math.ceil(NEED*1.3);                      /* ย่อรถให้พอดีกับจำนวนคันที่ต้องแสดง (เผื่อที่ขยับ) */
 
@@ -557,7 +633,8 @@ main,.view{min-height:0}
     if(!simReady) return;
     var W=lanesEl.clientWidth; if(!W) return;
     NEED=Math.min(n,MAXCARS);
-    FRAC=NEED>=100?.9:NEED>50?.8:NEED>21?.7:NEED>14?.6:NEED>7?.5:.4;   /* ขอบเขตถนนตามจำนวนรถ */
+    FRAC=NEED>=100?.9:NEED>50?.8:NEED>21?.7:NEED>14?.6:NEED>7?.5:.4;
+    if(window.innerHeight>window.innerWidth) FRAC=Math.min(.95,FRAC+.25);   /* แนวตั้ง: จอแคบ ให้รถวิ่งได้กว้างขึ้น */   /* ขอบเขตถนนตามจำนวนรถ */
     layout(W);
     n=NEED;
     while(cars.filter(function(q){return !q.dog}).length<n){
@@ -923,12 +1000,25 @@ main,.view{min-height:0}
     requestAnimationFrame(frame);
   }
   simReady=true;
-  var lbEl=$('.lbhome'); function fitLb(){
-    /* หน้าหลักเต็มจอ: ถนนสูงประมาณครึ่งหนึ่งของพื้นที่ (สูงสุด 380px) แล้วปรับกล่อง Top Donate ตาม */
-    var H=heroEl.clientHeight, rh=Math.round(Math.max(120,Math.min(380,H*.5))), roadEl=$('.road');
+  var lbEl=$('.lbhome'); var lbMoved=false;
+  function isNarrow(){ return window.innerHeight>window.innerWidth && window.innerWidth<700; }
+  /* มือถือแนวตั้ง: ย้ายกล่อง Top Donate และฟอร์ม Donate มาต่อท้ายหน้าแรก (หน้าแรก scroll ได้) กลับจอใหญ่แล้วย้ายกลับ */
+  function place(){
+    var nar=isNarrow();
+    if(nar&&!lbMoved){ var hv=$('#v-home'); lbEl.removeAttribute('style'); hv.appendChild(lbEl); lbEl.classList.add('moved'); lbMoved=true; }
+    else if(!nar&&lbMoved){ var rd=$('.road'); rd.insertBefore(lbEl,rd.firstChild); lbEl.classList.remove('moved'); lbMoved=false; }
+  }
+  function fitLb(){
+    place();
+    /* หน้าหลักเต็มจอ: แนวนอนถนนสูงราวครึ่งหนึ่ง (สูงสุด 380px) แนวตั้งถนนสูงขึ้น (สูงสุด 640px) และเพิ่มจำนวน path ตามความสูง */
+    var H=heroEl.clientHeight, port=window.innerHeight>window.innerWidth, narrow=port&&window.innerWidth<700;
+    var rh=Math.round(Math.max(120,Math.min(port?640:380,H*(narrow?.56:port?.62:.5)))), roadEl=$('.road');
     if(roadEl.offsetHeight!==rh){ roadEl.style.height=rh+'px'; ROADH=rh-6; }
-    var rt=$('.headline .rate'), rb=rt?rt.getBoundingClientRect().bottom-heroEl.getBoundingClientRect().top:260, by=Math.min(rb,H-rh-16), av=by-19;
-    lbEl.style.display=av<110?'none':'flex'; lbEl.style.bottom='auto'; lbEl.style.top=(rh+13-H)+'px'; lbEl.style.height=Math.max(110,av)+'px';
+    var rt=$('.headline .rate'), rb=rt?rt.getBoundingClientRect().bottom-heroEl.getBoundingClientRect().top:260, topY, botY;
+    if(narrow){ topY=rb+10; botY=H-rh-14; } else { topY=19; botY=Math.min(rb,H-rh-16); }
+    var av=botY-topY;
+    if(!lbMoved){ lbEl.style.display=av<150?'none':'flex'; lbEl.style.bottom='auto'; lbEl.style.top=(topY-(H-rh+6))+'px'; lbEl.style.height=Math.max(150,av)+'px'; }
+    ensureCars(Math.floor(shown/STEP));
   } fitLb(); if(window.ResizeObserver) new ResizeObserver(fitLb).observe(heroEl); window.addEventListener('resize',fitLb);
   ensureCars(Math.floor(shown/STEP));
   requestAnimationFrame(frame);
@@ -975,7 +1065,9 @@ main,.view{min-height:0}
     Array.prototype.forEach.call(w.querySelectorAll('[fill="#153a9e"]'),function(e){ e.setAttribute('fill',d.k); });
     w.style.transform='translateX('+(vw+60)+'px)';
     document.body.appendChild(w);
-    var W=w.offsetWidth, cx=Math.max(0,(vw-W)/2);
+    var W=w.offsetWidth;
+    if(W>vw-16){ var k2=parseFloat(w.style.getPropertyValue('--k'))*(vw-16)/W; w.style.setProperty('--k',k2.toFixed(3)); W=w.offsetWidth; }   /* จอแคบ: ย่อให้ป้ายไม่ล้นจอ */
+    var cx=Math.max(0,(vw-W)/2);
     var a=w.animate([{transform:'translateX('+(vw+60)+'px)'},{transform:'translateX('+cx+'px)'}],{duration:2200,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'});
     var hold=null, leaving=false, forced=false, cbs=[];
     function exitNow(x,dur){
@@ -1034,19 +1126,6 @@ main,.view{min-height:0}
   }
   function histAdd(name){ HISTD.push({n:name||'ไม่ระบุชื่อ',d:new Date()}); renderHist(); }
   renderHist();
-
-  /* ล็อกแนวนอน: บางเครื่องล็อกได้เมื่อเปิดเต็มจอ (แตะจอครั้งแรก) ที่เหลือใช้แผ่นบังให้หมุนจอแทน */
-  (function(){
-    var done=false;
-    function tryLock(){
-      if(done) return; done=true;
-      try{
-        var el=document.documentElement;
-        Promise.resolve(el.requestFullscreen?el.requestFullscreen():Promise.reject()).then(function(){ return screen.orientation.lock('landscape'); }).catch(function(){});
-      }catch(e){}
-    }
-    if(window.matchMedia&&matchMedia('(pointer:coarse)').matches) window.addEventListener('pointerdown',tryLock,{once:true});
-  })();
 
   /* ---------- Donate form (mock) ---------- */
   var amt=$('#f-amt'), reward=$('#reward'), slip=$('#f-slip'), prev=$('#prev'), dropTxt=$('#dropTxt'), err=$('#err');
