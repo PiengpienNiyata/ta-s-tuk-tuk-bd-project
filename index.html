@@ -631,6 +631,7 @@ html body .madd #callGo{flex:1 1 100%;order:6;background:var(--pink);color:#fff;
 
 /* ---------- responsive: มือถือ / ไอแพด ได้ทั้งแนวตั้งและแนวนอน ---------- */
 .catimg{height:min(233px,33vh)}
+@media (max-width:699px),(max-height:499px){.catimg{top:auto;bottom:0;translate:-50% 0}}   /* มือถือ: เท้าแมวชิดล่างสุดของกล่องหมา */
 .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 @media (orientation:portrait){.cards{grid-auto-rows:minmax(460px,1fr)}}
 @media (orientation:portrait) and (max-width:699px){
