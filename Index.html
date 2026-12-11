@@ -379,6 +379,11 @@ body{background:radial-gradient(circle at 1.5px 1.5px,rgba(255,106,26,.45) 1.6px
 .bn{display:grid;min-width:480px;padding:18px 76px 18px 36px;background:linear-gradient(#fff,#e6efff);clip-path:polygon(0 0,100% 0,calc(100% - 46px) 50%,100% 100%,0 100%)}
 .bn small{font:600 1.25rem 'Prompt',sans-serif;color:#d6201f}
 .bn b{font:700 3rem/1.25 'Mitr','Prompt',sans-serif;color:#1d4fd8;white-space:nowrap}
+/* รถตุ๊กๆ: ภาพสเก็ตช์ + สีจางๆคลุมในรูปร่าง กล่องชนขนาดเดิม */
+.car.tuk{background:transparent;border:0;box-shadow:none;border-radius:0}
+.car.tuk::before,.car.tuk::after{display:none}
+.car.tuk .wash{position:absolute;inset:0;background:color-mix(in srgb,var(--cc) 38%,#fff);-webkit-mask:url(tukmask.png) center/contain no-repeat;mask:url(tukmask.png) center/contain no-repeat}
+.car.tuk img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
 .catimg{position:absolute;left:50%;top:50%;height:233px;width:auto;max-width:none;translate:-50% -50%;pointer-events:none;user-select:none}
 .fwp{position:fixed;z-index:2147482000;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;pointer-events:none}
 </style>
@@ -471,8 +476,8 @@ body{background:radial-gradient(circle at 1.5px 1.5px,rgba(255,106,26,.45) 1.6px
     layout(W);
     n=NEED;
     while(cars.filter(function(q){return !q.dog}).length<n){
-      var el=document.createElement('div'); el.className='car'; el.textContent='Car '+(cars.length+1);
-      el.style.background=colors[cars.length%colors.length]; el.style.visibility='hidden';
+      var el=document.createElement('div'); el.className='car tuk'; el.innerHTML='<i class="wash"></i><img src="tuk.png" alt="" draggable="false">';
+      el.style.setProperty('--cc',colors[cars.length%colors.length]); el.style.visibility='hidden';
       el.style.animationDuration=rnd(.12,.2).toFixed(2)+'s'; el.style.animationDelay='-'+rnd(0,1).toFixed(2)+'s';   /* สั่นเหมือนถนนขรุขระ */
       lanesEl.appendChild(el);
       cars.push({el:el,x:0,y:0,r:0,wait:true,in:false,speed:0,base:rnd(-90,140),retime:rnd(2,5),wt:rnd(2,5),state:'cruise',pass:null,by:null,pt:0});
