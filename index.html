@@ -1376,7 +1376,12 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
      }
     zebraTick(dt);
     var tl=$('#tlight'); tl.classList.toggle('red',redT>0);
-    $('#tlTxt').textContent=redT>0?'ไฟแดง หยุด '+Math.ceil(redT)+' วิ':apT>0?'เจอไฟแดงข้างหน้า...':nextEvTxt();
+    redCheck();
+    var txt;
+    if(redT>0) txt='ไฟแดง หยุด '+Math.ceil(redT)+' วิ';
+    else if(apT>0) txt='เจอไฟแดงข้างหน้า...';
+    else { var rl=redLeft(); txt=(lastIdx!==null&&!rl.skip&&rl.s<=15&&!redBusy())?'ไฟแดงในอีก '+Math.ceil(rl.s)+' วิ':''; }   /* นับถอยหลังเฉพาะ 15 วินาทีก่อนไฟแดง */
+    tl.style.display=txt?'':'none'; $('#tlTxt').textContent=txt;
   }
   function scrollStep(dt){
     redTick(dt); rdV=0;
@@ -1541,7 +1546,17 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
   var srvOff=0, seenEv={}, lastIdx=null, HL=[], replaying=false;
   function srvNow(){ return Date.now()+srvOff; }
   function schedType(slot){ var q=slot%4; if(q===1||q===3) return 'truck'; if(q===0&&(Math.floor(slot/4)+7)%24===0) return 'bomb'; return 'dog'; }   /* เหมือน sched_ ใน Code.gs */
-  function nextEvTxt(){ var ms=900000-(srvNow()%900000), m=Math.floor(ms/60000), s2=Math.floor(ms/1000)%60; return 'เหตุการณ์ถัดไป '+p2(m)+':'+p2(s2); }
+  /* ไฟแดง: ทุก 2 นาทีตามเวลาเซิร์ฟเวอร์ (ทุกเครื่องพร้อมกัน) · ข้ามถ้าตรงกับนาที 00/15/30/45 ที่มีเหตุการณ์ หรือมี action อยู่ */
+  var RED_MS=120000, redLast=null;
+  function redBusy(){ return !!(truck||dogO||dogPend||bombP||planeBusy); }
+  function redSkip(k){ return Math.floor(k*RED_MS/60000)%15===0; }
+  function redCheck(){
+    if(lastIdx===null) return;
+    var k=Math.floor(srvNow()/RED_MS);
+    if(redLast===null){ redLast=k; return; }
+    if(k>redLast){ redLast=k; if(!redSkip(k)&&!redBusy()&&redT<=0&&apT<=0) startRed(); }
+  }
+  function redLeft(){ var k=Math.floor(srvNow()/RED_MS); return {s:(RED_MS-(srvNow()%RED_MS))/1000, skip:redSkip(k+1)}; }
   /* ---- เครื่องบินทิ้งระเบิด ---- */
   var bombP=null, bombs=[];
   var BSVG='<svg viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg"><g stroke="#14161a" stroke-width="4" stroke-linejoin="round"><path d="M20 38 L50 20 L60 30 L40 40 Z" fill="#c92a2a"/><ellipse cx="110" cy="42" rx="78" ry="20" fill="#868e96"/><path d="M168 36 L196 16 L196 44 L172 48 Z" fill="#c92a2a"/><path d="M100 44 L130 74 L146 70 L124 40 Z" fill="#495057"/><path d="M92 36 L112 6 L128 8 L116 36 Z" fill="#495057"/><circle cx="62" cy="40" r="7" fill="#74c0fc"/><circle cx="82" cy="38" r="6" fill="#74c0fc"/><path d="M34 44 L26 56 L40 52 Z" fill="#ffd43b"/></g></svg>';
