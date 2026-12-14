@@ -103,6 +103,15 @@ html body #v-profile .page,html body #v-myhist .page,html body #v-admin .page{ov
 /* ผู้ใช้ทั่วไปไม่เห็นกล่องคำสั่ง (เพิ่มรถ / ดรอปดาวน์เรียก) */
 body:not(.is-admin) .madd{display:none!important}
 input,textarea,select,button{font-family:inherit}
+.adtabs{max-width:760px;margin:0 auto 12px}.adtabs button{font-size:.95rem;white-space:nowrap;flex:1 1 auto}.adtabs{display:flex;flex-wrap:wrap;gap:8px}
+.amsg .badge.ok{background:#8cff3f}.amsg .badge.no{background:#ff7a7a}.amsg .badge.pending{background:#ffd84d}
+.amsg .kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:.88rem;margin:4px 0 8px}.amsg .kv b{color:#555;font-weight:600}
+.amsg .acts a{font-weight:800;color:var(--blue)}
+.qadd{display:flex;gap:8px;margin-bottom:6px}.qadd input{flex:1;min-width:0}.qadd button{flex:none;width:auto;margin:0;padding:8px 18px}
+.qrow{display:flex;gap:8px;align-items:center;border:3px solid var(--ink);border-radius:12px;background:#fff;padding:8px 10px}.qrow.off{opacity:.55}.qrow span{flex:1;min-width:0;word-break:break-word}.qrow button{border:2px solid var(--ink);border-radius:8px;background:#fff;padding:3px 10px;font:600 .85rem inherit;cursor:pointer}
+.qb{position:absolute;left:0;top:0;z-index:9400;max-width:230px;pointer-events:none;background:#fff;border:3px solid #14161a;border-radius:14px;padding:5px 11px;font:800 .95rem/1.2 'Site','Kanit',sans-serif;color:#14161a;box-shadow:3px 3px 0 #14161a;animation:qin .25s ease-out;will-change:transform}
+.qb::after{content:"";position:absolute;left:22px;bottom:-11px;width:14px;height:14px;background:#fff;border-right:3px solid #14161a;border-bottom:3px solid #14161a;transform:rotate(45deg)}
+@keyframes qin{from{opacity:0;scale:.5}to{opacity:1;scale:1}}
 @media (max-width:699px){
 .nav .ubtn{width:38px}
 .nav .live{display:none}
@@ -157,8 +166,8 @@ main{flex:1;display:flex;flex-direction:column}
 .view.on{display:flex;flex-direction:column}
 .hero{position:relative;flex:1;min-height:260px;overflow:hidden;background:#d9ecf7}
 /* MOCK: แผ่น PNG ยาว = ไล่เฉดดำ 100% → 0% เพื่อให้เห็นรอยต่อของลูป */
-.strip{position:absolute;inset:0 0 var(--rh,0px) 0;background-image:url(BG1.jpg),url(BG2.jpg),url(BG3.jpg),url(BG4.jpg),url(BG5.jpg),url(BG1.jpg),url(BG2.jpg);background-size:auto 100%;background-repeat:no-repeat;background-position:var(--bgx,0px) 0,calc(var(--bgx,0px) + var(--tw,1600px) * 1) 0,calc(var(--bgx,0px) + var(--tw,1600px) * 2) 0,calc(var(--bgx,0px) + var(--tw,1600px) * 3) 0,calc(var(--bgx,0px) + var(--tw,1600px) * 4) 0,calc(var(--bgx,0px) + var(--tw,1600px) * 5) 0,calc(var(--bgx,0px) + var(--tw,1600px) * 6) 0}
-/* พื้นหลัง 5 ภาพ BG1–BG5 (เช้า → บ่าย → เย็น → โพล้เพล้ → กลางคืน) ต่อกันยาว 8000px แล้ววนลูป */
+.strip{position:absolute;inset:0 0 var(--rh,0px) 0;background-image:url(bg-day.jpg);background-size:auto 100%;background-repeat:repeat-x;background-position:var(--bgx,0px) 0}
+/* พื้นหลังกลางวัน bg-day.jpg (1600x700) ต่อซ้ำแนวนอน ขอบซ้าย-ขวาของภาพต่อกันพอดี (ต้นไม้ต่อเนื่อง) เลื่อนช้ามาก */
 .mockTag{position:absolute;left:12px;top:10px;font-size:.7rem;background:rgba(255,255,255,.85);padding:3px 8px;border-radius:6px;z-index:5}
 .headline{position:absolute;right:5%;top:12%;z-index:6;text-align:right;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.55)}
 .headline h1{font-size:clamp(1.4rem,3.4vw,2.4rem);font-weight:700}
@@ -217,15 +226,15 @@ main{flex:1;display:flex;flex-direction:column}
     <div class="tlight" id="tlight"><i class="r"></i><i class="g"></i><span id="tlTxt">ไฟแดงในอีก 60 วิ</span></div>
     <div class="demo">เพิ่มรถ: <button data-add="1500">+1</button><button data-add="7500">+5</button><button data-add="15000">+10</button><button id="refreshCars">รีเฟรชรถ</button><button id="summonTruck" class="hid">อัญเชิญรถบรรทุก</button><button id="redNow" class="hid">เจอไฟแดง</button><button id="callDog" class="hid">หมาโผล่ (ขับหลบ)</button><select id="callSel" aria-label="เลือกสิ่งที่จะเรียก"><option value="dog">หมาโผล่ (ขับหลบ)</option><option value="red">เจอไฟแดง</option><option value="truck">รถบรรทุก</option><option value="refresh">รีเฟรชรถ</option><option value="p1">เครื่องบิน อันดับ 1</option><option value="p2">เครื่องบิน อันดับ 2</option><option value="p3">เครื่องบิน อันดับ 3</option><option value="pall">เครื่องบิน อันดับ 1 → 2 → 3 ต่อกัน</option></select><button id="callGo">เรียก</button><span id="inScene" style="border:1.5px solid var(--ink);border-radius:6px;padding:3px 10px;font-weight:600;background:#fff">รถในฉาก 0 / 0 คัน</span></div>
     <div class="road"><aside class="lbhome">
-      <h4>Top Donate 7 อันดับ <small>Mock: ข้อมูลตัวอย่าง</small></h4>
+      <h4>Top Donate 7 อันดับ</h4>
       <ol class="lb">
-        <li class="top" style="--c:#8cff3f;--w:100%"><span class="rk">1</span><span class="nm">จุย</span><span class="am">12,800 ฿</span></li>
-        <li class="top" style="--c:#ff4fb8;--w:75%"><span class="rk">2</span><span class="nm">คุกกี้</span><span class="am">9,600 ฿</span></li>
-        <li class="top" style="--c:#ffd84d;--w:2%"><span class="rk">3</span><span class="nm">พี่เอ็กซ์</span><span class="am">5 ฿</span></li>
-        <li style="--c:#3db8ff;--w:56%"><span class="rk">4</span><span class="nm">น้องพัท</span><span class="am">7,200 ฿</span></li>
-        <li style="--c:#ff4fb8;--w:12%"><span class="rk">5</span><span class="nm">Mint Mint</span><span class="am">1,500 ฿</span></li>
-        <li style="--c:#3db8ff;--w:9%"><span class="rk">6</span><span class="nm">ลุงแว๊น</span><span class="am">1,200 ฿</span></li>
-        <li style="--c:#ff4fb8;--w:7%"><span class="rk">7</span><span class="nm">Bangkok Tuk</span><span class="am">900 ฿</span></li>
+        <li class="top" style="--c:#8cff3f;--w:100%"><span class="rk">1</span><span class="nm">—</span><span class="am"></span></li>
+        <li class="top" style="--c:#ff4fb8;--w:75%"><span class="rk">2</span><span class="nm">—</span><span class="am"></span></li>
+        <li class="top" style="--c:#ffd84d;--w:2%"><span class="rk">3</span><span class="nm">—</span><span class="am"></span></li>
+        <li style="--c:#3db8ff;--w:56%"><span class="rk">4</span><span class="nm">—</span><span class="am"></span></li>
+        <li style="--c:#ff4fb8;--w:12%"><span class="rk">5</span><span class="nm">—</span><span class="am"></span></li>
+        <li style="--c:#3db8ff;--w:9%"><span class="rk">6</span><span class="nm">—</span><span class="am"></span></li>
+        <li style="--c:#ff4fb8;--w:7%"><span class="rk">7</span><span class="nm">—</span><span class="am"></span></li>
       </ol>
     </aside><div class="zebra" id="zebra"></div><div class="lanes" id="lanes"></div></div>
   </div>
@@ -246,10 +255,9 @@ main{flex:1;display:flex;flex-direction:column}
     <h2>รายละเอียด</h2>
     <div class="map"><iframe title="แผนที่ โซนสยาม กรุงเทพฯ" src="https://www.google.com/maps?q=13.7456,100.5341(%E0%B8%AA%E0%B8%A2%E0%B8%B2%E0%B8%A1)&z=16&hl=th&output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     <div class="info">
-      <div><small>วันที่</small><b>ตอนนี้ – 3 ม.ค.</b></div>
-      <div><small>เวลา</small><b>00:00 – 00:00 น.</b></div>
-      <div><small>สถานที่</small><b>โซนสยาม กรุงเทพฯ</b></div>
-      <div><small>เป้าหมายยอด</small><b>ตัวอย่าง 100,000 บาท</b></div>
+      <div><small>วันที่</small><b>10 ม.ค. – 25 ม.ค.</b></div>
+      <div><small>เส้นทาง</small><b>สยาม, MBK Center, Central World</b></div>
+      <div><small>ระยะเวลาการโดเนท</small><b>ตอนนี้ – 3 ม.ค.</b></div>
     </div>
   </div>
 </section>
@@ -322,6 +330,10 @@ main{flex:1;display:flex;flex-direction:column}
 .submit{margin-top:18px;width:100%;padding:12px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;font-size:1rem;cursor:pointer}
 .submit:hover{background:var(--accent-d)}
 .err{color:#c92a2a;font-size:.85rem;min-height:1.2em;margin-top:8px}
+.qrdl{display:block;width:max-content;max-width:100%;margin:12px auto 4px;padding:8px 16px;border:3px solid #14161a;border-radius:10px;background:var(--lime,#8cff3f);box-shadow:3px 3px 0 #14161a;font-weight:800;color:#14161a;text-decoration:none;text-align:center}
+.qrdl:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #14161a}
+.chk{display:flex!important;align-items:center;gap:8px;margin:12px 0 4px!important;font-weight:600;color:#14161a!important;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--pink,#ff4fb8)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;opacity:0;transition:.3s;z-index:50;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -332,24 +344,23 @@ main{flex:1;display:flex;flex-direction:column}
       <div class="panel">
         <h3>Donate</h3>
         <div class="qr"><img src="qr.jpg" alt="QR Code สำหรับโดเนท"></div>
-        <p class="note" style="text-align:center">สแกนโอน แล้วกรอกข้อมูลและแนบสลิปทางขวา</p>
+        <a class="qrdl" href="qr.jpg" download="QR-Donate-Ta.jpg">⬇ ดาวน์โหลด QR Code</a>
+        <p class="note" style="text-align:center">สแกนโอน แล้วกรอกจำนวนเงินและแนบสลิปในแบบฟอร์มแจ้งการโดเนท</p>
       </div>
       <form class="panel" id="form" novalidate>
-        <h3>กรอกข้อมูล</h3>
-        <label for="f-name">ชื่อ</label>
-        <input id="f-name" type="text" autocomplete="name">
-        <label for="f-addr">ที่อยู่ (สำหรับส่งของ Donation Gifts)</label>
-        <textarea id="f-addr" rows="2"></textarea>
+        <h3>แจ้งการโดเนท</h3>
+        <p class="note" style="margin:0 0 6px">ชื่อและที่อยู่จัดส่งใช้จากโปรไฟล์ของคุณ <a href="#profile" data-go="profile" style="color:var(--blue);font-weight:800">แก้ไขโปรไฟล์</a></p>
         <label for="f-amt">จำนวนเงินที่โอน (บาท)</label>
         <input id="f-amt" type="number" min="1" step="1" inputmode="numeric" placeholder="เช่น 300">
         <div class="amt"><button type="button" data-fill="300">300</button><button type="button" data-fill="500">500</button><button type="button" data-fill="1500">1,500</button></div>
         <div class="reward" id="reward"></div>
+        <label class="chk"><input type="checkbox" id="f-nogift"> <span>ไม่รับ Donation Gifts (Give Away)</span></label>
         <label>แนบสลิป</label>
         <label class="drop" id="drop" for="f-slip" style="margin:0;color:var(--muted)"><span id="dropTxt">คลิกหรือลากไฟล์สลิปมาวางที่นี่</span><div id="prev"></div></label>
         <input id="f-slip" type="file" accept="image/*" hidden>
         <div class="err" id="err"></div>
         <button class="submit" type="submit">ส่งข้อมูลการโดเนท</button>
-        <p class="note">Mock: ตอนนี้ยังไม่ได้ส่งเข้า Google Sheet จริง กดส่งแล้วยอดด้านบนจะเพิ่มเพื่อทดสอบเท่านั้น</p>
+        <p class="note">ยอดจะขึ้นบนเว็บหลังจาก Admin ตรวจสอบสลิปและอนุมัติแล้ว</p>
       </form>
     </div>
   </div>
@@ -428,7 +439,9 @@ main{flex:1;display:flex;flex-direction:column}
     <form id="f-profile" class="panel pform" novalidate>
       <label>Username</label>
       <input id="p-user" class="fld" type="text" readonly>
-      <label for="p-name">ชื่อ-นามสกุล</label>
+      <label for="p-nick">ชื่อที่แสดงบน Leaderboard / ประวัติการโดเนท (เว้นว่าง = ใช้ Username)</label>
+      <input id="p-nick" class="fld" type="text" maxlength="30" placeholder="เช่น น้องพัท">
+      <label for="p-name">ชื่อ-นามสกุล (ใช้สำหรับจัดส่งของ ไม่แสดงสาธารณะ)</label>
       <input id="p-name" class="fld" type="text" maxlength="80">
       <label for="p-addr">ที่อยู่จัดส่ง</label>
       <textarea id="p-addr" class="fld" rows="2" maxlength="300"></textarea>
@@ -469,6 +482,7 @@ main{flex:1;display:flex;flex-direction:column}
 <section class="view" id="v-admin">
   <div class="page">
     <h2>ตั้งค่า Admin</h2>
+    <div class="atabs adtabs" id="adtabs"><button type="button" data-ad="msg" class="on">ข้อความ</button><button type="button" data-ad="tx">รายการโดเนท</button><button type="button" data-ad="quote">คำพูดรถตุ๊กๆ</button></div>
     <p class="note" id="ad-sum" style="margin:0 0 10px"></p>
     <div id="ad-list" class="adlist"></div>
   </div>
@@ -477,7 +491,7 @@ main{flex:1;display:flex;flex-direction:column}
 <section class="view" id="v-history">
   <div class="page">
     <h2>ประวัติการโดเนท</h2>
-    <p class="note" style="margin:0 0 12px">เรียงจากใหม่ไปเก่า (Mock: ข้อมูลตัวอย่าง) · รูปแบบเวลา dd/mm/yy hh:mm</p>
+    <p class="note" style="margin:0 0 12px">เรียงจากใหม่ไปเก่า · รูปแบบเวลา dd/mm/yy hh:mm (แสดงเฉพาะรายการที่ Admin อนุมัติแล้ว)</p>
     <ol class="hist" id="histList"></ol>
   </div>
 </section>
@@ -980,6 +994,24 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
   var cars=[], simReady=false, WW=0;
   function rnd(a,b){ return a+Math.random()*(b-a); }
   function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t; } return a; }
+  /* ---------- รถตุ๊กๆ พูดคำพูดที่ Admin ตั้งไว้ (สุ่มเกิด) ---------- */
+  var qbs=[], qNext=3;
+  function quoteTick(dt){
+    for(var i=qbs.length-1;i>=0;i--){
+      var b=qbs[i]; b.t-=dt;
+      if(b.t<=0||b.c.wait||b.c.dog||!b.c.el.parentNode){ if(b.el.parentNode) b.el.parentNode.removeChild(b.el); qbs.splice(i,1); continue; }
+      b.el.style.transform='translate('+Math.max(2,Math.min(lanesEl.clientWidth-b.el.offsetWidth-4,b.c.x+SW*.15)).toFixed(1)+'px,'+(b.c.y-b.el.offsetHeight-6+CH*.12*S).toFixed(1)+'px)';
+      b.el.style.opacity=b.t<.4?String(Math.max(0,b.t/.4)):'1';
+    }
+    qNext-=dt;
+    if(qNext>0) return;
+    qNext=rnd(4,10);
+    if(!QUOTES.length||qbs.length>=2||still) return;
+    var cand=cars.filter(function(c){ return !c.wait&&!c.fly&&!c.dog&&c.in&&c.x>0&&c.x<lanesEl.clientWidth-SW&&!qbs.some(function(b){return b.c===c}); });
+    if(!cand.length) return;
+    var c=cand[Math.floor(Math.random()*cand.length)], e=document.createElement('div'); e.className='qb'; e.textContent=QUOTES[Math.floor(Math.random()*QUOTES.length)];
+    lanesEl.appendChild(e); qbs.push({c:c,el:e,t:rnd(3.5,5.5)});
+  }
   function layout(W){
     var nd=NEED<=1?NEED:Math.ceil(NEED*1.3), np=Math.max(12,Math.round(20*ROADH/374)), cols=Math.max(1,Math.ceil(nd/np));
     var ns=Math.floor(.7*Math.max(.3,Math.min(ROADH*2/3/194,((W*FRAC-MINX+GX)/cols-GX)/290))*100*((window.innerWidth<700||window.innerHeight<500)?1.32:1))/100;   /* มือถือ: รถใหญ่ขึ้น (1.15 x 1.15) */   /* พอดี 3 คอลัมน์ในช่วง 60% */
@@ -1288,7 +1320,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
   }
 
   /* ถนนกับพื้นหลังเลื่อนเร็ว ไล่เร่งความเร็วขึ้นเรื่อยๆ (ปรับความเร็วสูงสุดที่ BG_MAX / RD_MAX หน่วย px/วินาที) */
-  var BGW=1600, BG_MAX=1200, RD_MAX=1920, bgT=0, bgOff=0, rdOff=0;
+  var BGW=1600, BG_MAX=1200, BG_SLOW=.035, RD_MAX=1920, bgT=0, bgOff=0, rdOff=0;   /* BG_SLOW = ความเร็วพื้นหลังเทียบกับถนน (ยิ่งน้อยยิ่งช้า) */
   var still=typeof window!=='undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var redT=0, nextRed=60;
   var apT=0, AP=3.5, pole=null, poleX=0, rdV=0;
@@ -1341,8 +1373,8 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     if(apT>0) v*=Math.max(0,1-Math.pow(Math.min(1,apT/AP),1.5));   /* เบรกก่อนถึงไฟแดง */
     rdV=RD_MAX*v;
     var ph=(window.innerWidth<700||window.innerHeight<500)?.5:1;   /* มือถือ: ถนน+พื้นหลังช้าลง 50% */
-    bgOff+=BG_MAX*v*dt*ph; rdOff+=RD_MAX*v*dt*ph;
-    heroEl.style.setProperty('--bgx',(-(bgOff%(5*BGW))).toFixed(1)+'px');
+    bgOff+=BG_MAX*BG_SLOW*v*dt*ph; rdOff+=RD_MAX*v*dt*ph;
+    heroEl.style.setProperty('--bgx',(-(bgOff%BGW)).toFixed(1)+'px');
     heroEl.style.setProperty('--rdx',(-(rdOff%100)).toFixed(1)+'px');
   }
 
@@ -1354,7 +1386,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     var cn=0; cars.forEach(function(c){ if(!c.wait&&!c.dog) cn++; });
     $('#inScene').textContent='รถในฉาก '+cn+' / '+Math.floor(shown/STEP)+' คัน';
     if(W>200){
-      WW=W; layout(W); truckStep(dt); incTick(dt); dogTick2(dt,W);
+      WW=W; layout(W); truckStep(dt); incTick(dt); dogTick2(dt,W); quoteTick(dt);
       var lead=null; cars.forEach(function(o){ if(!o.dog&&!o.wait&&!o.fly&&o.in&&o.r>=NP-3&&(!lead||o.x>lead.x)) lead=o; });
        wT-=dt; if(wT<=0){ wOn=!wOn; wT=wOn?rnd(1,2.2):rnd(2,6); }
       buildQ(W);
@@ -1412,7 +1444,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
   requestAnimationFrame(frame);
 
   /* ---------- เครื่องบินลากป้ายชื่อผู้โดเนท อันดับ 1-3: อยู่ top layer กลางจอ ค้าง 10 วิ แล้วบินออกพร้อมพลุ ---------- */
-  var PLANE=[{n:'จุย',c:'#39ff14',k:'#1fa800',m:'ต้าเฉินได้กัน'},{n:'คุกกี้',c:'#ff2bd6',k:'#b3128f',m:'อุดหนุนตกตคุกกี้ด้วยน้า'},{n:'พี่เอ็กซ์',c:'#ffee00',k:'#c4a800',m:'พี่เอ็กซ์รักพี่เฉิน'}];
+  var PLANE=[{n:'',c:'#39ff14',k:'#1fa800',m:''},{n:'',c:'#ff2bd6',k:'#b3128f',m:''},{n:'',c:'#ffee00',k:'#c4a800',m:''}];   /* ชื่อ/ข้อความมาจาก Top 3 จริง (nick + ข้อความในโปรไฟล์) */
   var planeBusy=false, planeNext=0, FWC=['#ff4fb8','#ffd84d','#3db8ff','#8cff3f','#ff6a1a','#ffffff'];
   function burst(x,y){
     var c1=FWC[Math.floor(Math.random()*FWC.length)], c2=FWC[Math.floor(Math.random()*FWC.length)], n=30;
@@ -1432,8 +1464,9 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
   var curP=null;
   function flyPlane(rank,done){
     if(!$('#v-home').classList.contains('on')){ if(done) done(); return; }
-    var d0=PLANE[rank-1]||PLANE[0];
-    AU.planeMsg(d0.n,d0.m).then(function(m){ flyPlane0(rank,done,m); });
+    var d0=PLANE[rank-1];
+    if(!d0||!d0.n){ if(done) done(); return; }   /* ยังไม่มีผู้โดเนทในอันดับนี้ */
+    flyPlane0(rank,done,d0.m);
   }
   function flyPlane0(rank,done,msg){
     if(!$('#v-home').classList.contains('on')){ if(done) done(); return; }   /* เครื่องบินโผล่เฉพาะหน้าหลัก */
@@ -1454,7 +1487,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
       '<ellipse class="prop" cx="15" cy="46" rx="5" ry="25" fill="rgba(205,232,255,.85)" stroke="#14161a" stroke-width="2"/></svg>'+
       '<i class="rope"></i><div class="bnr"><div class="bn"><small></small><b></b></div></div></div>';
     w.querySelector('small').textContent='อันดับ '+rank+' · '+d.n;
-    w.querySelector('b').textContent=msg||d.m;
+    w.querySelector('b').textContent=msg||'ขอบคุณที่ร่วมโดเนทนะ';
     Array.prototype.forEach.call(w.querySelectorAll('[fill="#1d4fd8"]'),function(e){ e.setAttribute('fill',d.c); });   /* สีตัวเครื่อง = สีแถวอันดับใน leaderboard */
     Array.prototype.forEach.call(w.querySelectorAll('[fill="#153a9e"]'),function(e){ e.setAttribute('fill',d.k); });
     w.style.transform='translateX('+(vw+60)+'px)';
@@ -1496,18 +1529,18 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     else flyPlane(+v.slice(1));
   });
 
-  /* ---------- ป้าย LED รายชื่อผู้โดเนททุกคน (mock): ไม่แสดงยอดเงิน ไม่รวม 10 อันดับบน วิ่งวนไม่มีสะดุด ---------- */
-  var LEDN=['ป้าเจน','Beam_7','แมวส้ม','พี่ต้น','น้องมายด์','ป้าหน่อย','ลุงชัย','Boss_99','ไอซ์ครีม','ตุ๊กตา','แม็กซ์','ฟ้าใส','เจ๊นก','Pun','ก้อง','หมวยน้อย','Nina','อาจารย์ปิง','พี่โอ๊ต','เบนซ์','มะลิ','โอ๋','Ploy','ต้นกล้า','ครูแอน','พี่บี','Kritsada','เจนนี่','ลุงหมู','น้องเกม','พลอย','Tum','แพรวา','ตั้ม','ส้มโอ','Mook','พี่หนุ่ย','แพท','Yok','ป้านิด','ปอนด์','ฝน','อาอ้อย','Gift','มาร์ค','น้องบอล','ป้าแดง','Fern','พี่เจน','แบ็ค'];
-  (function(){
+  /* ---------- ป้าย LED รายชื่อผู้โดเนท (ข้อมูลจริง): ไม่แสดงยอดเงิน ไม่รวม 10 อันดับบน วิ่งวนไม่มีสะดุด ---------- */
+  function ledBuild(names){
     var tr=$('#ledTrack'); if(!tr) return;
-    var one='<span class="ledg">★ ขอบคุณทุกการโดเนท ★</span><span class="ledd">●</span>'+LEDN.map(function(n){ return '<span class="ledn">'+n+'</span><span class="ledd">●</span>'; }).join('');
+    var one='<span class="ledg">★ ขอบคุณทุกการโดเนท ★</span><span class="ledd">●</span>'+names.map(function(n){ var e=document.createElement('span'); e.textContent=n; return '<span class="ledn">'+e.innerHTML+'</span><span class="ledd">●</span>'; }).join('');
     tr.innerHTML=one+one;
-    function fit(){ tr.style.animationDuration=Math.max(30,tr.scrollWidth/2/120).toFixed(1)+'s'; }   /* ความเร็วประมาณ 120px/วินาท๛รับตามความยาวรายชื่อ */
+    function fit(){ tr.style.animationDuration=Math.max(30,tr.scrollWidth/2/120).toFixed(1)+'s'; }   /* ความเร็วประมาณ 120px/วินาที ปรับตามความยาวรายชื่อ */
     fit(); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
-  })();
+  }
+  ledBuild([]);
 
   /* ---------- ประวัติการโดเนท: ชื่อ + เวลา (dd/mm/yy hh:mm) ไม่แสดงยอดเงิน เรียงใหม่ → เก่า ---------- */
-  var HISTD=[['จุย','2026-12-11T16:58'],['พี่ต้น','2026-12-11T16:20'],['น้องมายด์','2026-12-11T14:05'],['Boss_99','2026-12-11T09:31'],['คุกกี้','2026-12-10T22:47'],['ป้าหน่อย','2026-12-10T19:12'],['แมวส้ม','2026-12-10T12:03'],['ลุงชัย','2026-12-09T21:36'],['พี่เอ็กซ์','2026-12-09T18:54'],['ไอซ์ครีม','2026-12-09T10:20'],['น้องพัท','2026-12-08T23:11'],['ตุ๊กตา','2026-12-08T17:45'],['Mint Mint','2026-12-08T08:09'],['แม็กซ์','2026-12-07T20:30'],['ฟ้าใส','2026-12-07T13:27'],['ลุงแว๊น','2026-12-06T22:02'],['เจ๊นก','2026-12-06T15:48'],['Pun','2026-12-05T19:19'],['Bangkok Tuk','2026-12-05T11:56'],['ก้อง','2026-12-04T21:41'],['ป้าเจน','2026-12-04T09:15'],['หมวยน้อย','2026-12-03T18:33'],['Beam_7','2026-12-03T12:08'],['Nina','2026-12-02T20:50'],['จุย','2026-12-02T10:14'],['อาจารย์ปิง','2026-12-01T16:27']].map(function(r){ return {n:r[0],d:new Date(r[1])}; });
+  var HISTD=[];
   function p2(n){ return (n<10?'0':'')+n; }
   function fmtT(d){ return p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+p2(d.getFullYear()%100)+' '+p2(d.getHours())+':'+p2(d.getMinutes()); }
   function renderHist(){
@@ -1520,16 +1553,32 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
       li.appendChild(n); li.appendChild(t); ul.appendChild(li);
     });
   }
-  function histAdd(name){ HISTD.push({n:name||'ไม่ระบุชื่อ',d:new Date()}); renderHist(); }
   renderHist();
 
-  /* ---------- Donate form (mock) ---------- */
+
+  /* ---------- ข้อมูลจริงจาก Google Sheet: ยอดรวม / Top 7 / ประวัติ / คำพูดรถตุ๊กๆ (ดึงทุก 20 วินาที) ---------- */
+  var QUOTES=[], srvTotal=null;
+  function loadSummary(){
+    return AU.call('summary').then(function(r){
+      if(!r||!r.ok) return;
+      if(r.total!==srvTotal){ srvTotal=r.total; total=r.total; setTotal(total); }
+      var li=$$('.lbhome .lb li');
+      li.forEach(function(e,i){ var t=r.top[i]; e.querySelector('.nm').textContent=t?t.name:'—'; e.querySelector('.am').textContent=t?fmt(t.amount)+' ฿':''; });
+      for(var k=0;k<3;k++){ var t2=r.top[k]; PLANE[k].n=t2?t2.name:''; PLANE[k].m=t2?t2.msg:''; }
+      HISTD=(r.recent||[]).map(function(h){ return {n:h.name,d:new Date(h.time)}; }); renderHist();
+      QUOTES=r.quotes||[];
+      var seen={}, nm=[]; (r.recent||[]).forEach(function(h){ if(!seen[h.name]){ seen[h.name]=1; nm.push(h.name); } }); var sig=nm.join('|'); if(sig!==window._ledSig){ window._ledSig=sig; ledBuild(nm); }
+    });
+  }
+  setInterval(function(){ if(!document.hidden&&AU.logged()) loadSummary(); },20000);
+
+  /* ---------- Donate form ---------- */
   var amt=$('#f-amt'), reward=$('#reward'), slip=$('#f-slip'), prev=$('#prev'), dropTxt=$('#dropTxt'), err=$('#err');
   function updReward(){
     var v=+amt.value;
-    reward.textContent = v>=500 ? 'ได้รับ Donation Gifts การ์ด 500 ฿' : v>=300 ? 'ได้รับ Donation Gifts การ์ด 300 ฿' : '';
+    reward.textContent = $('#f-nogift').checked ? '' : (v>=500 ? 'ได้รับ Donation Gifts การ์ด 500 ฿' : v>=300 ? 'ได้รับ Donation Gifts การ์ด 300 ฿' : '');
   }
-  amt.addEventListener('input',updReward);
+  amt.addEventListener('input',updReward); $('#f-nogift').addEventListener('change',updReward);
   $$('[data-fill]').forEach(function(b){b.addEventListener('click',function(){amt.value=b.dataset.fill;updReward()})});
   $$('[data-pick]').forEach(function(b){b.addEventListener('click',function(){go('donate');amt.value=b.dataset.pick;updReward();})});
   var url=null;
@@ -1551,28 +1600,44 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
   });
   var tt;
   function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},3200);}
+  /* ย่อรูปสลิปก่อนส่ง (ด้านยาวสุด 1100px, JPEG) เพื่อให้ส่งเร็วและเก็บลง Drive ได้ */
+  function readSlip(f){
+    return new Promise(function(ok,no){
+      var fr=new FileReader();
+      fr.onerror=function(){ no(new Error('read')); };
+      fr.onload=function(){
+        var im=new Image();
+        im.onerror=function(){ no(new Error('img')); };
+        im.onload=function(){
+          var k=Math.min(1,1100/Math.max(im.width,im.height)), c=document.createElement('canvas');
+          c.width=Math.max(1,Math.round(im.width*k)); c.height=Math.max(1,Math.round(im.height*k));
+          var x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(im,0,0,c.width,c.height);
+          ok(c.toDataURL('image/jpeg',.74));
+        };
+        im.src=fr.result;
+      };
+      fr.readAsDataURL(f);
+    });
+  }
   $('#form').addEventListener('submit',function(e){
     e.preventDefault();
     var v=+amt.value;
-    if(!$('#f-name').value.trim()){err.textContent='กรุณากรอกชื่อ';return;}
     if(!(v>0)){err.textContent='กรุณากรอกจำนวนเงินที่โอน';return;}
     if(!slip.files[0]){err.textContent='กรุณาแนบสลิป';return;}
-    err.textContent='';
     if(!AU.logged()){err.textContent='กรุณา Log in ก่อน';return;}
-    var fm=e.target, nm=$('#f-name').value.trim(), sn=slip.files[0].name;
-    $$('button[type=submit]',fm).forEach(function(b){ b.disabled=true; b.classList.add('loading'); });
-    AU.record(v,nm,sn).then(function(r){
-      $$('button[type=submit]',fm).forEach(function(b){ b.disabled=false; b.classList.remove('loading'); });
-      if(r&&r.ok===false){ err.textContent=r.error||'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง'; return; }
-      addAmount(v); histAdd(nm);
-      toast('(ทดสอบ) บันทึก '+fmt(v)+' บาท แล้ว ยอดรวมด้านบนเพิ่มขึ้น');
+    err.textContent='';
+    var fm=e.target, ng=$('#f-nogift').checked;
+    function busyF(on){ $$('button[type=submit]',fm).forEach(function(b){ b.disabled=on; b.classList.toggle('loading',on); }); }
+    busyF(true);
+    readSlip(slip.files[0]).then(function(data){ return AU.record(v,{noGift:ng,slipData:data}); },function(){ return {ok:false,error:'อ่านไฟล์สลิปไม่ได้ ลองเลือกรูปใหม่'}; }).then(function(r){
+      busyF(false);
+      if(!r||r.ok===false){ err.textContent=(r&&r.error)||'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง'; return; }
+      toast('ส่งข้อมูลการโดเนทแล้ว ยอดจะขึ้นหลัง Admin อนุมัติสลิป');
       fm.reset(); setSlip(null); updReward();
       setTimeout(function(){go('home')},900);
     });
   });
-  /* ====== ระบบสมาชิก ======
-     API_URL ว่าง  = โหมดทดลอง เก็บใน localStorage ของเบราว์เซอร์นี้ (ไม่ปลอดภัย / ไม่ข้ามเครื่อง)
-     API_URL ใส่ Web app URL ของ Code.gs = เก็บ User / Transaction / Message / Log ใน Google Sheet */
+  /* ====== ระบบสมาชิก: ใช้ Google Sheet จริงผ่าน Apps Script (Code.gs) ====== */
   var API_URL='https://script.google.com/macros/s/AKfycbzxfPP4yAWWEUbc78SjcqP0FwIF1yoZ9hOBXMoBqMBTeTSeZE6geFs0LJZohHKsbaBL/exec';
   var AU=(function(){
     var MAXMSG=40, tok=null, me=null, planeCache={};
@@ -1583,35 +1648,8 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
       if(window.crypto&&crypto.subtle&&window.TextEncoder) return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){ return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join(''); });
       var h=5381,i; for(i=0;i<s.length;i++) h=((h<<5)+h+s.charCodeAt(i))|0; return Promise.resolve('x'+(h>>>0).toString(16));
     }
-    /* ---- backend ในเครื่อง (ให้ action เหมือน Code.gs) ---- */
-    var LU=rd('tm_users',{}), LM=rd('tm_msgs',[]), LD=rd('tm_dons',[]);
-    function lsave(){ wr('tm_users',LU); wr('tm_msgs',LM); wr('tm_dons',LD); }
-    function lpub(k){ var u=LU[k]; return {username:k,role:u.role,name:u.name,addr:u.addr,tel:u.tel,social:u.soc,planeMsg:u.msg}; }
-    function lseed(){ if(LU.admin) return Promise.resolve(); return hash('admin','admin1234').then(function(h){ LU.admin={h:h,name:'Admin',addr:'',tel:'',soc:'',msg:'',role:'admin'}; lsave(); }); }
-    function who(t){ return t&&LU[t]?t:null; }
-    function ok(o){ o=o||{}; o.ok=true; return Promise.resolve(o); }
-    function no(m,a){ return Promise.resolve({ok:false,error:m,auth:!!a}); }
-    var LB={
-      signup:function(d){ var u=String(d.username||'').toLowerCase(); if(LU[u]) return no('Username นี้ถูกใช้แล้ว'); return hash(u,d.password).then(function(h){ LU[u]={h:h,name:d.name,addr:d.addr,tel:d.tel,soc:d.social,msg:'',role:'user'}; lsave(); return {ok:true,token:u,user:lpub(u)}; }); },
-      checkUsername:function(d){ var u=String(d.username||'').trim().toLowerCase(); return ok({free:!(LU[u]||['admin','administrator','root','system'].indexOf(u)>=0)}); },
-      login:function(d){ var u=String(d.username||'').toLowerCase(); return hash(u,d.password).then(function(h){ if(!LU[u]||LU[u].h!==h) return {ok:false,error:'Username หรือ Password ไม่ถูกต้อง'}; return {ok:true,token:u,user:lpub(u)}; }); },
-      logout:function(){ return ok(); },
-      me:function(d,t){ return who(t)?ok({user:lpub(t)}):no('หมดอายุ',true); },
-      updateProfile:function(d,t){ var u=who(t); if(!u) return no('หมดอายุ',true); var r=LU[u]; r.name=d.name;r.addr=d.addr;r.tel=d.tel;r.soc=d.social;r.msg=d.planeMsg||'';
-        if(d.newPassword) return hash(u,d.newPassword).then(function(h){ r.h=h; lsave(); return {ok:true,user:lpub(u)}; }); lsave(); return ok({user:lpub(u)}); },
-      sendMessage:function(d,t){ var u=who(t); LM.push({id:Date.now()+''+Math.floor(Math.random()*1000),time:Date.now(),type:d.type,from:u||d.who,text:d.text,status:'open'}); lsave(); return ok(); },
-      addDonation:function(d,t){ var u=who(t); if(!u) return no('หมดอายุ',true); LD.push({id:Date.now()+'',time:Date.now(),username:u,amount:+d.amount,status:'pending'}); lsave(); return ok(); },
-      myDonations:function(d,t){ var u=who(t); if(!u) return no('หมดอายุ',true); return ok({list:LD.filter(function(x){return x.username===u}).reverse()}); },
-      planeMsgs:function(d){ var out={},k; Object.keys(LU).forEach(function(k){ var u=LU[k]; if(u.msg){ if(d.names.indexOf(u.name)>=0) out[u.name]=u.msg; else if(d.names.indexOf(k)>=0) out[k]=u.msg; } }); return ok({msgs:out}); },
-      adminMessages:function(d,t){ var u=who(t); if(!u||LU[u].role!=='admin') return no('ไม่มีสิทธิ์'); return ok({list:LM.slice().reverse()}); },
-      adminMessageUpdate:function(d,t){ var u=who(t); if(!u||LU[u].role!=='admin') return no('ไม่มีสิทธิ์'); if(d.remove) LM=LM.filter(function(m){return m.id!==d.id}); else LM.forEach(function(m){ if(m.id===d.id) m.status=d.done?'done':'open'; }); lsave(); return ok(); },
-      adminReset:function(d,t){ var u=who(t); if(!u||LU[u].role!=='admin') return no('ไม่มีสิทธิ์'); var key=String(d.who||'').trim().toLowerCase(), tg=LU[key]?key:(key.length>=3?Object.keys(LU).filter(function(k){return (LU[k].soc||'').toLowerCase().indexOf(key)>=0})[0]:null);
-        if(!tg) return no('ไม่พบ user ที่ตรงกัน'); if(String(d.newPassword||'').length<6) return no('รหัสใหม่ต้อง ≥6 ตัว');
-        return hash(tg,d.newPassword).then(function(h){ LU[tg].h=h; LM.forEach(function(m){ if(m.id===d.id) m.status='done'; }); lsave(); return {ok:true}; }); }
-    };
     function B(action,data){
       data=data||{};
-      if(!API_URL) return LB[action](data,tok);
       var ac=window.AbortController?new AbortController():null, to=setTimeout(function(){ if(ac) ac.abort(); },25000);
       return fetch(API_URL,{method:'POST',signal:ac?ac.signal:undefined,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:action,data:data,token:tok||''})})
         .then(function(r){ clearTimeout(to); return r.json(); }).catch(function(){ clearTimeout(to); return {ok:false,error:'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้หรือช้าเกินไป ลองใหม่อีกครั้ง'}; })
@@ -1623,7 +1661,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     function applyRole(){
       var b=document.body, on=!!me, adm=on&&me.role==='admin';
       b.classList.toggle('authed',on); b.classList.toggle('is-admin',adm); b.classList.toggle('role-user',on&&!adm);
-      if(on){ var h=$('#uhi'); h.innerHTML=''; var s=document.createElement('span'); s.textContent=me.name||me.username; var sm=document.createElement('small'); sm.textContent='@'+me.username+(adm?' · Admin':''); h.appendChild(s); h.appendChild(sm); }
+      if(on){ var h=$('#uhi'); h.innerHTML=''; var s=document.createElement('span'); s.textContent=me.nick||me.name||me.username; var sm=document.createElement('small'); sm.textContent='@'+me.username+(adm?' · Admin':''); h.appendChild(s); h.appendChild(sm); }
     }
     function setSess(t,u){ tok=t; me=u; try{ if(t) localStorage.setItem('tm_tok',t); else localStorage.removeItem('tm_tok'); }catch(e){} applyRole(); }
     function tab(n){
@@ -1635,7 +1673,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     $('#btn-forgot').addEventListener('click',function(){ $('#f-login').classList.remove('on'); $('#f-admsg').classList.add('on'); $('#m-who').value=$('#l-user').value; });
     var rx=/^[a-z0-9_.]{3,20}$/, telrx=/^[0-9+\-\s]{8,20}$/;
     function entered(r){ setSess(r.token,r.user); prefill(); tab('login'); try{ location.hash='home'; }catch(e){} show('home'); window.dispatchEvent(new Event('resize')); }
-    function prefill(){ if(!me) return; $('#f-name').value=me.name||''; $('#f-addr').value=me.addr||''; }
+    function prefill(){}
     $('#s-user').addEventListener('blur',function(){
       var u=this.value.trim().toLowerCase(); if(!rx.test(u)) return;
       B('checkUsername',{username:u}).then(function(r){ if(r&&r.ok) err('s-err',r.free?'Username นี้ใช้ได้':'Username นี้ถูกใช้แล้ว',r.free); });
@@ -1674,7 +1712,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     /* โปรไฟล์ */
     function fillProfile(){
       if(!me) return;
-      $('#p-user').value=me.username; $('#p-name').value=me.name||''; $('#p-addr').value=me.addr||''; $('#p-tel').value=me.tel||''; $('#p-soc').value=me.social||''; $('#p-msg').value=me.planeMsg||''; $('#p-pass').value=''; $('#p-pass2').value='';
+      $('#p-user').value=me.username; $('#p-nick').value=me.nick||''; $('#p-name').value=me.name||''; $('#p-addr').value=me.addr||''; $('#p-tel').value=me.tel||''; $('#p-soc').value=me.social||''; $('#p-msg').value=me.planeMsg||''; $('#p-pass').value=''; $('#p-pass2').value='';
       $('#p-cnt').textContent=$('#p-msg').value.length+'/'+MAXMSG; err('p-err'); err('b-err');
     }
     $('#p-msg').addEventListener('input',function(){ $('#p-cnt').textContent=this.value.length+'/'+MAXMSG; });
@@ -1688,7 +1726,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
       if(p&&p.length<6) return err('p-err','รหัสผ่านใหม่ต้องมีอย่างน้อย 6 ตัว');
       if(p!==p2) return err('p-err','รหัสผ่านใหม่ทั้งสองช่องไม่ตรงกัน');
       busy(f,true);
-      B('updateProfile',{name:n,addr:a,tel:t,social:s,planeMsg:m,newPassword:p}).then(function(r){ busy(f,false); if(!r.ok) return err('p-err',r.error); me=r.user; applyRole(); prefill(); planeCache={}; err('p-err','บันทึกโปรไฟล์แล้ว',true); });
+      B('updateProfile',{nick:$('#p-nick').value.trim(),name:n,addr:a,tel:t,social:s,planeMsg:m,newPassword:p}).then(function(r){ busy(f,false); if(!r.ok) return err('p-err',r.error); me=r.user; applyRole(); prefill(); try{ loadSummary(); }catch(x){} planeCache={}; err('p-err','บันทึกโปรไฟล์แล้ว',true); });
     });
     $('#f-bug').addEventListener('submit',function(e){
       e.preventDefault(); var f=e.target, t=$('#b-text').value.trim();
@@ -1705,8 +1743,54 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
         $('#mh-sum').textContent=r.list.length?('รวม '+r.list.length+' ครั้ง · '+fmt(sum)+' บาท'):'';
       });
     }
-    function fillAdmin(){
-      var box=$('#ad-list'); skel(box,3,'div',true); $('#ad-sum').innerHTML='<i class="lring sm"></i>';
+    var adTab='msg';
+    function fillAdmin(){ if(adTab==='tx') fillAdminTx(); else if(adTab==='quote') fillAdminQuotes(); else fillAdminMsgs(); }
+    $$('#adtabs [data-ad]').forEach(function(b){ b.addEventListener('click',function(){ adTab=b.dataset.ad; $$('#adtabs button').forEach(function(x){ x.classList.toggle('on',x===b); }); fillAdmin(); }); });
+    function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
+    function fillAdminTx(){
+      var box=$('#ad-list'); skel(box,3,'div'); $('#ad-sum').innerHTML='<i class="lring sm"></i>';
+      B('adminTransactions').then(function(r){
+        box.innerHTML=''; if(!r.ok){ $('#ad-sum').textContent=r.error; return; }
+        var pend=r.list.filter(function(t){return t.status==='pending'}).length;
+        $('#ad-sum').textContent='รายการทั้งหมด '+r.list.length+' · รอตรวจสอบ '+pend;
+        if(!r.list.length){ box.appendChild(el('p','note','ยังไม่มีรายการโดเนท')); return; }
+        r.list.forEach(function(t){
+          var d=el('div','amsg'+(t.status==='rejected'?' done':'')), top=el('div','top');
+          top.appendChild(el('span','badge '+(t.status==='approved'?'ok':t.status==='rejected'?'no':'pending'),t.status==='approved'?'อนุมัติแล้ว':t.status==='rejected'?'ไม่ผ่าน':'รอตรวจสอบ'));
+          top.appendChild(el('span','meta',dt(t.time)+' · '+fmt(t.amount)+' บาท')); d.appendChild(top);
+          var kv=el('div','kv'); function row(k,v){ kv.appendChild(el('b','',k)); kv.appendChild(el('span','',v||'-')); }
+          row('Username','@'+t.username+(t.nick?' ('+t.nick+')':'')); row('ชื่อ',t.fullName); row('Donation Gifts',t.gift==='no'?'ไม่รับ':'รับ');
+          if(t.gift!=='no'){ row('ที่อยู่จัดส่ง',t.addr); row('เบอร์โทร',t.tel); } row('ติดต่อ',t.social);
+          d.appendChild(kv);
+          var ac=el('div','acts');
+          if(/^https:\/\/drive\.google\.com\//.test(t.slip||'')){ var a=el('a','','เปิดสลิป'); a.href=t.slip; a.target='_blank'; a.rel='noopener noreferrer'; ac.appendChild(a); }
+          function setSt(st){ return function(){ B('adminTxUpdate',{id:t.id,status:st}).then(function(x){ if(x.ok){ fillAdminTx(); try{ loadSummary(); }catch(e){} } }); }; }
+          [['อนุมัติ','approved'],['ไม่ผ่าน','rejected'],['กลับเป็นรอตรวจ','pending']].forEach(function(p){ if(t.status!==p[1]){ var b=el('button','',p[0]); b.type='button'; b.addEventListener('click',setSt(p[1])); ac.appendChild(b); } });
+          d.appendChild(ac); box.appendChild(d);
+        });
+      });
+    }
+    function fillAdminQuotes(){
+      var box=$('#ad-list'); skel(box,3,'div'); $('#ad-sum').innerHTML='<i class="lring sm"></i>';
+      B('adminQuotes').then(function(r){
+        box.innerHTML=''; if(!r.ok){ $('#ad-sum').textContent=r.error; return; }
+        var on=r.list.filter(function(x){return x.active===true||String(x.active).toLowerCase()==='true'}).length;
+        $('#ad-sum').textContent='คำพูดรถตุ๊กๆ '+r.list.length+' ข้อความ · เปิดใช้ '+on+' (ระบบสุ่มให้รถตุ๊กๆ พูดบนหน้าแรก)';
+        var f=el('form','qadd'), ip=el('input','fld'); ip.maxLength=80; ip.placeholder='พิมพ์คำพูด (ไม่เกิน 80 ตัวอักษร)'; ip.setAttribute('aria-label','คำพูดรถตุ๊กๆ');
+        var bt=el('button','abtn','เพิ่ม'); bt.type='submit'; f.appendChild(ip); f.appendChild(bt); box.appendChild(f);
+        var er=el('p','aerr'); box.appendChild(er);
+        f.addEventListener('submit',function(e){ e.preventDefault(); var t=ip.value.trim(); if(!t){ er.textContent='กรุณาพิมพ์คำพูด'; return; } bt.classList.add('loading'); bt.disabled=true;
+          B('adminQuoteAdd',{text:t}).then(function(x){ if(x.ok){ fillAdminQuotes(); try{ loadSummary(); }catch(e){} } else { bt.classList.remove('loading'); bt.disabled=false; er.textContent=x.error; } }); });
+        r.list.forEach(function(x){
+          var act=(x.active===true||String(x.active).toLowerCase()==='true'), row=el('div','qrow'+(act?'':' off')); row.appendChild(el('span','',x.text));
+          var tg=el('button','',act?'ปิด':'เปิด'); tg.type='button'; tg.addEventListener('click',function(){ B('adminQuoteUpdate',{id:x.id,active:!act}).then(function(){ fillAdminQuotes(); try{ loadSummary(); }catch(e){} }); });
+          var rm=el('button','','ลบ'); rm.type='button'; rm.addEventListener('click',function(){ B('adminQuoteUpdate',{id:x.id,remove:true}).then(function(){ fillAdminQuotes(); try{ loadSummary(); }catch(e){} }); });
+          row.appendChild(tg); row.appendChild(rm); box.appendChild(row);
+        });
+      });
+    }
+    function fillAdminMsgs(){
+      var box=$('#ad-list'); skel(box,3,'div'); $('#ad-sum').innerHTML='<i class="lring sm"></i>';
       B('adminMessages').then(function(r){
         box.innerHTML=''; if(!r.ok){ $('#ad-sum').textContent=r.error; return; }
         var list=r.list, open=list.filter(function(m){return m.status!=='done'}).length;
@@ -1724,11 +1808,11 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
             var ip=document.createElement('input'); ip.type='text'; ip.placeholder='รหัสผ่านใหม่ (≥6)'; ip.setAttribute('aria-label','รหัสผ่านใหม่'); ip.autocomplete='off';
             var rb=document.createElement('button'); rb.type='button'; rb.textContent='รีเซ็ตรหัส';
             var info=document.createElement('span'); info.className='meta';
-            rb.addEventListener('click',function(){ B('adminReset',{who:m.from,newPassword:ip.value,id:m.id}).then(function(x){ if(x.ok) fillAdmin(); else info.textContent=x.error; }); });
+            rb.addEventListener('click',function(){ B('adminReset',{who:m.from,newPassword:ip.value,id:m.id}).then(function(x){ if(x.ok) fillAdminMsgs(); else info.textContent=x.error; }); });
             ac.appendChild(ip); ac.appendChild(rb); ac.appendChild(info);
           }
-          var cb=document.createElement('button'); cb.type='button'; cb.textContent=done?'ทำเครื่องหมายว่ายังไม่เสร็จ':'จัดการแล้ว'; cb.addEventListener('click',function(){ B('adminMessageUpdate',{id:m.id,done:!done}).then(fillAdmin); });
-          var xb=document.createElement('button'); xb.type='button'; xb.textContent='ลบ'; xb.addEventListener('click',function(){ B('adminMessageUpdate',{id:m.id,remove:true}).then(fillAdmin); });
+          var cb=document.createElement('button'); cb.type='button'; cb.textContent=done?'ทำเครื่องหมายว่ายังไม่เสร็จ':'จัดการแล้ว'; cb.addEventListener('click',function(){ B('adminMessageUpdate',{id:m.id,done:!done}).then(fillAdminMsgs); });
+          var xb=document.createElement('button'); xb.type='button'; xb.textContent='ลบ'; xb.addEventListener('click',function(){ B('adminMessageUpdate',{id:m.id,remove:true}).then(fillAdminMsgs); });
           ac.appendChild(cb); ac.appendChild(xb); d.appendChild(ac); box.appendChild(d);
         });
       });
@@ -1736,19 +1820,19 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     return {
       init:function(){
         var t=null; try{ t=localStorage.getItem('tm_tok'); }catch(e){}
-        return (API_URL?Promise.resolve():lseed()).then(function(){
+        return Promise.resolve().then(function(){
           if(!t) return applyRole(); tok=t;
           return B('me').then(function(r){ if(r&&r.ok){ me=r.user; applyRole(); prefill(); } else { tok=null; try{ localStorage.removeItem('tm_tok'); }catch(e){} applyRole(); } });
         });
       },
       isAdmin:function(){ return !!me&&me.role==='admin'; }, logged:function(){ return !!me; },
       enter:function(v){ if(v==='profile') fillProfile(); else if(v==='myhist') fillMy(); else if(v==='admin') fillAdmin(); },
-      record:function(a,name,slip){ if(me) return B('addDonation',{amount:a,name:name,slip:slip||''}); return Promise.resolve({ok:true}); },
+      record:function(a,o){ return B('addDonation',{amount:a,noGift:!!o.noGift,slipData:o.slipData}); },
+      call:B,
       /* ข้อความบนป้ายเครื่องบิน: ดึงตามชื่อใน leaderboard (ไม่พบ = ใช้ข้อความเดิม) */
-      planeMsg:function(name,def){ return B('planeMsgs',{names:[name]}).then(function(r){ return (r&&r.ok&&r.msgs&&r.msgs[name])||def; }); }
     };
   })();
-  AU.init().then(function(){ show(location.hash.replace('#','')||'home'); var L=document.getElementById('loader'); if(L) L.classList.add('done'); });
+  AU.init().then(function(){ return Promise.race([loadSummary().catch(function(){}), new Promise(function(r){ setTimeout(r,8000); })]); }).then(function(){ show(location.hash.replace('#','')||'home'); var L=document.getElementById('loader'); if(L) L.classList.add('done'); });
 })();
 </script>
 </body>
