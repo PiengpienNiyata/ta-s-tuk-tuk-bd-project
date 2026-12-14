@@ -1464,10 +1464,10 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     var av=botY-topY;
     if(!narrow&&av<230){ botY=H-rh-30; av=botY-topY; }   /* จอเตี้ย: ไม่พอให้หนีหัวรถ -> ลดเหลือ gap 30px เพื่อไม่ให้กล่องหาย */
     if(!lbMoved){ lbEl.style.display=av<200?'none':'flex'; lbEl.style.bottom='auto'; lbEl.style.top=(topY-(H-rh+6))+'px'; lbEl.style.height=Math.max(0,av)+'px'; } updMinr();
-    ensureCars(Math.floor(shown/STEP));
+    ensureCars(carsN);
     if(Math.abs(EXT-lastExt)>1){ lastExt=EXT; fitLb(); }
   } var lastExt=-1; fitLb(); if(window.ResizeObserver) new ResizeObserver(fitLb).observe(heroEl); window.addEventListener('resize',fitLb);
-  ensureCars(Math.floor(shown/STEP));
+  ensureCars(carsN);
   requestAnimationFrame(frame);
 
   /* ---------- เครื่องบินลากป้ายชื่อผู้โดเนท อันดับ 1-3: อยู่ top layer กลางจอ ค้าง 10 วิ แล้วบินออกพร้อมพลุ ---------- */
@@ -1541,7 +1541,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
   }
   $$('.lb li').slice(0,3).forEach(function(li,i){
     li.setAttribute('role','button'); li.tabIndex=0;
-    var fire=function(){ if(AU.isAdmin()) adminFire('p'+(i+1)); };
+    var fire=function(){ if(AU.isAdmin()) adminFire('p'+(i+1)); else if(!replaying) runEvent('p'+(i+1),false); };
     li.addEventListener('click',fire);
     li.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); fire(); } });
   });
@@ -1614,6 +1614,18 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     runEvent(type,false);
     AU.call('adminEvent',{type:type}).then(function(r){ if(r&&r.id) seenEv[r.id]=1; });
   }
+  /* เครื่องบินสุ่มทุก 7 นาที ตามเวลาเซิร์ฟเวอร์ (ทุกเครื่องได้อันดับเดียวกันพร้อมกัน) */
+  var PL_MS=420000, plLast=null;
+  setInterval(function(){
+    if(lastIdx===null) return;
+    var k=Math.floor(srvNow()/PL_MS);
+    if(plLast===null){ plLast=k; return; }
+    if(k>plLast){
+      plLast=k;
+      var rk=[1,2,3].filter(function(r){ return PLANE[r-1]&&PLANE[r-1].n; });
+      if(rk.length&&!redBusy()&&redT<=0&&apT<=0&&$('#v-home').classList.contains('on')) flyPlane(rk[(k*7919)%rk.length]);
+    }
+  },1000);
   setInterval(function(){
     if(lastIdx===null) return;
     var idx=Math.floor(srvNow()/900000);
@@ -1956,7 +1968,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
         var list=r.list, open=list.filter(function(m){return m.status!=='done'}).length;
         $('#ad-sum').textContent='ข้อความทั้งหมด '+list.length+' · ยังไม่จัดการ '+open;
         if(!list.length){ var p=document.createElement('p'); p.className='note'; p.textContent='ยังไม่มีข้อความ'; box.appendChild(p); return; }
-        list.forEach(function(m){
+        list.forEach(function(m){ try{
           var done=m.status==='done', d=document.createElement('div'); d.className='amsg'+(done?' done':'');
           var top=document.createElement('div'); top.className='top';
           var bd=document.createElement('span'); bd.className='badge '+m.type; bd.textContent=m.type==='forgot'?'ลืมรหัสผ่าน':(m.type==='bug'?'แจ้งบัค':'อื่นๆ');
@@ -1976,7 +1988,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
           var cb=document.createElement('button'); cb.type='button'; cb.textContent=done?'ทำเครื่องหมายว่ายังไม่เสร็จ':'จัดการแล้ว'; cb.addEventListener('click',function(){ B('adminMessageUpdate',{id:m.id,done:!done}).then(fillAdminMsgs); });
           var xb=document.createElement('button'); xb.type='button'; xb.textContent='ลบ'; xb.addEventListener('click',function(){ B('adminMessageUpdate',{id:m.id,remove:true}).then(fillAdminMsgs); });
           ac.appendChild(cb); ac.appendChild(xb); d.appendChild(ac); box.appendChild(d);
-        });
+        }catch(ex){ var ep=document.createElement('p'); ep.className='note'; ep.textContent='แสดงข้อความไม่ได้: '+ex.message; box.appendChild(ep); } });
       });
     }
     return {
