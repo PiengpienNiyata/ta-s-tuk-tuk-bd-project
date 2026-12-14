@@ -914,7 +914,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
 
     <form id="f-signup" class="aform" autocomplete="on" novalidate>
       <label for="s-user">Username</label>
-      <input id="s-user" class="fld" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="20" placeholder="a-z 0-9 _ . (3–20 ตัว)">
+      <input id="s-user" class="fld" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="30" placeholder="ตั้งอะไรก็ได้ ภาษาไทยได้ (ไม่เกิน 30 ตัว)">
       <label for="s-pass">Password</label>
       <input id="s-pass" class="fld" type="password" autocomplete="new-password" placeholder="อย่างน้อย 6 ตัว">
       <label for="s-pass2">Password (ยืนยัน)</label>
@@ -1778,17 +1778,17 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     }
     $$('[data-at]').forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); tab(a.dataset.at); }); });
     $('#btn-forgot').addEventListener('click',function(){ $('#f-login').classList.remove('on'); $('#f-admsg').classList.add('on'); $('#m-who').value=$('#l-user').value; });
-    var rx=/^[a-z0-9_.]{3,20}$/, telrx=/^[0-9+\-\s]{8,20}$/;
+    var rx={test:function(u){ return u.length>=1&&u.length<=30&&!/[\u0000-\u001f\u007f]/.test(u); }}, telrx=/^[0-9+\-\s]{8,20}$/;
     function entered(r){ setSess(r.token,r.user); prefill(); tab('login'); try{ location.hash='home'; }catch(e){} show('home'); window.dispatchEvent(new Event('resize')); }
     function prefill(){}
     $('#s-user').addEventListener('blur',function(){
-      var u=this.value.trim().toLowerCase(); if(!rx.test(u)) return;
+      var u=this.value.normalize('NFC').trim().toLowerCase(); if(!rx.test(u)) return;
       B('checkUsername',{username:u}).then(function(r){ if(r&&r.ok) err('s-err',r.free?'Username นี้ใช้ได้':'Username นี้ถูกใช้แล้ว',r.free); });
     });
     $('#f-signup').addEventListener('submit',function(e){
       e.preventDefault(); var f=e.target;
-      var u=$('#s-user').value.trim().toLowerCase(), p=$('#s-pass').value, p2=$('#s-pass2').value, n=$('#s-name').value.trim(), a=$('#s-addr').value.trim(), t=$('#s-tel').value.trim(), s=$('#s-soc').value.trim();
-      if(!rx.test(u)) return err('s-err','Username ใช้ a-z 0-9 _ . ความยาว 3–20 ตัว');
+      var u=$('#s-user').value.normalize('NFC').trim().toLowerCase(), p=$('#s-pass').value, p2=$('#s-pass2').value, n=$('#s-name').value.trim(), a=$('#s-addr').value.trim(), t=$('#s-tel').value.trim(), s=$('#s-soc').value.trim();
+      if(!rx.test(u)) return err('s-err','Username ห้ามว่าง และยาวไม่เกิน 30 ตัวอักษร');
       if(p.length<6) return err('s-err','Password ต้องมีอย่างน้อย 6 ตัว');
       if(p!==p2) return err('s-err','Password ทั้งสองช่องไม่ตรงกัน');
       if(!n) return err('s-err','กรุณากรอกชื่อ-นามสกุล');
@@ -1799,7 +1799,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
       B('signup',{username:u,password:p,name:n,addr:a,tel:t,social:s}).then(function(r){ busy(f,false); if(!r.ok) return err('s-err',r.error); f.reset(); entered(r); });
     });
     $('#f-login').addEventListener('submit',function(e){
-      e.preventDefault(); var f=e.target, u=$('#l-user').value.trim().toLowerCase(), p=$('#l-pass').value;
+      e.preventDefault(); var f=e.target, u=$('#l-user').value.normalize('NFC').trim().toLowerCase(), p=$('#l-pass').value;
       if(!u||!p) return err('l-err','กรุณากรอก Username และ Password');
       err('l-err'); busy(f,true);
       B('login',{username:u,password:p}).then(function(r){ busy(f,false); if(!r.ok) return err('l-err',r.error); $('#l-pass').value=''; entered(r); });
