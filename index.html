@@ -101,7 +101,7 @@ html body #v-profile .page,html body #v-myhist .page,html body #v-admin .page{ov
 .myhist li{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border:2px solid var(--ink);border-radius:10px;background:#fff;margin-bottom:8px}
 .myhist li b{color:var(--blue)}
 .myhist .empty{justify-content:center;color:#666;border-style:dashed}
-.adlist{display:flex;flex-direction:column;gap:10px;max-width:760px;width:100%;margin:0 auto}
+.cfglist{display:flex;flex-direction:column;gap:10px;max-width:760px;width:100%;margin:0 auto}
 .amsg{border:3px solid var(--ink);border-radius:12px;background:#fff;padding:10px 12px}
 .amsg.done{opacity:.6}
 .amsg .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
@@ -115,7 +115,7 @@ html body #v-profile .page,html body #v-myhist .page,html body #v-admin .page{ov
 /* ผู้ใช้ทั่วไปไม่เห็นกล่องคำสั่ง (เพิ่มรถ / ดรอปดาวน์เรียก) */
 body:not(.is-admin) .madd{display:none!important}
 input,textarea,select,button{font-family:inherit}
-.adtabs{max-width:760px;margin:0 auto 12px}.adtabs button{font-size:.95rem;white-space:nowrap;flex:1 1 auto}.adtabs{display:flex;flex-wrap:wrap;gap:8px}
+.cfgtabs{max-width:760px;margin:0 auto 12px}.cfgtabs button{font-size:.95rem;white-space:nowrap;flex:1 1 auto}.cfgtabs{display:flex;flex-wrap:wrap;gap:8px}
 .amsg .badge.ok{background:#8cff3f}.amsg .badge.no{background:#ff7a7a}.amsg .badge.pending{background:#ffd84d}
 .amsg .kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:.88rem;margin:4px 0 8px}.amsg .kv b{color:#555;font-weight:600}
 .amsg .acts a{font-weight:800;color:var(--blue)}
@@ -502,9 +502,9 @@ main{flex:1;display:flex;flex-direction:column}
 <section class="view" id="v-admin">
   <div class="page">
     <h2>ตั้งค่า Admin</h2>
-    <div class="atabs adtabs" id="adtabs"><button type="button" data-ad="msg" class="on">ข้อความ</button><button type="button" data-ad="tx">รายการโดเนท</button><button type="button" data-ad="cars">ตุ๊กๆ</button><button type="button" data-ad="events">เหตุการณ์</button><button type="button" data-ad="quote">คำพูดรถตุ๊กๆ</button></div>
-    <p class="note" id="ad-sum" style="margin:0 0 10px"></p>
-    <div id="ad-list" class="adlist"></div>
+    <div class="atabs cfgtabs" id="cfgtabs"><button type="button" data-ad="msg" class="on">ข้อความ</button><button type="button" data-ad="tx">รายการโดเนท</button><button type="button" data-ad="cars">ตุ๊กๆ</button><button type="button" data-ad="events">เหตุการณ์</button><button type="button" data-ad="quote">คำพูดรถตุ๊กๆ</button></div>
+    <p class="note" id="cfg-sum" style="margin:0 0 10px"></p>
+    <div id="cfg-list" class="cfglist"></div>
   </div>
 </section>
 
@@ -1887,14 +1887,14 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     }
     var adTab='msg';
     function fillAdmin(){ if(adTab==='tx') fillAdminTx(); else if(adTab==='quote') fillAdminQuotes(); else if(adTab==='cars') fillAdminCars(); else if(adTab==='events') fillAdminEvents(); else fillAdminMsgs(); }
-    $$('#adtabs [data-ad]').forEach(function(b){ b.addEventListener('click',function(){ adTab=b.dataset.ad; $$('#adtabs button').forEach(function(x){ x.classList.toggle('on',x===b); }); fillAdmin(); }); });
+    $$('#cfgtabs [data-ad]').forEach(function(b){ b.addEventListener('click',function(){ adTab=b.dataset.ad; $$('#cfgtabs button').forEach(function(x){ x.classList.toggle('on',x===b); }); fillAdmin(); }); });
     function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
     function fillAdminTx(){
-      var box=$('#ad-list'); skel(box,3,'div'); $('#ad-sum').innerHTML='';
+      var box=$('#cfg-list'); skel(box,3,'div'); $('#cfg-sum').innerHTML='';
       B('adminTransactions').then(function(r){
-        box.innerHTML=''; if(!r.ok){ $('#ad-sum').textContent=r.error; return; }
+        box.innerHTML=''; if(!r.ok){ $('#cfg-sum').textContent=r.error; return; }
         var pend=r.list.filter(function(t){return t.status==='pending'}).length;
-        $('#ad-sum').textContent='รายการทั้งหมด '+r.list.length+' · รอตรวจสอบ '+pend;
+        $('#cfg-sum').textContent='รายการทั้งหมด '+r.list.length+' · รอตรวจสอบ '+pend;
         if(!r.list.length){ box.appendChild(el('p','note','ยังไม่มีรายการโดเนท')); return; }
         r.list.forEach(function(t){
           var d=el('div','amsg'+(t.status==='rejected'?' done':'')), top=el('div','top');
@@ -1913,11 +1913,11 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
       });
     }
     function fillAdminCars(){
-      var box=$('#ad-list'); skel(box); $('#ad-sum').textContent='';
+      var box=$('#cfg-list'); skel(box); $('#cfg-sum').textContent='';
       Promise.all([AU.call('summary'),B('adminCarLogs')]).then(function(rs){
         var sm=rs[0], lg=rs[1]; box.innerHTML='';
-        if(!sm||!sm.ok||!lg||!lg.ok){ $('#ad-sum').textContent=(lg&&lg.error)||'โหลดไม่สำเร็จ'; return; }
-        $('#ad-sum').textContent='จำนวนตุ๊กๆ ตอนนี้ '+sm.cars+' คัน · นับอัตโนมัติจากยอดที่อนุมัติ '+sm.autoCars+' คัน · '+(sm.override===null||sm.override===undefined?'โหมดอัตโนมัติ':'Admin กำหนดเอง '+sm.override+' คัน');
+        if(!sm||!sm.ok||!lg||!lg.ok){ $('#cfg-sum').textContent=(lg&&lg.error)||'โหลดไม่สำเร็จ'; return; }
+        $('#cfg-sum').textContent='จำนวนตุ๊กๆ ตอนนี้ '+sm.cars+' คัน · นับอัตโนมัติจากยอดที่อนุมัติ '+sm.autoCars+' คัน · '+(sm.override===null||sm.override===undefined?'โหมดอัตโนมัติ':'Admin กำหนดเอง '+sm.override+' คัน');
         var f=el('form','qadd'), ip=el('input','fld'); ip.type='number'; ip.min=0; ip.max=500; ip.value=sm.cars; ip.setAttribute('aria-label','จำนวนตุ๊กๆ');
         var bt=el('button','abtn','บันทึก'); bt.type='submit'; var au=el('button','abtn','อัตโนมัติ'); au.type='button'; f.appendChild(ip); f.appendChild(bt); f.appendChild(au); box.appendChild(f);
         f.addEventListener('submit',function(e){ e.preventDefault(); B('adminCars',{cars:ip.value===''?null:+ip.value}).then(function(x){ if(x.ok){ loadSummary(); fillAdminCars(); } else toast(x.error); }); });
@@ -1928,10 +1928,10 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
       });
     }
     function fillAdminEvents(){
-      var box=$('#ad-list'); skel(box); $('#ad-sum').textContent='';
+      var box=$('#cfg-list'); skel(box); $('#cfg-sum').textContent='';
       B('adminEvents').then(function(r){
-        box.innerHTML=''; if(!r.ok){ $('#ad-sum').textContent=r.error; return; }
-        $('#ad-sum').textContent='ติ๊กเหตุการณ์เด่น เพื่อให้ปุ่ม Replay หน้าแรกเล่นซ้ำ (ไม่เกิน 10 วินาที)';
+        box.innerHTML=''; if(!r.ok){ $('#cfg-sum').textContent=r.error; return; }
+        $('#cfg-sum').textContent='ติ๊กเหตุการณ์เด่น เพื่อให้ปุ่ม Replay หน้าแรกเล่นซ้ำ (ไม่เกิน 10 วินาที)';
         if(!r.list.length) box.appendChild(el('p','note','ยังไม่มีเหตุการณ์'));
         r.list.forEach(function(x){
           var on=(x.highlight===true||String(x.highlight).toLowerCase()==='true'), row=el('label','qrow'); row.style.cursor='pointer';
@@ -1943,11 +1943,11 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
       });
     }
     function fillAdminQuotes(){
-      var box=$('#ad-list'); skel(box,3,'div'); $('#ad-sum').innerHTML='';
+      var box=$('#cfg-list'); skel(box,3,'div'); $('#cfg-sum').innerHTML='';
       B('adminQuotes').then(function(r){
-        box.innerHTML=''; if(!r.ok){ $('#ad-sum').textContent=r.error; return; }
+        box.innerHTML=''; if(!r.ok){ $('#cfg-sum').textContent=r.error; return; }
         var on=r.list.filter(function(x){return x.active===true||String(x.active).toLowerCase()==='true'}).length;
-        $('#ad-sum').textContent='คำพูดรถตุ๊กๆ '+r.list.length+' ข้อความ · เปิดใช้ '+on+' (ระบบสุ่มให้รถตุ๊กๆ พูดบนหน้าแรก)';
+        $('#cfg-sum').textContent='คำพูดรถตุ๊กๆ '+r.list.length+' ข้อความ · เปิดใช้ '+on+' (ระบบสุ่มให้รถตุ๊กๆ พูดบนหน้าแรก)';
         var f=el('form','qadd'), ip=el('input','fld'); ip.maxLength=80; ip.placeholder='พิมพ์คำพูด (ไม่เกิน 80 ตัวอักษร)'; ip.setAttribute('aria-label','คำพูดรถตุ๊กๆ');
         var bt=el('button','abtn','เพิ่ม'); bt.type='submit'; f.appendChild(ip); f.appendChild(bt); box.appendChild(f);
         var er=el('p','aerr'); box.appendChild(er);
@@ -1962,11 +1962,11 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
       });
     }
     function fillAdminMsgs(){
-      var box=$('#ad-list'); skel(box,3,'div'); $('#ad-sum').innerHTML='';
+      var box=$('#cfg-list'); skel(box,3,'div'); $('#cfg-sum').innerHTML='';
       B('adminMessages').then(function(r){
-        box.innerHTML=''; if(!r.ok){ $('#ad-sum').textContent=r.error; return; }
+        box.innerHTML=''; if(!r.ok){ $('#cfg-sum').textContent=r.error; return; }
         var list=r.list, open=list.filter(function(m){return m.status!=='done'}).length;
-        $('#ad-sum').textContent='ข้อความทั้งหมด '+list.length+' · ยังไม่จัดการ '+open;
+        $('#cfg-sum').textContent='ข้อความทั้งหมด '+list.length+' · ยังไม่จัดการ '+open;
         if(!list.length){ var p=document.createElement('p'); p.className='note'; p.textContent='ยังไม่มีข้อความ'; box.appendChild(p); return; }
         list.forEach(function(m){ try{
           var done=m.status==='done', d=document.createElement('div'); d.className='amsg'+(done?' done':'');
