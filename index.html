@@ -107,7 +107,7 @@ html body #v-profile .page,html body #v-myhist .page,html body #v-admin .page{ov
 .amsg .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
 .amsg .badge{padding:2px 10px;border-radius:999px;border:2px solid var(--ink);font-weight:800;font-size:.8rem;background:var(--yellow)}
 .amsg .badge.forgot{background:var(--pink);color:#fff}.amsg .badge.bug{background:var(--cyan)}
-.amsg .meta{font-size:.82rem;color:#555}
+.amsg .kv{font-size:.92rem;word-break:break-word;margin:2px 0}.amsg .meta{font-size:.82rem;color:#555}
 .amsg p{white-space:pre-wrap;word-break:break-word;margin:4px 0 8px}
 .amsg .acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .amsg .acts button{border:2px solid var(--ink);border-radius:8px;background:#fff;padding:4px 10px;font:600 .85rem 'Site','Prompt',sans-serif;cursor:pointer}
@@ -479,6 +479,10 @@ main{flex:1;display:flex;flex-direction:column}
       <h3>ส่งข้อความถึง Admin</h3>
       <label for="b-type">เรื่อง</label>
       <select id="b-type" class="fld"><option value="bug">แจ้งบัค</option><option value="other">อื่นๆ</option></select>
+      <label for="b-subj">หัวข้อ</label>
+      <input id="b-subj" class="fld" type="text" maxlength="100">
+      <label for="b-contact">ช่องทางติดต่อ</label>
+      <input id="b-contact" class="fld" type="text" maxlength="120" autocapitalize="off" spellcheck="false">
       <label for="b-text">ข้อความ</label>
       <textarea id="b-text" class="fld" rows="3" maxlength="500"></textarea>
       <p class="aerr" id="b-err" role="alert"></p>
@@ -936,6 +940,10 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
       <h3 class="ah">ส่งข้อความหา Admin</h3>
       <label for="m-who">Username หรือ Account โซเชียลที่เคยแจ้งไว้</label>
       <input id="m-who" class="fld" type="text" maxlength="120" autocapitalize="off" spellcheck="false">
+      <label for="m-contact">ช่องทางติดต่อ</label>
+      <input id="m-contact" class="fld" type="text" maxlength="120" autocapitalize="off" spellcheck="false">
+      <label for="m-subj">หัวข้อ</label>
+      <input id="m-subj" class="fld" type="text" maxlength="100" value="ลืมรหัสผ่าน">
       <label for="m-text">ข้อความ</label>
       <textarea id="m-text" class="fld" rows="3" maxlength="500">ลืมรหัสผ่าน ขอรีเซ็ตให้หน่อยครับ/ค่ะ</textarea>
       <p class="aerr" id="m-err" role="alert"></p>
@@ -1795,7 +1803,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     $('#btn-forgot').addEventListener('click',function(){ $('#f-login').classList.remove('on'); $('#f-admsg').classList.add('on'); $('#m-who').value=$('#l-user').value; });
     var rx={test:function(u){ return u.length>=1&&u.length<=30&&!/[\u0000-\u001f\u007f]/.test(u); }}, telrx=/^[0-9+\-\s]{8,20}$/;
     function entered(r){ setSess(r.token,r.user); prefill(); tab('login'); try{ location.hash='home'; }catch(e){} show('home'); window.dispatchEvent(new Event('resize')); }
-    function prefill(){}
+    function prefill(){ try{ var c=$('#b-contact'); if(c&&!c.value&&me&&me.social) c.value=me.social; }catch(e){} }
     $('#s-user').addEventListener('blur',function(){
       var u=this.value.normalize('NFC').trim().toLowerCase(); if(!rx.test(u)) return;
       B('checkUsername',{username:u}).then(function(r){ if(r&&r.ok) err('s-err',r.free?'Username นี้ใช้ได้':'Username นี้ถูกใช้แล้ว',r.free); });
@@ -1823,7 +1831,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
       e.preventDefault(); var f=e.target, w=$('#m-who').value.trim(), t=$('#m-text').value.trim();
       if(!w) return err('m-err','กรุณาระบุ Username หรือ Account โซเชียลที่เคยแจ้งไว้');
       if(!t) return err('m-err','กรุณาพิมพ์ข้อความ');
-      busy(f,true); B('sendMessage',{type:'forgot',who:w,text:t}).then(function(r){ busy(f,false); err('m-err',r.ok?'ส่งข้อความถึง Admin แล้ว':r.error,r.ok); });
+      busy(f,true); B('sendMessage',{type:'forgot',who:w,text:t,subject:$('#m-subj').value.trim(),contact:$('#m-contact').value.trim()}).then(function(r){ busy(f,false); err('m-err',r.ok?'ส่งข้อความถึง Admin แล้ว':r.error,r.ok); });
     });
     /* เมนูผู้ใช้ */
     var nav=$('.nav');
@@ -1853,7 +1861,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     $('#f-bug').addEventListener('submit',function(e){
       e.preventDefault(); var f=e.target, t=$('#b-text').value.trim();
       if(!t) return err('b-err','กรุณาพิมพ์ข้อความ');
-      busy(f,true); B('sendMessage',{type:$('#b-type').value,text:t}).then(function(r){ busy(f,false); if(r.ok) $('#b-text').value=''; err('b-err',r.ok?'ส่งถึง Admin แล้ว':r.error,r.ok); });
+      busy(f,true); B('sendMessage',{type:$('#b-type').value,text:t,subject:$('#b-subj').value.trim(),contact:$('#b-contact').value.trim()}).then(function(r){ busy(f,false); if(r.ok){ $('#b-text').value=''; $('#b-subj').value=''; } err('b-err',r.ok?'ส่งถึง Admin แล้ว':r.error,r.ok); });
     });
     function dt(x){ return new Date(x).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}); }
     function fillMy(){
@@ -1952,8 +1960,10 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
           var done=m.status==='done', d=document.createElement('div'); d.className='amsg'+(done?' done':'');
           var top=document.createElement('div'); top.className='top';
           var bd=document.createElement('span'); bd.className='badge '+m.type; bd.textContent=m.type==='forgot'?'ลืมรหัสผ่าน':(m.type==='bug'?'แจ้งบัค':'อื่นๆ');
-          var mt=document.createElement('span'); mt.className='meta'; mt.textContent='จาก: '+m.from+' · '+dt(m.time);
+          var mt=document.createElement('span'); mt.className='meta'; mt.textContent=dt(m.time);
           top.appendChild(bd); top.appendChild(mt); d.appendChild(top);
+          [['Username',m.from],['ช่องทางติดต่อ',m.contact||'-'],['หัวข้อ',m.subject||'-']].forEach(function(kv){ var l=document.createElement('div'); l.className='kv'; var b=document.createElement('b'); b.textContent=kv[0]+': '; l.appendChild(b); l.appendChild(document.createTextNode(String(kv[1]))); d.appendChild(l); });
+          var kb=document.createElement('div'); kb.className='kv'; var kk=document.createElement('b'); kk.textContent='ข้อความ: '; kb.appendChild(kk); d.appendChild(kb);
           var p=document.createElement('p'); p.textContent=m.text; d.appendChild(p);
           var ac=document.createElement('div'); ac.className='acts';
           if(m.type==='forgot'&&!done){
