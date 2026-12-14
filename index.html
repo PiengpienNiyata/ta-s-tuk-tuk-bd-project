@@ -124,15 +124,19 @@ html body .nav .brand img{height:100%;width:auto;display:block;pointer-events:no
 .loader.done{opacity:0;visibility:hidden;pointer-events:none}
 .lcard{display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 34px;background:#fff;border:5px solid var(--red);border-radius:22px;box-shadow:0 0 0 7px var(--orange),7px 10px 0 7px rgba(20,22,26,.25)}
 .lcard img{width:84px;height:84px;object-fit:contain;animation:lbob .9s ease-in-out infinite}
-.lring{width:34px;height:34px;border:5px solid #14161a;border-top-color:var(--pink);border-radius:50%;animation:spin .8s linear infinite}
+.lring{display:inline-block;width:34px;height:34px;background:url(favicon.png) center/contain no-repeat;animation:lbob .8s ease-in-out infinite}
+.lring.sm{width:24px;height:24px;vertical-align:middle}
 .lcard b{font:800 1.05rem 'Site','Kanit',sans-serif;color:var(--blue)}
 .lcard small{color:#666;font-size:.8rem;margin-top:-6px}
-button.loading{pointer-events:none;opacity:.75}
-button.loading::before{content:"";display:inline-block;width:1em;height:1em;margin-right:.55em;vertical-align:-.15em;border:3px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+button.loading{position:relative;pointer-events:none;color:transparent!important;text-shadow:none!important}
+button.loading::before{content:"";position:absolute;left:50%;top:50%;width:1.9em;height:1.9em;margin:-.95em 0 0 -.95em;background:url(favicon.png) center/contain no-repeat;animation:lbob .7s ease-in-out infinite}
+.catblock{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 10px;list-style:none;border:0!important;background:none!important}
+.catblock img{width:64px;height:64px;object-fit:contain;animation:lbob .8s ease-in-out infinite}
+.catblock b{font:800 .95rem 'Site','Kanit',sans-serif;color:var(--blue)}
 .skel{display:block;border:2px solid #e4e4e4!important;border-radius:10px;min-height:52px;margin-bottom:8px;list-style:none;background:linear-gradient(90deg,#f1f1f1 25%,#fafafa 50%,#f1f1f1 75%) 0 0/300px 100%,#f1f1f1;animation:shim 1.1s linear infinite}
 .skel.tall{min-height:92px}
 .map{position:relative}
-.map::before{content:"";position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border:5px solid #14161a;border-top-color:var(--pink);border-radius:50%;animation:spin .8s linear infinite}
+.map::before{content:"";position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;background:url(favicon.png) center/contain no-repeat;animation:lbob .8s ease-in-out infinite}
 .map iframe{position:relative;z-index:1;background:transparent}
 </style>
 <header class="nav">
@@ -858,7 +862,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
 </style>
 <div class="toast" id="toast" role="status"></div>
 
-<div id="loader" class="loader" role="status" aria-live="polite"><div class="lcard"><img src="favicon.png" alt=""><i class="lring"></i><b>กำลังโหลด…</b><small>รอสักครู่นะ</small></div></div>
+<div id="loader" class="loader" role="status" aria-live="polite"><div class="lcard"><img src="favicon.png" alt=""><b>กำลังโหลด…</b><small>รอสักครู่นะ</small></div></div>
 <!-- ===== ระบบสมาชิก (โหมดทดลอง: เก็บข้อมูลในเบราว์เซอร์ผ่าน localStorage) ===== -->
 <div id="auth" class="auth" role="dialog" aria-modal="true" aria-label="เข้าสู่ระบบ">
   <div class="acard">
@@ -1556,9 +1560,9 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     err.textContent='';
     if(!AU.logged()){err.textContent='กรุณา Log in ก่อน';return;}
     var fm=e.target, nm=$('#f-name').value.trim(), sn=slip.files[0].name;
-    $$('button[type=submit]',fm).forEach(function(b){ b.disabled=true; b.classList.add('loading'); b._t=b.textContent; b.textContent='กำลังบันทึก…'; });
+    $$('button[type=submit]',fm).forEach(function(b){ b.disabled=true; b.classList.add('loading'); });
     AU.record(v,nm,sn).then(function(r){
-      $$('button[type=submit]',fm).forEach(function(b){ b.disabled=false; b.classList.remove('loading'); b.textContent=b._t; });
+      $$('button[type=submit]',fm).forEach(function(b){ b.disabled=false; b.classList.remove('loading'); });
       if(r&&r.ok===false){ err.textContent=r.error||'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง'; return; }
       addAmount(v); histAdd(nm);
       toast('(ทดสอบ) บันทึก '+fmt(v)+' บาท แล้ว ยอดรวมด้านบนเพิ่มขึ้น');
@@ -1613,9 +1617,9 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
         .then(function(r){ clearTimeout(to); return r.json(); }).catch(function(){ clearTimeout(to); return {ok:false,error:'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้หรือช้าเกินไป ลองใหม่อีกครั้ง'}; })
         .then(function(r){ if(r&&r.auth&&me){ setSess(null,null); show('home'); } return r; });
     }
-    function skel(el,n,tag,tall){ el.innerHTML=''; for(var i=0;i<n;i++){ var d=document.createElement(tag); d.className='skel'+(tall?' tall':''); el.appendChild(d); } }
+    function skel(el,n,tag){ el.innerHTML=''; var d=document.createElement(tag); d.className='catblock'; d.innerHTML='<img src="favicon.png" alt=""><b>กำลังโหลด…</b>'; el.appendChild(d); }
     function err(id,t,good){ var e=$('#'+id); e.textContent=t||''; e.classList.toggle('ok',!!good); }
-    function busy(f,on){ $$('button[type=submit]',f).forEach(function(b){ b.disabled=on; b.classList.toggle('loading',on); if(on){ b._t=b.textContent; b.textContent='กำลังดำเนินการ…'; } else if(b._t){ b.textContent=b._t; } }); }
+    function busy(f,on){ $$('button[type=submit]',f).forEach(function(b){ b.disabled=on; b.classList.toggle('loading',on); }); }
     function applyRole(){
       var b=document.body, on=!!me, adm=on&&me.role==='admin';
       b.classList.toggle('authed',on); b.classList.toggle('is-admin',adm); b.classList.toggle('role-user',on&&!adm);
@@ -1693,7 +1697,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     });
     function dt(x){ return new Date(x).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}); }
     function fillMy(){
-      var l=$('#mh-list'); skel(l,4,'li'); $('#mh-sum').textContent='กำลังโหลด…';
+      var l=$('#mh-list'); skel(l,4,'li'); $('#mh-sum').innerHTML='<i class="lring sm"></i>';
       B('myDonations').then(function(r){
         l.innerHTML=''; if(!r.ok){ $('#mh-sum').textContent=r.error; return; }
         var sum=0; r.list.forEach(function(d){ sum+=+d.amount; var li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('b'); a.textContent=dt(d.time)+(d.status&&d.status!=='approved'?' · '+(d.status==='pending'?'รอตรวจสอบ':'ไม่ผ่าน'):''); b.textContent=fmt(d.amount)+' บาท'; li.appendChild(a); li.appendChild(b); l.appendChild(li); });
@@ -1702,7 +1706,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
       });
     }
     function fillAdmin(){
-      var box=$('#ad-list'); skel(box,3,'div',true); $('#ad-sum').textContent='กำลังโหลด…';
+      var box=$('#ad-list'); skel(box,3,'div',true); $('#ad-sum').innerHTML='<i class="lring sm"></i>';
       B('adminMessages').then(function(r){
         box.innerHTML=''; if(!r.ok){ $('#ad-sum').textContent=r.error; return; }
         var list=r.list, open=list.filter(function(m){return m.status!=='done'}).length;
