@@ -21,9 +21,9 @@ button,input,textarea{font:inherit;color:inherit}
 .replaylist button{display:flex;justify-content:space-between;gap:8px;width:100%;border:0;background:none;padding:7px 8px;border-radius:8px;font:700 .82rem 'Site','Kanit',sans-serif;text-align:left;cursor:pointer}
 .replaylist button:hover{background:#ffe27a}.replaylist small{color:#666;font-weight:500;white-space:nowrap}
 html body .madd input{flex:1 1 90px;min-width:0;border:3px solid var(--ink);border-radius:10px;padding:6px;background:#fff;color:#14161a;font:800 .95rem 'Site','Kanit',sans-serif;text-align:center}
-.bomber{position:absolute;left:0;top:0;z-index:9500;width:170px;pointer-events:none;will-change:transform}
+.bomber{scale:var(--bk,1);position:absolute;left:0;top:0;z-index:9500;width:170px;pointer-events:none;will-change:transform}
 .bomber svg{width:100%;display:block;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.25))}
-.bomb{position:absolute;left:0;top:0;z-index:9400;width:16px;height:26px;margin:-13px 0 0 -8px;border-radius:50% 50% 45% 45%;background:#222;border:2px solid #000;pointer-events:none;will-change:transform}
+.bomb{scale:var(--bk,1);position:absolute;left:0;top:0;z-index:9400;width:16px;height:26px;margin:-13px 0 0 -8px;border-radius:50% 50% 45% 45%;background:#222;border:2px solid #000;pointer-events:none;will-change:transform}
 .bomb::after{content:'';position:absolute;left:3px;top:-6px;width:6px;height:6px;background:#ff922b;border-radius:50%}
 @media(max-width:700px){.bomber{width:110px}}
 </style>
@@ -121,7 +121,7 @@ input,textarea,select,button{font-family:inherit}
 .amsg .acts a{font-weight:800;color:var(--blue)}
 .qadd{display:flex;gap:8px;margin-bottom:6px}.qadd input{flex:1;min-width:0}.qadd button{flex:none;width:auto;margin:0;padding:8px 18px}
 .qrow{display:flex;gap:8px;align-items:center;border:3px solid var(--ink);border-radius:12px;background:#fff;padding:8px 10px}.qrow.off{opacity:.55}.qrow span{flex:1;min-width:0;word-break:break-word}.qrow button{border:2px solid var(--ink);border-radius:8px;background:#fff;padding:3px 10px;font:600 .85rem inherit;cursor:pointer}
-.qb{position:absolute;left:0;top:0;z-index:9400;max-width:230px;pointer-events:none;background:#fff;border:3px solid #14161a;border-radius:14px;padding:5px 11px;font:800 .95rem/1.2 'Site','Kanit',sans-serif;color:#14161a;box-shadow:3px 3px 0 #14161a;animation:qin .25s ease-out;will-change:transform}
+.qb{scale:var(--qk,1);transform-origin:22px 100%;position:absolute;left:0;top:0;z-index:9400;max-width:230px;pointer-events:none;background:#fff;border:3px solid #14161a;border-radius:14px;padding:5px 11px;font:800 .95rem/1.2 'Site','Kanit',sans-serif;color:#14161a;box-shadow:3px 3px 0 #14161a;animation:qin .25s ease-out;will-change:transform}
 .qb::after{content:"";position:absolute;left:22px;bottom:-11px;width:14px;height:14px;background:#fff;border-right:3px solid #14161a;border-bottom:3px solid #14161a;transform:rotate(45deg)}
 @keyframes qin{from{opacity:0;scale:.5}to{opacity:1;scale:1}}
 @media (max-width:699px){
@@ -202,7 +202,7 @@ main{flex:1;display:flex;flex-direction:column}
 @keyframes puff{from{opacity:.75;scale:.5;translate:0 0}to{opacity:0;scale:2;translate:-70px -16px}}
 .demo{position:absolute;left:12px;top:44px;z-index:7;background:rgba(255,255,255,.92);border-radius:10px;padding:8px 10px;font-size:.78rem;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .demo button{border:1px solid var(--ink);background:#fff;border-radius:6px;padding:3px 9px;cursor:pointer}
-.tlight{position:absolute;right:12px;top:10px;z-index:7;display:flex;align-items:center;gap:8px;background:#14161a;color:#fff;border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:600}
+.tlight{scale:var(--lk,1);transform-origin:100% 0;position:absolute;right:12px;top:10px;z-index:7;display:flex;align-items:center;gap:8px;background:#14161a;color:#fff;border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:600}
 .tlight i{width:14px;height:14px;border-radius:50%;background:#444;display:block}
 .tpole{position:absolute;left:0;bottom:0;width:12px;height:min(630px,96%);margin-left:-6px;background:#2a2d33;z-index:9;pointer-events:none;will-change:transform}
 .tpole .lamp{position:absolute;left:50%;top:-6px;width:40px;height:92px;margin-left:-20px;background:#14161a;border-radius:10px;border:2px solid #000}
@@ -223,7 +223,7 @@ main{flex:1;display:flex;flex-direction:column}
 @keyframes flame{from{opacity:.95;scale:1;translate:0 0}to{opacity:0;scale:.3;translate:0 -50px}}
 .boom{position:absolute;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:6px solid #ffd43b;background:rgba(255,146,43,.7);pointer-events:none;z-index:8500;animation:boom .45s ease-out forwards}
 @keyframes boom{from{scale:.2;opacity:1}to{scale:2.2;opacity:0}}
-.truck{position:absolute;top:0;left:0;z-index:9000;will-change:transform;pointer-events:none}.truck img{display:block;width:100%;height:100%;object-fit:fill;filter:drop-shadow(-6px 0 0 rgba(0,0,0,.25))}
+.truck{scale:var(--tk,1);transform-origin:100% 100%;position:absolute;top:0;left:0;z-index:9000;will-change:transform;pointer-events:none}.truck img{display:block;width:100%;height:100%;object-fit:fill;filter:drop-shadow(-6px 0 0 rgba(0,0,0,.25))}
 @keyframes rough{0%{translate:0 0}20%{translate:1px -2px}40%{translate:-1px 1px}60%{translate:1px -1px}80%{translate:-1px 2px}100%{translate:0 0}}
 </style>
 <main>
@@ -502,7 +502,7 @@ main{flex:1;display:flex;flex-direction:column}
 <section class="view" id="v-admin">
   <div class="page">
     <h2>ตั้งค่า Admin</h2>
-    <div class="atabs cfgtabs" id="cfgtabs"><button type="button" data-ad="msg" class="on">ข้อความ</button><button type="button" data-ad="tx">รายการโดเนท</button><button type="button" data-ad="cars">ตุ๊กๆ</button><button type="button" data-ad="events">เหตุการณ์</button><button type="button" data-ad="quote">คำพูดรถตุ๊กๆ</button></div>
+    <div class="atabs cfgtabs" id="cfgtabs"><button type="button" data-ad="msg" class="on">ข้อความ</button><button type="button" data-ad="tx">รายการโดเนท</button><button type="button" data-ad="cars">ตุ๊กๆ</button><button type="button" data-ad="events">เหตุการณ์</button><button type="button" data-ad="quote">คำพูดรถตุ๊กๆ</button><button type="button" data-ad="skin">ฉาก/สกิน</button></div>
     <p class="note" id="cfg-sum" style="margin:0 0 10px"></p>
     <div id="cfg-list" class="cfglist"></div>
   </div>
@@ -584,6 +584,7 @@ body{background:radial-gradient(circle at 1.5px 1.5px,rgba(255,106,26,.45) 1.6px
 .demo select option{color:#14161a;background:#fff}
 .demo select{color:#14161a;grid-column:1/-1;font:600 .7rem 'Site','Prompt',sans-serif;padding:4px;border:2px solid var(--ink);border-radius:6px;background:#fff}
 .demo #callGo{grid-column:1/-1;background:var(--pink);color:#fff;font-weight:800;font-size:.8rem}
+.planeFly .pbob{pointer-events:auto;cursor:pointer}
 .planeFly{position:fixed;left:0;top:50%;margin-top:calc(-75px*var(--k,1));z-index:2147483000;pointer-events:none;width:max-content;will-change:transform}
 .pbob{display:flex;align-items:center;animation:pbob 1.4s ease-in-out infinite alternate}
 @keyframes pbob{from{translate:0 -9px}to{translate:0 9px}}
@@ -958,7 +959,15 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
   var $=function(s,r){return (r||document).querySelector(s)};
   var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   var fmt=function(n){return Math.round(n).toLocaleString('th-TH')};
-  var STEP=1500;
+  var STEP=1500, TSK=['tuk.png'], TUKM=1, CFG={carSize:1,bgSpeed:1,roadSpeed:1,dogSize:1,truckSize:1,planeSize:1,bomberSize:1,quoteSize:1,lightSize:1};   /* TSK = สกินที่ใช้ได้, TUKM = ตัวคูณขนาดรถ (Admin ตั้ง) */
+  function applyCfg(c){
+    for(var k in CFG){ if(c[k]!==undefined&&isFinite(+c[k])) CFG[k]=+c[k]; }
+    TUKM=CFG.carSize;
+    var st=document.documentElement.style;
+    st.setProperty('--tk',CFG.truckSize); st.setProperty('--bk',CFG.bomberSize); st.setProperty('--qk',CFG.quoteSize); st.setProperty('--lk',CFG.lightSize);
+  }
+  function pickSkin(){ return TSK[Math.floor(Math.random()*TSK.length)]; }
+  function reskin(){ cars.forEach(function(c){ if(c.dog||!c.el) return; var im=c.el.querySelector('img'); if(!im) return; if(!c.sk||TSK.indexOf(c.sk)<0){ c.sk=pickSkin(); im.src=c.sk; } }); }
 
   /* ---------- routing (hash) ---------- */
   var views=['home','details','giveaway','donate','history','profile','myhist','admin'];
@@ -1033,7 +1042,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
   }
   function layout(W){
     var nd=NEED<=1?NEED:Math.ceil(NEED*1.3), np=Math.max(12,Math.round(20*ROADH/374)), cols=Math.max(1,Math.ceil(nd/np));
-    var ns=Math.floor(.7*Math.max(.3,Math.min(ROADH*2/3/194,((W*FRAC-MINX+GX)/cols-GX)/290))*100*((window.innerWidth<700||window.innerHeight<500)?1.32:1))/100;   /* มือถือ: รถใหญ่ขึ้น (1.15 x 1.15) */   /* พอดี 3 คอลัมน์ในช่วง 60% */
+    var ns=Math.floor(.7*Math.max(.3,Math.min(ROADH*2/3/194,((W*FRAC-MINX+GX)/cols-GX)/290))*100*((window.innerWidth<700||window.innerHeight<500)?1.32:1)*TUKM)/100;   /* มือถือ: รถใหญ่ขึ้น (1.15 x 1.15) */   /* พอดี 3 คอลัมน์ในช่วง 60% */
     var need=NEED<=1?NEED:Math.ceil(NEED*1.3);                      /* ย่อรถให้พอดีกับจำนวนคันที่ต้องแสดง (เผื่อที่ขยับ) */
 
     if(ns===S && np===NP && ROADH===RH0) return; RH0=ROADH;
@@ -1071,11 +1080,11 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     var act=cars.filter(function(q){return !q.dog});
     while(act.length>n){ var xr=act.pop(); release(xr); if(xr.el.parentNode) xr.el.parentNode.removeChild(xr.el); cars.splice(cars.indexOf(xr),1); }
     while(cars.filter(function(q){return !q.dog}).length<n){
-      var el=document.createElement('div'); el.className='car tuk'; el.innerHTML='<img src="tuk.png" alt="" draggable="false">';
+      var el=document.createElement('div'); el.className='car tuk'; var sk=pickSkin(); el.innerHTML='<img alt="" draggable="false">'; el.firstChild.onerror=function(){ this.onerror=null; this.src='tuk.png'; }; el.firstChild.src=sk;
       el.style.visibility='hidden';
       el.style.animationDuration=rnd(.12,.2).toFixed(2)+'s'; el.style.animationDelay='-'+rnd(0,1).toFixed(2)+'s';   /* สั่นเหมือนถนนขรุขระ */
       lanesEl.appendChild(el);
-      cars.push({el:el,x:0,y:0,r:0,wait:true,in:false,speed:0,base:rnd(-90,140),retime:rnd(2,5),wt:rnd(2,5),state:'cruise',pass:null,by:null,pt:0});
+      cars.push({sk:sk,el:el,x:0,y:0,r:0,wait:true,in:false,speed:0,base:rnd(-90,140),retime:rnd(2,5),wt:rnd(2,5),state:'cruise',pass:null,by:null,pt:0});
     }
   }
   /* ปล่อยรถเข้าจากขอบซ้ายนอกจอแล้วให้ขับเลื่อนเข้ามา: ต้องเป็น path ที่ว่าง และตรงนั้นไม่มีรถอยู่ (เว้นกว้างกว่าปกติ) */
@@ -1326,7 +1335,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     if(dogPend&&!dogO){
       dogPend=false;
       var el=document.createElement('div'); el.className='car'; el.textContent='หมา'; el.style.background='#8d5a2b';
-      el.className='car dog'; var w=Math.max(120,SW*.8), gapH=ROADH+EXT-2*194*S-10, h=Math.max(40,Math.min(ROADH/3,gapH)), dy=194*S+5+(gapH-h)/2;
+      el.className='car dog'; var w=Math.max(120,SW*.8)*CFG.dogSize, gapH=ROADH+EXT-2*194*S-10, h=Math.max(40,Math.min(ROADH/3,gapH))*CFG.dogSize, dy=194*S+5+(gapH-h)/2;
       el.style.width=w+'px'; el.style.height=h+'px'; el.style.zIndex=5000;
       el.textContent=''; el.style.background='transparent'; el.style.border='0'; el.style.boxShadow='none';   /* กล่องหมาเดิมยังเป็นหน้าตาที่ชน (ไม่เปลี่ยนขนาด) แค่ซ่อนสีไว้ แล้ววางภาพแมวทับ */
       var im=document.createElement('img'); im.className='catimg'; im.src='cat.png'; im.alt=''; im.draggable=false; el.appendChild(im);
@@ -1398,9 +1407,9 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     bgT+=dt;
     var v=(1-Math.exp(-bgT/2.2))*(1+.1*Math.sin(bgT*1.3)+.05*Math.sin(bgT*3.1));   /* เร่งจากช้าไปเร็ว แล้วเร่ง-ผ่อนสลับเบาๆ */
     if(apT>0) v*=Math.max(0,1-Math.pow(Math.min(1,apT/AP),1.5));   /* เบรกก่อนถึงไฟแดง */
-    rdV=RD_MAX*v;
+    rdV=RD_MAX*v*CFG.roadSpeed;
     var ph=(window.innerWidth<700||window.innerHeight<500)?.5:1;   /* มือถือ: ถนน+พื้นหลังช้าลง 50% */
-    bgOff+=BG_MAX*BG_SLOW*v*dt*ph; rdOff+=RD_MAX*v*dt*ph;
+    bgOff+=BG_MAX*BG_SLOW*v*dt*ph*CFG.bgSpeed; rdOff+=RD_MAX*v*dt*ph*CFG.roadSpeed;
     heroEl.style.setProperty('--bgx',(-(bgOff%BGW)).toFixed(1)+'px');
     heroEl.style.setProperty('--rdx',(-(rdOff%100)).toFixed(1)+'px');
   }
@@ -1501,7 +1510,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     planeBusy=true;
     var d=PLANE[rank-1]||PLANE[0], vw=window.innerWidth;
     var w=document.createElement('div'); w.className='planeFly';
-    w.style.setProperty('--k',Math.max(.4,Math.min(1,vw/1500,window.innerHeight/800)).toFixed(2));   /* ย่อเครื่องบินตามขนาดจอ */
+    w.style.setProperty('--k',(Math.max(.4,Math.min(1,vw/1500,window.innerHeight/800))*CFG.planeSize).toFixed(3));   /* ย่อเครื่องบินตามขนาดจอ */
     w.innerHTML='<div class="pbob"><svg class="pl" viewBox="0 0 190 90" width="170" height="80" aria-hidden="true">'+
       '<path d="M146 38 L166 8 Q178 6 176 20 L170 42Z" fill="#153a9e" stroke="#14161a" stroke-width="3" stroke-linejoin="round"/>'+
       '<path d="M150 50 L188 46 L186 58 L148 60Z" fill="#153a9e" stroke="#14161a" stroke-width="3" stroke-linejoin="round"/>'+
@@ -1524,6 +1533,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     var cx=Math.max(0,(vw-W)/2);
     var a=w.animate([{transform:'translateX('+(vw+60)+'px)'},{transform:'translateX('+cx+'px)'}],{duration:2200,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'});
     var hold=null, leaving=false, forced=false, cbs=[];
+    w.addEventListener('click',function(){ if(curP&&curP.leave) curP.leave(function(){}); });   /* กดที่เครื่องบิน = บินออกไปทันที */
     function exitNow(x,dur){
       leaving=true; fireworks();
       var b=w.animate([{transform:'translateX('+x+'px)'},{transform:'translateX('+(-W-80)+'px)'}],{duration:dur,easing:'cubic-bezier(.5,0,.9,.6)',fill:'forwards'});
@@ -1694,6 +1704,8 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     return AU.call('summary').then(function(r){
       if(!r||!r.ok) return;
       lastSum=r; applySync(r);
+      if(r.skins&&r.skins.length&&r.skins.join('|')!==TSK.join('|')){ TSK=r.skins; reskin(); }
+      if(r.cfg) applyCfg(r.cfg);
       if(r.cars!==carsN){ carsN=r.cars; render(shown); }
       var ce=$('#carEdit'); if(ce&&document.activeElement!==ce) ce.value=r.cars;
       if(r.total!==srvTotal){ srvTotal=r.total; total=r.total; setTotal(total); }
@@ -1886,7 +1898,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
       });
     }
     var adTab='msg';
-    function fillAdmin(){ if(adTab==='tx') fillAdminTx(); else if(adTab==='quote') fillAdminQuotes(); else if(adTab==='cars') fillAdminCars(); else if(adTab==='events') fillAdminEvents(); else fillAdminMsgs(); }
+    function fillAdmin(){ if(adTab==='tx') fillAdminTx(); else if(adTab==='quote') fillAdminQuotes(); else if(adTab==='cars') fillAdminCars(); else if(adTab==='events') fillAdminEvents(); else if(adTab==='skin') fillAdminSkins(); else fillAdminMsgs(); }
     $$('#cfgtabs [data-ad]').forEach(function(b){ b.addEventListener('click',function(){ adTab=b.dataset.ad; $$('#cfgtabs button').forEach(function(x){ x.classList.toggle('on',x===b); }); fillAdmin(); }); });
     function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
     function fillAdminTx(){
@@ -1940,6 +1952,66 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
           row.appendChild(cb); row.appendChild(el('span','',(EVL[x.type]||x.type)+' · '+dt(x.time)+(x.by&&x.by!=='auto'?' (Admin: '+x.by+')':' (อัตโนมัติ)')));
           box.appendChild(row);
         });
+      });
+    }
+    function fileToPng(file,maxW,cb){
+      var fr=new FileReader(); fr.onload=function(){ var im=new Image(); im.onload=function(){
+        var w=Math.min(maxW,im.naturalWidth), h=Math.round(im.naturalHeight*w/im.naturalWidth), cv=document.createElement('canvas'); cv.width=w; cv.height=h;
+        cv.getContext('2d').drawImage(im,0,0,w,h); cb(cv.toDataURL('image/png'));
+      }; im.onerror=function(){ cb(null); }; im.src=fr.result; }; fr.onerror=function(){ cb(null); }; fr.readAsDataURL(file);
+    }
+    function fillAdminSkins(){
+      var box=$('#cfg-list'); skel(box,3,'div'); $('#cfg-sum').textContent='';
+      B('adminSkins').then(function(r){
+        box.innerHTML=''; if(!r.ok){ $('#cfg-sum').textContent=r.error; return; }
+        $('#cfg-sum').textContent='ตั้งความเร็ว/ขนาดของฉาก และสกินตุ๊กๆ · รถแต่ละคันจะสุ่มสกินจากที่เปิดใช้งาน';
+        /* ปรับค่าฉาก: ความเร็ว + ขนาดทุก action */
+        box.appendChild(el('p','note','ปรับความเร็วและขนาด (100% = ค่าปกติ) · มีผลกับทุกคนภายใน ~10 วินาที'));
+        var DEFS=[['bgSpeed','ความเร็วพื้นหลัง',0,300],['roadSpeed','ความเร็วถนน',0,300],['carSize','ขนาดรถตุ๊กๆ',50,130],['dogSize','ขนาดหมา',50,200],['truckSize','ขนาดรถบรรทุก',50,150],['planeSize','ขนาดเครื่องบินป้ายชื่อ',50,150],['bomberSize','ขนาดเครื่องบินทิ้งระเบิด/ระเบิด',50,250],['quoteSize','ขนาดกล่องคำพูดรถ',70,200],['lightSize','ขนาดป้ายไฟแดง',70,180]];
+        var cf=el('form',''), ins={};
+        DEFS.forEach(function(d){
+          var rw=el('div','qrow'); rw.style.alignItems='center'; rw.style.gap='8px';
+          var nmE=el('span','',d[1]); nmE.style.cssText='flex:0 0 190px;font-weight:700';
+          var rg=document.createElement('input'); rg.type='range'; rg.min=d[2]; rg.max=d[3]; rg.step=5; rg.value=Math.round(((r.cfg||{})[d[0]]||1)*100); rg.setAttribute('aria-label',d[1]); rg.style.flex='1 1 120px';
+          var lb=el('b','',rg.value+'%'); lb.style.cssText='flex:0 0 52px;text-align:right'; rg.addEventListener('input',function(){ lb.textContent=rg.value+'%'; });
+          ins[d[0]]=rg; rw.appendChild(nmE); rw.appendChild(rg); rw.appendChild(lb); cf.appendChild(rw);
+        });
+        var bw=el('div','qadd'), sv=el('button','abtn','บันทึกทั้งหมด'); sv.type='submit'; var rs=el('button','abtn','รีเซ็ตทั้งหมด 100%'); rs.type='button'; bw.appendChild(sv); bw.appendChild(rs); cf.appendChild(bw); box.appendChild(cf);
+        function saveCfg(vals){ B('adminCfg',{values:vals}).then(function(x){ if(x.ok){ toast('บันทึกแล้ว'); loadSummary(); } else toast(x.error); }); }
+        cf.addEventListener('submit',function(e){ e.preventDefault(); var v={}; for(var k in ins) v[k]=ins[k].value/100; saveCfg(v); });
+        rs.addEventListener('click',function(){ var v={}; for(var k in ins){ ins[k].value=100; ins[k].dispatchEvent(new Event('input')); v[k]=1; } saveCfg(v); });
+        /* เพิ่มสกิน */
+        box.appendChild(el('p','note','เพิ่มสกินใหม่ (รูปพื้นหลังโปร่งใส PNG ใส่ได้ · ควรเป็นรถหันหน้าไปทางเดียวกับรูปเดิม)'));
+        var af=el('form','qadd'), nm=document.createElement('input'); nm.className='fld'; nm.type='text'; nm.maxLength=40; nm.placeholder='ชื่อสกิน'; nm.setAttribute('aria-label','ชื่อสกิน');
+        var fi=document.createElement('input'); fi.type='file'; fi.accept='image/png,image/webp,image/jpeg'; fi.setAttribute('aria-label','ไฟล์รูปสกิน');
+        var ab=el('button','abtn','เพิ่มสกิน'); ab.type='submit'; var msg=el('span','meta','');
+        af.appendChild(nm); af.appendChild(fi); af.appendChild(ab); af.appendChild(msg); box.appendChild(af);
+        af.addEventListener('submit',function(e){
+          e.preventDefault(); if(!fi.files[0]){ msg.textContent='เลือกไฟล์รูปก่อน'; return; }
+          msg.textContent='กำลังเตรียมรูป…';
+          fileToPng(fi.files[0],700,function(u){
+            if(u&&u.length>3300000) return fileToPng(fi.files[0],420,function(u2){ send(u2); });
+            send(u);
+          });
+          function send(u){
+            if(!u){ msg.textContent='อ่านรูปไม่ได้'; return; }
+            B('adminSkinAdd',{name:nm.value.trim()||fi.files[0].name.replace(/\.[^.]+$/,''),data:u}).then(function(x){ if(x.ok){ toast('เพิ่มสกินแล้ว'); loadSummary(); fillAdminSkins(); } else msg.textContent=x.error; });
+          }
+        });
+        /* รายการ */
+        box.appendChild(el('p','note','สกินทั้งหมด'));
+        function row(id,name,url,on,canDel){
+          var rw=el('div','qrow'); rw.style.alignItems='center';
+          var im=document.createElement('img'); im.src=url; im.alt=''; im.style.cssText='width:84px;height:56px;object-fit:contain;flex:none;background:repeating-conic-gradient(#e7e7e7 0 25%,#fff 0 50%) 0 0/14px 14px;border:2px solid var(--ink);border-radius:8px';
+          var lab=el('label','',''); lab.style.cssText='display:flex;gap:6px;align-items:center;cursor:pointer;flex:1 1 auto';
+          var cb=document.createElement('input'); cb.type='checkbox'; cb.checked=on; cb.style.cssText='width:20px;height:20px;flex:none'; lab.appendChild(cb); lab.appendChild(el('span','',name+' · ใช้งาน'));
+          cb.addEventListener('change',function(){ B('adminSkinUpdate',{id:id,active:cb.checked}).then(function(x){ if(x.ok) loadSummary(); else { toast(x.error); cb.checked=!cb.checked; } }); });
+          rw.appendChild(im); rw.appendChild(lab);
+          if(canDel){ var del=el('button','','ลบ'); del.type='button'; del.style.cssText='flex:none;width:auto;border:3px solid var(--ink);border-radius:10px;background:#fff;color:#c92a2a;padding:6px 14px;font:800 .9rem \'Site\',\'Kanit\',sans-serif;cursor:pointer'; del.addEventListener('click',function(){ if(!confirm('ลบสกินนี้?')) return; B('adminSkinUpdate',{id:id,remove:true}).then(function(x){ if(x.ok){ loadSummary(); fillAdminSkins(); } else toast(x.error); }); }); rw.appendChild(del); }
+          box.appendChild(rw);
+        }
+        row('default','สกินเดิม','tuk.png',r.defOn,false);
+        r.list.forEach(function(s){ row(s.id,s.name||'สกิน',s.url,s.active===true||String(s.active).toLowerCase()==='true',true); });
       });
     }
     function fillAdminQuotes(){
