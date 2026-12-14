@@ -443,6 +443,9 @@ main{flex:1;display:flex;flex-direction:column}
 .hist{list-style:none;padding:0;display:grid;gap:8px;margin-top:6px}
 .hist li{display:flex;align-items:center;gap:12px;padding:10px 14px;border:3px solid var(--ink);border-radius:12px;background:#fff;box-shadow:3px 3px 0 var(--yellow)}
 .hist li:first-child{background:#fffbe0;border-color:var(--red)}
+.histbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.histsort{border:3px solid #14161a;background:#ffd84d;border-radius:999px;padding:4px 14px;font:800 .85rem 'Site','Kanit',sans-serif;box-shadow:2px 2px 0 #14161a;cursor:pointer}
+.histsort:active{transform:translate(2px,2px);box-shadow:none}
 .hist .hn{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hist .ht{font-family:'Site','Russo One','Prompt',sans-serif;color:var(--blue);font-size:.98rem;white-space:nowrap;font-variant-numeric:tabular-nums}
 </style>
@@ -504,7 +507,7 @@ main{flex:1;display:flex;flex-direction:column}
 <section class="view" id="v-history">
   <div class="page">
     <h2>ประวัติการโดเนท</h2>
-    <p class="note" style="margin:0 0 12px">เรียงจากใหม่ไปเก่า · รูปแบบเวลา dd/mm/yy hh:mm (แสดงเฉพาะรายการที่ Admin อนุมัติแล้ว)</p>
+    <div class="histbar"><p class="note" style="margin:0">แสดงหลังตรวจสอบสลิปแล้ว</p><button type="button" id="histSort" class="histsort" title="เปลี่ยนการเรียงลำดับ">⇅ ใหม่ → เก่า</button></div>
     <ol class="hist" id="histList"></ol>
   </div>
 </section>
@@ -1633,12 +1636,12 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
   ledBuild([]);
 
   /* ---------- ประวัติการโดเนท: ชื่อ + เวลา (dd/mm/yy hh:mm) ไม่แสดงยอดเงิน เรียงใหม่ → เก่า ---------- */
-  var HISTD=[];
+  var HISTD=[], hsi=0, HSORT=[{t:'ใหม่ → เก่า',f:function(a,b){ return b.d-a.d; }},{t:'เก่า → ใหม่',f:function(a,b){ return a.d-b.d; }},{t:'ชื่อ ก → ฮ',f:function(a,b){ return String(a.n).localeCompare(String(b.n),'th')||(b.d-a.d); }}];
   function p2(n){ return (n<10?'0':'')+n; }
   function fmtT(d){ return p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+p2(d.getFullYear()%100)+' '+p2(d.getHours())+':'+p2(d.getMinutes()); }
   function renderHist(){
     var ul=$('#histList'); if(!ul) return;
-    HISTD.sort(function(a,b){ return b.d-a.d; });
+    HISTD.sort(HSORT[hsi].f);
     ul.innerHTML='';
     HISTD.forEach(function(h){
       var li=document.createElement('li'), n=document.createElement('span'), t=document.createElement('span');
@@ -1647,6 +1650,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     });
   }
   renderHist();
+  $('#histSort').addEventListener('click',function(){ hsi=(hsi+1)%HSORT.length; this.textContent='⇅ '+HSORT[hsi].t; renderHist(); });
 
 
   /* ---------- ข้อมูลจริงจาก Google Sheet: ยอดรวม / Top 7 / ประวัติ / คำพูดรถตุ๊กๆ (ดึงทุก 10 วินาที) ---------- */
