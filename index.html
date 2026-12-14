@@ -113,6 +113,7 @@ html body .nav .brand{background:none!important;border:0!important;box-shadow:no
 html body .nav .brand img{height:100%;width:auto;display:block;pointer-events:none}
 @media (max-width:699px){html body .nav .brand{height:40px}}
 @media (max-height:500px){html body .nav .brand{height:34px}}
+.map iframe{display:block;width:100%;height:100%;border:0;border-radius:11px;min-height:inherit}
 </style>
 <header class="nav">
   <button class="brand" data-go="home" aria-label="ท้ายแว๊นหมวย"><img src="logo.png" alt="ท้ายแว๊นหมวย"></button>
@@ -210,7 +211,7 @@ main{flex:1;display:flex;flex-direction:column}
 <style>
 .page{max-width:960px;width:100%;margin:0 auto;padding:28px 20px 48px}
 .page h2{font-size:1.5rem;margin-bottom:16px}
-.map{height:320px;border:2px dashed #9ca3af;border-radius:14px;display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(45deg,#f1f0ea,#f1f0ea 14px,#ebeae3 14px,#ebeae3 28px);color:var(--muted)}
+.map{overflow:hidden;height:320px;border:2px dashed #9ca3af;border-radius:14px;display:grid;place-items:center;text-align:center;background:repeating-linear-gradient(45deg,#f1f0ea,#f1f0ea 14px,#ebeae3 14px,#ebeae3 28px);color:var(--muted)}
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
 .info div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
 .info small{color:var(--muted);display:block}
@@ -219,11 +220,11 @@ main{flex:1;display:flex;flex-direction:column}
 <section class="view" id="v-details">
   <div class="page">
     <h2>รายละเอียด</h2>
-    <div class="map"><div><b>Google Map</b><br><small>ฝัง iframe แผนที่ตรงนี้ (ตอนทำจริงบนเว็บของคุณ)</small></div></div>
+    <div class="map"><iframe title="แผนที่ โซนสยาม กรุงเทพฯ" src="https://www.google.com/maps?q=13.7456,100.5341(%E0%B8%AA%E0%B8%A2%E0%B8%B2%E0%B8%A1)&z=16&hl=th&output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
     <div class="info">
       <div><small>วันที่</small><b>ตอนนี้ – 3 ม.ค.</b></div>
       <div><small>เวลา</small><b>00:00 – 00:00 น.</b></div>
-      <div><small>สถานที่</small><b>ชื่อสถานที่ (ตัวอย่าง)</b></div>
+      <div><small>สถานที่</small><b>โซนสยาม กรุงเทพฯ</b></div>
       <div><small>เป้าหมายยอด</small><b>ตัวอย่าง 100,000 บาท</b></div>
     </div>
   </div>
