@@ -1181,7 +1181,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     if(!c.in){ want=c.ret?260:520; }                                           /* กำลังขับเข้ามาจากซ้ายจอ */
     else{
       c.retime-=dt;
-      if(c.retime<=0){ c.retime=rnd(2,5); c.base=rnd(-90,140); }       /* ความเร็วเทียบกับจอ ติดลบ = ค่อยๆ ถอยหลัง */
+      if(c.retime<=0){ c.retime=rnd(2,5); c.base=rnd(-90,140); c.aggr=Math.random()<.45; }   /* aggr = คันนี้ซิ่งไล่ชนคันหน้า */       /* ความเร็วเทียบกับจอ ติดลบ = ค่อยๆ ถอยหลัง */
       want=c.base;
       if(c.state==='pass') want=Math.min(Math.max(c.base,0)+90,220);
       else if(c.by) want=Math.min(want,-70);                           /* คันที่ถูกแซงค่อยๆ ถอยหลัง */
@@ -1195,14 +1195,27 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
      }
      if(c.parkT>0){ c.parkT-=dt; want=0; c.speed*=.9; }
      if(c.in&&(apT>0||redT>0)&&!c.by&&c.state==='cruise'&&c.qx!==undefined){ want=Math.max(-150,Math.min(240,(c.qx-c.x)*2)); c.r=c.qr; }   /* ใกล้ไฟแดง: ขยับไปต่อแถวจอดชิดเส้น */
-     if(ld){ var gap=ld.x-c.x-SW; if(gap<150) want=Math.min(want,ld.speed+(gap-GX-8)*1.6); }
+     var chase=c.in&&c.aggr&&c.state==='cruise'&&!c.by&&!dogO&&!(c.parkT>0)&&!(redT>0)&&!(apT>0)&&c.qx===undefined;
+     if(chase){                                                       /* ไล่ตามคันหน้าที่อยู่ใกล้ที่สุด แล้วชนจริง */
+       var tg=null; cars.forEach(function(o){ if(o!==c&&!o.wait&&!o.fly&&!o.dog&&o.in&&o.x>c.x-SW*.5&&o.x-c.x<900&&(!tg||o.x<tg.x)) tg=o; });
+       if(tg){
+         var tr=Math.round(tg.y/ROWH); if(tr>=MINR&&tr<NP&&!dogBad(c,tr)) c.r=tr; want=Math.max(want,130);
+         if(c.x<tg.x+SW&&tg.x<c.x+SW&&Math.abs(tg.y-c.y)<=ROWH*1.5&&!(c.bt>0)&&!(tg.bt>0)&&Math.abs(c.speed-tg.speed)>15){      /* ชน! */
+           var fr=c.x<=tg.x?c:tg, bk=fr===c?tg:c;
+           c.bt=rnd(9,16); tg.bt=4; boomAt(Math.max(c.x,tg.x),tg.y+CH/2); wobble(c.el); wobble(tg.el); honk(c); honk(tg);
+           bk.speed=Math.max(bk.speed,0)+260; fr.speed=-170; c.aggr=false; c.retime=rnd(2,4);
+         }
+       }
+     }
+     if(ld&&!chase){ var gap=ld.x-c.x-SW; if(gap<150) want=Math.min(want,ld.speed+(gap-GX-8)*1.6); }
+     if(c.bt>0) c.bt-=dt;
 
-    if(!dogO && c.in && c.state==='cruise' && !c.by && ld && ld.in && ld.state==='cruise' && !ld.by &&
+    if(!dogO && c.in && !c.aggr && c.state==='cruise' && !c.by && ld && ld.in && ld.state==='cruise' && !ld.by &&
        ld.x-c.x-SW<300 && ld.speed<c.base-10){
       var pl=planPass(c,ld,xm);
       if(pl){ c.state='pass'; c.pass=ld; ld.by=c; c.pt=0; c.r=pl.a; ld.r=pl.b; }
     }
-    if(c.in && c.state==='cruise' && !c.by && !(c.parkT>0) && !(redT>0) && !(apT>0)){                        /* เดินเล่นสลับ path (ไม่ซ้ำ path กัน) */
+    if(c.in && !chase && c.state==='cruise' && !c.by && !(c.parkT>0) && !(redT>0) && !(apT>0)){                        /* เดินเล่นสลับ path (ไม่ซ้ำ path กัน) */
       c.wt-=dt;
                 /* path ซ้ำกับคันอื่นหลังแซง -> รีบย้ายไป path ที่ว่าง */
       if(c.wt<=0){
