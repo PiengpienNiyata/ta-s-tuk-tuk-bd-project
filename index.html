@@ -353,6 +353,8 @@ main{flex:1;display:flex;flex-direction:column}
 .qrdl:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #14161a}
 .chk{display:flex!important;align-items:center;gap:8px;margin:12px 0 4px!important;font-weight:600;color:#14161a!important;cursor:pointer}
 .chk input{width:20px;height:20px;accent-color:var(--pink,#ff4fb8)}
+.pnotice{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);padding:18px 20px;width:min(380px,90vw);text-align:center;display:flex;flex-direction:column;gap:10px}
+.pnotice b{font-size:1.1em}.pnotice div{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;opacity:0;transition:.3s;z-index:50;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -1768,6 +1770,14 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     if(f){ try{var dt=new DataTransfer(); dt.items.add(f); slip.files=dt.files;}catch(x){} setSlip(f); }
   });
   var tt;
+  function planeNotice(){
+    var o=document.getElementById('pnotice'); if(o) o.remove();
+    var d=document.createElement('div'); d.id='pnotice'; d.className='pnotice'; d.setAttribute('role','alert');
+    d.innerHTML='<b>✈️ ยังไม่ได้ตั้งข้อความบนป้ายเครื่องบิน</b><span>ถ้ายอดโดเนทติดอันดับ 1–3 ข้อความของคุณจะขึ้นบนป้ายเครื่องบิน ตั้งไว้ตอนนี้เลยไหม?</span><div><button type="button" class="abtn" id="pn-go">ไปตั้งข้อความ</button><button type="button" class="abtn" id="pn-x" style="opacity:.7">ไว้ทีหลัง</button></div>';
+    document.body.appendChild(d);
+    d.querySelector('#pn-go').addEventListener('click',function(){ d.remove(); go('profile'); setTimeout(function(){ var m=document.getElementById('p-msg'); if(m){ m.focus(); } },400); });
+    d.querySelector('#pn-x').addEventListener('click',function(){ d.remove(); });
+  }
   function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},3200);}
   /* ย่อรูปสลิปก่อนส่ง (ด้านยาวสุด 1100px, JPEG) เพื่อให้ส่งเร็วและเก็บลง Drive ได้ */
   function readSlip(f){
@@ -1803,6 +1813,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
       if(!r||r.ok===false){ err.textContent=(r&&r.error)||'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง'; return; }
       toast('ส่งข้อมูลการโดเนทแล้ว ยอดจะขึ้นหลัง Admin อนุมัติสลิป');
       fm.reset(); setSlip(null); updReward();
+      if(AU.noPlaneMsg()){ setTimeout(function(){ planeNotice(); },700); }
       setTimeout(function(){go('home')},900);
     });
   });
@@ -1847,7 +1858,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     }
     $$('[data-at]').forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); tab(a.dataset.at); }); });
     $('#btn-forgot').addEventListener('click',function(){ $('#f-login').classList.remove('on'); $('#f-admsg').classList.add('on'); $('#m-who').value=$('#l-user').value; });
-    var rx={test:function(u){ return u.length>=1&&u.length<=30&&!/[\u0000-\u001f\u007f]/.test(u); }}, telrx=/^[0-9+\-\s]{8,20}$/;
+    var rx={test:function(u){ return u.length>=1&&u.length<=30&&!/[\u0000-\u001f\u007f]/.test(u); }}, telrx=/^(\.|0[0-9\-\s]{7,19})$/;
     var nextGo='home';
     function openAuth(n){ nextGo=n||'home'; document.body.classList.add('showauth'); tab('login'); }
     function closeAuth(){ document.body.classList.remove('showauth'); nextGo='home'; }
@@ -1867,7 +1878,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
       if(p!==p2) return err('s-err','Password ทั้งสองช่องไม่ตรงกัน');
       if(!n) return err('s-err','กรุณากรอกชื่อ-นามสกุล');
       if(!a) return err('s-err','กรุณากรอกที่อยู่จัดส่ง');
-      if(!telrx.test(t)) return err('s-err','เบอร์โทรไม่ถูกต้อง');
+      if(!telrx.test(t)) return err('s-err','เบอร์โทรต้องขึ้นต้นด้วย 0 (หรือใส่ . เพียงตัวเดียว)');
       if(!s) return err('s-err','กรุณากรอกแอคเคาท์ที่ติดต่อได้อย่างน้อย 1 ช่องทาง');
       err('s-err'); busy(f,true);
       B('signup',{username:u,password:p,name:n,addr:a,tel:t,social:s}).then(function(r){ busy(f,false); if(!r.ok) return err('s-err',r.error); f.reset(); entered(r); });
@@ -1902,7 +1913,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
       var n=$('#p-name').value.trim(), a=$('#p-addr').value.trim(), t=$('#p-tel').value.trim(), s=$('#p-soc').value.trim(), m=$('#p-msg').value.replace(/\s+/g,' ').trim().slice(0,MAXMSG), p=$('#p-pass').value, p2=$('#p-pass2').value;
       if(!n) return err('p-err','กรุณากรอกชื่อ-นามสกุล');
       if(!a) return err('p-err','กรุณากรอกที่อยู่จัดส่ง');
-      if(!telrx.test(t)) return err('p-err','เบอร์โทรไม่ถูกต้อง');
+      if(!telrx.test(t)) return err('p-err','เบอร์โทรต้องขึ้นต้นด้วย 0 (หรือใส่ . เพียงตัวเดียว)');
       if(!s) return err('p-err','กรุณากรอกแอคเคาท์ที่ติดต่อได้');
       if(p&&p.length<6) return err('p-err','รหัสผ่านใหม่ต้องมีอย่างน้อย 6 ตัว');
       if(p!==p2) return err('p-err','รหัสผ่านใหม่ทั้งสองช่องไม่ตรงกัน');
@@ -2104,7 +2115,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
           return B('me').then(function(r){ if(r&&r.ok){ me=r.user; applyRole(); prefill(); } else { tok=null; try{ localStorage.removeItem('tm_tok'); }catch(e){} applyRole(); } });
         });
       },
-      isAdmin:function(){ return !!me&&me.role==='admin'; }, logged:function(){ return !!me; }, open:openAuth,
+      noPlaneMsg:function(){ return !!me&&me.role!=='admin'&&!String(me.planeMsg||'').trim(); }, isAdmin:function(){ return !!me&&me.role==='admin'; }, logged:function(){ return !!me; }, open:openAuth,
       enter:function(v){ if(v==='profile') fillProfile(); else if(v==='myhist') fillMy(); else if(v==='admin') fillAdmin(); },
       record:function(a,o){ return B('addDonation',{amount:a,noGift:!!o.noGift,slipData:o.slipData}); },
       call:function(a,d){ return B(a,d,a==='summary'||a==='adminEvent'); },
