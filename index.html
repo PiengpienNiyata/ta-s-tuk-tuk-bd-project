@@ -967,6 +967,10 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
   var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   var fmt=function(n){return Math.round(n).toLocaleString('th-TH')};
   var STEP=1500, TSK=['tuk.png'], TUKM=1, CFG={carSize:1,bgSpeed:1,roadSpeed:1,dogSize:1,truckSize:1,planeSize:1,bomberSize:1,quoteSize:1,lightSize:1};   /* TSK = สกินที่ใช้ได้, TUKM = ตัวคูณขนาดรถ (Admin ตั้ง) */
+  var CFGS={d:null,m:null};
+  function isMob(){ return window.innerWidth<700||window.innerHeight<500; }   /* มือถือ (เหมือนเกณฑ์ที่ใช้ปรับขนาดอื่นๆ) */
+  function useCfg(){ var c=isMob()?(CFGS.m||CFGS.d):CFGS.d; if(c) applyCfg(c); }
+  window.addEventListener('resize',function(){ useCfg(); });
   function applyCfg(c){
     for(var k in CFG){ if(c[k]!==undefined&&isFinite(+c[k])) CFG[k]=+c[k]; }
     TUKM=CFG.carSize;
@@ -1713,7 +1717,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
       if(!r||!r.ok) return;
       lastSum=r; applySync(r);
       if(r.skins&&r.skins.length&&r.skins.join('|')!==TSK.join('|')){ TSK=r.skins; reskin(); }
-      if(r.cfg) applyCfg(r.cfg);
+      if(r.cfg){ CFGS.d=r.cfg; CFGS.m=r.cfgM||r.cfg; useCfg(); }
       if(r.cars!==carsN){ carsN=r.cars; render(shown); }
       var ce=$('#carEdit'); if(ce&&document.activeElement!==ce) ce.value=r.cars;
       if(r.total!==srvTotal){ srvTotal=r.total; total=r.total; setTotal(total); }
@@ -1989,20 +1993,26 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
         box.innerHTML=''; if(!r.ok){ $('#cfg-sum').textContent=r.error; return; }
         $('#cfg-sum').textContent='ตั้งความเร็ว/ขนาดของฉาก และสกินตุ๊กๆ · รถแต่ละคันจะสุ่มสกินจากที่เปิดใช้งาน';
         /* ปรับค่าฉาก: ความเร็ว + ขนาดทุก action */
-        box.appendChild(el('p','note','ปรับความเร็วและขนาด (100% = ค่าปกติ) · มีผลกับทุกคนภายใน ~10 วินาที'));
+        box.appendChild(el('p','note','ปรับความเร็วและขนาด (100% = ค่าปกติ) · แยกค่าสำหรับคอมและมือถือ · มีผลกับทุกคนภายใน ~10 วินาที'));
+        var dev='d', dtabs=el('div','qadd'); dtabs.style.gap='8px';
+        var bD=el('button','abtn','🖥 คอม'), bM=el('button','abtn','📱 มือถือ'); bD.type='button'; bM.type='button'; dtabs.appendChild(bD); dtabs.appendChild(bM); box.appendChild(dtabs);
+        function paintTabs(){ bD.style.opacity=dev==='d'?'1':'.45'; bM.style.opacity=dev==='m'?'1':'.45'; }
+        bD.addEventListener('click',function(){ dev='d'; loadVals(); }); bM.addEventListener('click',function(){ dev='m'; loadVals(); });
         var DEFS=[['bgSpeed','ความเร็วพื้นหลัง',0,300],['roadSpeed','ความเร็วถนน',0,300],['carSize','ขนาดรถตุ๊กๆ',50,130],['dogSize','ขนาดหมา',50,200],['truckSize','ขนาดรถบรรทุก',50,150],['planeSize','ขนาดเครื่องบินป้ายชื่อ',50,150],['bomberSize','ขนาดเครื่องบินทิ้งระเบิด/ระเบิด',50,250],['quoteSize','ขนาดกล่องคำพูดรถ',70,200],['lightSize','ขนาดป้ายไฟแดง',70,180]];
         var cf=el('form',''), ins={};
         DEFS.forEach(function(d){
           var rw=el('div','qrow'); rw.style.alignItems='center'; rw.style.gap='8px';
           var nmE=el('span','',d[1]); nmE.style.cssText='flex:0 0 190px;font-weight:700';
-          var rg=document.createElement('input'); rg.type='range'; rg.min=d[2]; rg.max=d[3]; rg.step=5; rg.value=Math.round(((r.cfg||{})[d[0]]||1)*100); rg.setAttribute('aria-label',d[1]); rg.style.flex='1 1 120px';
+          var rg=document.createElement('input'); rg.type='range'; rg.min=d[2]; rg.max=d[3]; rg.step=5; rg.value=100; rg.setAttribute('aria-label',d[1]); rg.style.flex='1 1 120px';
           var lb=el('b','',rg.value+'%'); lb.style.cssText='flex:0 0 52px;text-align:right'; rg.addEventListener('input',function(){ lb.textContent=rg.value+'%'; });
           ins[d[0]]=rg; rw.appendChild(nmE); rw.appendChild(rg); rw.appendChild(lb); cf.appendChild(rw);
         });
-        var bw=el('div','qadd'), sv=el('button','abtn','บันทึกทั้งหมด'); sv.type='submit'; var rs=el('button','abtn','รีเซ็ตทั้งหมด 100%'); rs.type='button'; bw.appendChild(sv); bw.appendChild(rs); cf.appendChild(bw); box.appendChild(cf);
-        function saveCfg(vals){ B('adminCfg',{values:vals}).then(function(x){ if(x.ok){ toast('บันทึกแล้ว'); loadSummary(); } else toast(x.error); }); }
+        var bw=el('div','qadd'), sv=el('button','abtn','บันทึกทั้งหมด (อุปกรณ์ที่เลือก)'); sv.type='submit'; var rs=el('button','abtn','รีเซ็ต 100%'); rs.type='button'; bw.appendChild(sv); bw.appendChild(rs); cf.appendChild(bw); box.appendChild(cf);
+        function loadVals(){ var c=(dev==='m'?r.cfgM:r.cfg)||{}; for(var k in ins){ ins[k].value=Math.round((c[k]||1)*100); ins[k].dispatchEvent(new Event('input')); } paintTabs(); }
+        loadVals();
+        function saveCfg(vals){ B('adminCfg',{dev:dev,values:vals}).then(function(x){ if(x.ok){ toast('บันทึกค่า'+(dev==='m'?'มือถือ':'คอม')+'แล้ว'); if(dev==='m') r.cfgM=x.cfg; else r.cfg=x.cfg; loadSummary(); } else toast(x.error); }); }
         cf.addEventListener('submit',function(e){ e.preventDefault(); var v={}; for(var k in ins) v[k]=ins[k].value/100; saveCfg(v); });
-        rs.addEventListener('click',function(){ var v={}; for(var k in ins){ ins[k].value=100; ins[k].dispatchEvent(new Event('input')); v[k]=1; } saveCfg(v); });
+        rs.addEventListener('click',function(){ if(!confirm('รีเซ็ตค่า'+(dev==='m'?'มือถือ':'คอม')+'ทั้งหมดเป็น 100%?')) return; var v={}; for(var k in ins){ ins[k].value=100; ins[k].dispatchEvent(new Event('input')); v[k]=1; } saveCfg(v); });
         /* เพิ่มสกิน */
         box.appendChild(el('p','note','เพิ่มสกินใหม่ (รูปพื้นหลังโปร่งใส PNG ใส่ได้ · ควรเป็นรถหันหน้าไปทางเดียวกับรูปเดิม)'));
         var af=el('form','qadd'), nm=document.createElement('input'); nm.className='fld'; nm.type='text'; nm.maxLength=40; nm.placeholder='ชื่อสกิน'; nm.setAttribute('aria-label','ชื่อสกิน');
