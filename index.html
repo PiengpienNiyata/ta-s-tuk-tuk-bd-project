@@ -2,6 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ท้ายแว๊นหมวย – ยอดโดเนทเรียลไทม์</title>
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
@@ -52,10 +53,14 @@ html body .madd input{flex:1 1 90px;min-width:0;border:3px solid var(--ink);bord
 @font-face{font-family:'AngThong';src:local('Ang Thong BT'),local('AngThongBT'),local('Ang Thong Bt'),url(fonts/AngThong.woff2),url(fonts/AngThong.ttf),url(fonts/AngThong.otf);unicode-range:U+0020-007E;font-display:swap}
 .gb h3,.gbody h3{font-family:'AngThong','Times New Roman',Times,serif!important;font-weight:400!important}
 /* ---------- สมาชิก: หน้า Log in / Sign in, เมนูผู้ใช้, หน้าโปรไฟล์ / ประวัติ / Admin ---------- */
-.auth{position:fixed;inset:0;z-index:2147483200;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 14px 40px;
+.auth{position:fixed;inset:0;z-index:2147483200;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 14px 40px;
  background:repeating-conic-gradient(from 0deg at 50% 38%,#ffe27a 0 8deg,#ffd84d 8deg 16deg)}
 .auth::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.5) 1.6px,transparent 2px) 0 0/16px 16px;opacity:.5}
+body.showauth .auth{display:flex}
 body.authed .auth{display:none}
+.loginbtn{flex:none;height:38px;padding:0 14px;border:3px solid var(--ink);border-radius:10px;background:var(--cyan);box-shadow:3px 3px 0 var(--ink);cursor:pointer;font:800 .9rem 'Site','Kanit',sans-serif;color:var(--ink)}
+body.authed .loginbtn{display:none}
+.aclose{position:absolute;right:10px;top:8px;border:3px solid var(--ink);border-radius:10px;background:#fff;box-shadow:2px 2px 0 var(--ink);padding:2px 10px;font:800 .85rem 'Site','Kanit',sans-serif;cursor:pointer;z-index:2}
 .acard{position:relative;width:min(440px,100%);margin:auto;background:#fff;border:6px solid var(--red);border-radius:22px;box-shadow:0 0 0 8px var(--orange),8px 12px 0 8px rgba(20,22,26,.25);padding:16px 22px 22px}
 .alogo{display:block;width:min(260px,70%);height:auto;margin:-6px auto 6px}
 .atabs{display:flex;gap:8px;margin:6px 0 14px}
@@ -167,6 +172,7 @@ button.loading{pointer-events:none;opacity:.7}
   <button class="tab" data-go="donate">ช่องทาง Donate</button>
   <button class="tab" data-go="history">ประวัติการโดเนท</button><button class="tab tabadmin" data-go="admin" aria-label="ตั้งค่า Admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg>ตั้งค่า</button></div>
   <div class="total"><span class="live"><i></i>Real time</span><small>ยอด</small><b id="total">0</b><span>บ.</span></div>
+  <button class="loginbtn" id="loginbtn" type="button">Log in</button>
   <button class="ubtn" id="ubtn" aria-label="บัญชีของฉัน"><svg viewBox="0 0 24 24" fill="none" stroke="#14161a" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="8" r="4.2" fill="#fff"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></button>
   <div class="umenu" id="umenu"><div class="uhi" id="uhi"></div><button data-go="profile">โปรไฟล์ของฉัน</button><button data-go="myhist">ประวัติการโดเนทของฉัน</button><button class="uout" id="u-out">ออกจากระบบ</button></div>
   <button class="burger" id="burger" aria-label="เมนู" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -902,6 +908,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
 <!-- ===== ระบบสมาชิก (โหมดทดลอง: เก็บข้อมูลในเบราว์เซอร์ผ่าน localStorage) ===== -->
 <div id="auth" class="auth" role="dialog" aria-modal="true" aria-label="เข้าสู่ระบบ">
   <div class="acard">
+    <button type="button" class="aclose" id="aclose">✕ ดูเว็บก่อน</button>
     <img class="alogo" src="logo.png" alt="ท้ายแว๊นหมวย">
     <div class="atabs" id="atabs"><button type="button" data-at="login" class="on">Log in</button><button type="button" data-at="signup">Sign in</button></div>
 
@@ -974,7 +981,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
   function show(name){
     if(views.indexOf(name)<0) name='home';
     var A=(typeof AU!=='undefined')?AU:null;
-    if(A&&(name==='profile'||name==='myhist')&&!A.logged()) name='home';
+    if(A&&(name==='profile'||name==='myhist'||name==='donate')&&!A.logged()){ A.open(name); name='home'; try{ if(location.hash!=='#home') history.replaceState(null,'','#home'); }catch(e){} }
     if(A&&name==='admin'&&!A.isAdmin()) name='home';
     if(A&&A.enter) A.enter(name);
     views.forEach(function(v){$('#v-'+v).classList.toggle('on',v===name)});
@@ -1572,7 +1579,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     if(lastIdx===null) return;
     var k=Math.floor(srvNow()/RED_MS);
     if(redLast===null){ redLast=k; return; }
-    if(k>redLast){ redLast=k; if(!redSkip(k)&&!redBusy()&&redT<=0&&apT<=0) startRed(); }
+    if(k>redLast){ redLast=k; if(srvNow()-k*RED_MS>8000) return; if(!redSkip(k)&&!redBusy()&&redT<=0&&apT<=0) startRed(); }
   }
   function redLeft(){ var k=Math.floor(srvNow()/RED_MS); return {s:(RED_MS-(srvNow()%RED_MS))/1000, skip:redSkip(k+1)}; }
   /* ---- เครื่องบินทิ้งระเบิด ---- */
@@ -1631,7 +1638,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     var k=Math.floor(srvNow()/PL_MS);
     if(plLast===null){ plLast=k; return; }
     if(k>plLast){
-      plLast=k;
+      plLast=k; if(srvNow()-k*PL_MS>8000) return;
       var rk=[1,2,3].filter(function(r){ return PLANE[r-1]&&PLANE[r-1].n; });
       if(rk.length&&!redBusy()&&redT<=0&&apT<=0&&$('#v-home').classList.contains('on')) flyPlane(rk[(k*7919)%rk.length]);
     }
@@ -1639,12 +1646,13 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
   setInterval(function(){
     if(lastIdx===null) return;
     var idx=Math.floor(srvNow()/900000);
-    if(idx>lastIdx){ lastIdx=idx; fireEv('S'+idx,schedType(idx)); }
+    if(idx>lastIdx){ lastIdx=idx; if(srvNow()-idx*900000<=8000) fireEv('S'+idx,schedType(idx)); else seenEv['S'+idx]=1; }   /* ไม่แสดงย้อนหลัง */
   },1000);
   function applySync(r){
     srvOff=r.now-Date.now();
-    if(lastIdx===null) lastIdx=Math.floor(srvNow()/900000);
-    (r.events||[]).forEach(function(e){ if(seenEv[e.id]) return; if(srvNow()-e.t<=45000) fireEv(e.id,e.type); else seenEv[e.id]=1; });
+    var first=(lastIdx===null);
+    if(first) lastIdx=Math.floor(srvNow()/900000);
+    (r.events||[]).forEach(function(e){ if(seenEv[e.id]) return; if(!first&&srvNow()-e.t<=20000) fireEv(e.id,e.type); else seenEv[e.id]=1; });   /* เปิดเว็บใหม่/ช้าเกิน = ข้าม ไม่แสดงย้อนหลัง (ดูซ้ำได้ที่ Replay) */
     HL=r.highlights||[]; renderHL();
   }
   /* ---- Replay: เหตุการณ์เด่นที่ Admin ติ๊กไว้ ---- */
@@ -1717,7 +1725,17 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
       var seen={}, nm=[]; (r.recent||[]).forEach(function(h){ if(!seen[h.name]){ seen[h.name]=1; nm.push(h.name); } }); var sig=nm.join('|'); if(sig!==window._ledSig){ window._ledSig=sig; ledBuild(nm); }
     });
   }
-  setInterval(function(){ if(!document.hidden&&AU.logged()) loadSummary(); },10000);
+  setInterval(function(){ if(!document.hidden) loadSummary(); },10000);
+
+  /* กลับมาที่แท็บเว็บ/เข้าใหม่ → รีเฟรชให้ข้อมูลและฉากตรงกับเซิร์ฟเวอร์ (ยกเว้นหน้ากรอกข้อมูล เช่น โดเนท/โปรไฟล์/Admin กันข้อมูลหาย) */
+  var hiddenAt=0;
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){ hiddenAt=Date.now(); return; }
+    if(!hiddenAt) return; hiddenAt=0;
+    var cur=location.hash.replace('#','')||'home';
+    if(['home','details','giveaway','history'].indexOf(cur)>=0) location.reload();
+  });
+  window.addEventListener('pageshow',function(e){ if(e.persisted) location.reload(); });
 
   /* ---------- Donate form ---------- */
   var amt=$('#f-amt'), reward=$('#reward'), slip=$('#f-slip'), prev=$('#prev'), dropTxt=$('#dropTxt'), err=$('#err');
@@ -1826,7 +1844,12 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     $$('[data-at]').forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); tab(a.dataset.at); }); });
     $('#btn-forgot').addEventListener('click',function(){ $('#f-login').classList.remove('on'); $('#f-admsg').classList.add('on'); $('#m-who').value=$('#l-user').value; });
     var rx={test:function(u){ return u.length>=1&&u.length<=30&&!/[\u0000-\u001f\u007f]/.test(u); }}, telrx=/^[0-9+\-\s]{8,20}$/;
-    function entered(r){ setSess(r.token,r.user); prefill(); tab('login'); try{ location.hash='home'; }catch(e){} show('home'); window.dispatchEvent(new Event('resize')); }
+    var nextGo='home';
+    function openAuth(n){ nextGo=n||'home'; document.body.classList.add('showauth'); tab('login'); }
+    function closeAuth(){ document.body.classList.remove('showauth'); nextGo='home'; }
+    $('#loginbtn').addEventListener('click',function(){ openAuth('home'); });
+    $('#aclose').addEventListener('click',closeAuth);
+    function entered(r){ var g=nextGo||'home'; setSess(r.token,r.user); document.body.classList.remove('showauth'); nextGo='home'; prefill(); tab('login'); try{ location.hash=g; }catch(e){} show(g); window.dispatchEvent(new Event('resize')); }
     function prefill(){ try{ var c=$('#b-contact'); if(c&&!c.value&&me&&me.social) c.value=me.social; }catch(e){} }
     $('#s-user').addEventListener('blur',function(){
       var u=this.value.normalize('NFC').trim().toLowerCase(); if(!rx.test(u)) return;
@@ -2071,7 +2094,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
           return B('me').then(function(r){ if(r&&r.ok){ me=r.user; applyRole(); prefill(); } else { tok=null; try{ localStorage.removeItem('tm_tok'); }catch(e){} applyRole(); } });
         });
       },
-      isAdmin:function(){ return !!me&&me.role==='admin'; }, logged:function(){ return !!me; },
+      isAdmin:function(){ return !!me&&me.role==='admin'; }, logged:function(){ return !!me; }, open:openAuth,
       enter:function(v){ if(v==='profile') fillProfile(); else if(v==='myhist') fillMy(); else if(v==='admin') fillAdmin(); },
       record:function(a,o){ return B('addDonation',{amount:a,noGift:!!o.noGift,slipData:o.slipData}); },
       call:function(a,d){ return B(a,d,a==='summary'||a==='adminEvent'); },
