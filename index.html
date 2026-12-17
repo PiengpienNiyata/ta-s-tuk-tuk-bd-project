@@ -1793,9 +1793,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     var left=PM.end-(Date.now()+pmOff);
     var show=PM.on&&(PM.dog+PM.truck)>0&&left>0&&AU.logged()&&$('#v-home').classList.contains('on');
     el.hidden=!show; document.body.classList.toggle('promoOn',show);
-    var hl=document.querySelector('.headline'), want='';
-    if(show&&isMob()) want=(el.offsetTop+el.offsetHeight+6)+'px';        /* มือถือ: กล่องอยู่ตรงที่จำนวนตุ๊กๆ แล้วดันจำนวนตุ๊กๆ ลงมาข้างล่าง */
-    if(hl&&hl.style.top!==want){ hl.style.top=want; try{ window.dispatchEvent(new Event('resize')); }catch(e){} }
+    pmPlace();
     if(!show) return;
     var s=Math.floor(left/1000), p=function(n){return (n<10?'0':'')+n;};
     $('#pm-t').textContent='สิทธิ์หมดใน '+p(Math.floor(s/3600))+':'+p(Math.floor(s/60)%60)+':'+p(s%60);
@@ -1803,6 +1801,13 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     bd.textContent='เรียกคุกกี้ (เหลือ '+PM.dog+')'; bd.style.display=PM.dog>0?'':'none'; bd.disabled=pmBusy;
     bt.textContent='เรียกรถบรรทุก (เหลือ '+PM.truck+')'; bt.style.display=PM.truck>0?'':'none'; bt.disabled=pmBusy;
   }
+  function pmPlace(){   /* มือถือแนวตั้ง: ไปอยู่ในพื้นหลังเหลืองใต้ถนน เหนือ Top Donate · จอใหญ่/แนวนอน: อยู่กลางบนของฉาก */
+    var el=document.getElementById('promo'), hv=document.getElementById('v-home'), lb=document.querySelector('.lbhome'), hero=document.querySelector('.hero');
+    if(!el||!hv||!lb||!hero) return;
+    if(isNarrow()){ if(el.parentNode!==hv||el.nextSibling!==lb){ hv.insertBefore(el,lb); } el.classList.add('inflow'); }
+    else { if(el.parentNode!==hero){ hero.appendChild(el); } el.classList.remove('inflow'); }
+  }
+  window.addEventListener('resize',function(){ try{ pmPlace(); }catch(e){} });
   function pmSet(r){ if(!r||!r.ok) return; PM.on=!!r.eligible; PM.dog=r.dog||0; PM.truck=r.truck||0; PM.end=r.endsAt||0; if(r.now) pmOff=r.now-Date.now(); pmDraw(); }
   function pmLoad(){ if(!AU.logged()){ PM.on=false; pmDraw(); return; } AU.call('promoStatus',{}).then(pmSet,function(){}); }
   function pmCall(type){
@@ -2177,12 +2182,12 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
 /* กล่องสิทธิ์พิเศษอยู่กลางจอ (ตรงที่จำนวนตุ๊กๆ อยู่บนมือถือ) แล้วเขยิบ "ขณะนี้ มีตุ๊กๆ N คัน" ไปด้านข้าง */
 .promo{width:max-content;max-width:min(320px,46%)}
 .promo .abtn{padding:6px 10px;font-size:.85rem;width:auto!important;flex:1 1 auto;margin:0;white-space:nowrap}
-@media (max-width:699px),(max-height:499px){
-  .promo{top:46px;left:8px;right:8px;transform:none;width:auto;max-width:none;padding:6px 10px;font-size:.8rem;gap:4px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}
-  .promo>div{flex:1 1 100%}
-  .promo .abtn{padding:4px 8px;font-size:.76rem}
-  .promo b{font-size:.85rem}
-  body.promoOn .headline{z-index:8;pointer-events:none}
+.promo.inflow{position:static;transform:none;left:auto;top:auto;width:auto;max-width:none;margin:10px 14px 0;flex:none;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.promo.inflow>div{flex:1 1 100%}
+.promo.inflow .abtn{flex:1 1 auto}
+@media (max-width:699px) and (orientation:landscape),(max-height:499px){
+  .promo:not(.inflow){top:46px;left:8px;right:8px;transform:none;width:auto;max-width:none;padding:6px 10px;font-size:.8rem;gap:4px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .promo:not(.inflow)>div{flex:1 1 100%}
 }
 </style>
 </body>
