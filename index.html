@@ -353,6 +353,8 @@ main{flex:1;display:flex;flex-direction:column}
 .qrdl:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #14161a}
 .chk{display:flex!important;align-items:center;gap:8px;margin:12px 0 4px!important;font-weight:600;color:#14161a!important;cursor:pointer}
 .chk input{width:20px;height:20px;accent-color:var(--pink,#ff4fb8)}
+.promo{position:fixed;left:12px;bottom:12px;z-index:45;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:10px 12px;display:flex;flex-direction:column;gap:6px;max-width:min(300px,86vw);font-size:.9rem}
+.promo[hidden]{display:none}.promo div{display:flex;gap:6px;flex-wrap:wrap}.promo .pmt{font-variant-numeric:tabular-nums;font-weight:700;color:#d6201f}.promo .abtn:disabled{opacity:.4}
 .pnotice{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);padding:18px 20px;width:min(380px,90vw);text-align:center;display:flex;flex-direction:column;gap:10px}
 .pnotice b{font-size:1.1em}.pnotice div{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;opacity:0;transition:.3s;z-index:50;max-width:90vw;text-align:center}
@@ -903,6 +905,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
 .page{margin:12px auto}
 }
 </style>
+<div class="promo" id="promo" hidden><b>🎁 สิทธิ์พิเศษวันนี้</b><span id="pm-t" class="pmt"></span><div><button type="button" class="abtn" id="pm-dog"></button><button type="button" class="abtn" id="pm-truck"></button></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <div id="wait" class="wait" role="status" aria-live="polite" aria-hidden="true"><div class="lcard"><img src="favicon.png" alt=""><b>กำลังโหลด…</b><small>รอสักครู่นะ</small></div></div>
@@ -1783,6 +1786,34 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     if(f){ try{var dt=new DataTransfer(); dt.items.add(f); slip.files=dt.files;}catch(x){} setSlip(f); }
   });
   var tt;
+  /* ---------- สิทธิ์พิเศษ: โดเนท >= 67 บาทในวันที่กำหนด -> ปุ่มเรียกคุกกี้ x5 + รถบรรทุก x1 ---------- */
+  var PM={on:false,dog:0,truck:0,end:0}, pmOff=0, pmBusy=false;
+  function pmDraw(){
+    var el=document.getElementById('promo'); if(!el) return;
+    var adm=AU.isAdmin(), left=PM.end-(Date.now()+pmOff);
+    var show=adm ? (AU.logged()&&$('#v-home').classList.contains('on')) : (PM.on&&(PM.dog+PM.truck)>0&&left>0&&AU.logged()&&$('#v-home').classList.contains('on'));
+    el.hidden=!show; if(!show) return;
+    var s=Math.floor(left/1000), p=function(n){return (n<10?'0':'')+n;};
+    $('#pm-t').textContent=adm?'แอดมิน: กดได้ไม่จำกัด':'สิทธิ์หมดใน '+p(Math.floor(s/3600))+':'+p(Math.floor(s/60)%60)+':'+p(s%60);
+    var bd=$('#pm-dog'), bt=$('#pm-truck');
+    if(adm){ bd.textContent='🐱 เรียกคุกกี้'; bt.textContent='🚚 เรียกรถบรรทุก'; bd.style.display=bt.style.display=''; bd.disabled=bt.disabled=false; return; }
+    bd.textContent='🐱 เรียกคุกกี้ (เหลือ '+PM.dog+')'; bd.style.display=PM.dog>0?'':'none'; bd.disabled=pmBusy;
+    bt.textContent='🚚 เรียกรถบรรทุก (เหลือ '+PM.truck+')'; bt.style.display=PM.truck>0?'':'none'; bt.disabled=pmBusy;
+  }
+  function pmSet(r){ if(!r||!r.ok) return; PM.on=!!r.eligible; PM.dog=r.dog||0; PM.truck=r.truck||0; PM.end=r.endsAt||0; if(r.now) pmOff=r.now-Date.now(); pmDraw(); }
+  function pmLoad(){ if(!AU.logged()||AU.isAdmin()){ PM.on=false; pmDraw(); return; } AU.call('promoStatus',{}).then(pmSet,function(){}); }
+  function pmCall(type){
+    if(AU.isAdmin()){ adminFire(type); return; }
+    if(pmBusy) return; pmBusy=true; pmDraw();
+    AU.call('promoCall',{type:type}).then(function(r){
+      pmBusy=false;
+      if(r&&r.ok){ if(r.id) seenEv[r.id]=1; runEvent(type,false); pmSet(r); }
+      else { toast((r&&r.error)||'เรียกไม่สำเร็จ'); pmLoad(); }
+    },function(){ pmBusy=false; pmDraw(); });
+  }
+  document.addEventListener('click',function(e){ var t=e.target; if(t&&t.id==='pm-dog') pmCall('dog'); else if(t&&t.id==='pm-truck') pmCall('truck'); });
+  setInterval(pmDraw,1000); setInterval(pmLoad,60000); window.addEventListener('hashchange',pmDraw);
+  window.__pmLoad=pmLoad;
   function planeNotice(){
     var o=document.getElementById('pnotice'); if(o) o.remove();
     var d=document.createElement('div'); d.id='pnotice'; d.className='pnotice'; d.setAttribute('role','alert');
@@ -1827,6 +1858,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
       toast('ส่งข้อมูลการโดเนทแล้ว ยอดจะขึ้นหลัง Admin อนุมัติสลิป');
       fm.reset(); setSlip(null); updReward();
       if(AU.noPlaneMsg()){ setTimeout(function(){ planeNotice(); },700); }
+      pmLoad();
       setTimeout(function(){go('home')},900);
     });
   });
@@ -1877,7 +1909,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     function closeAuth(){ document.body.classList.remove('showauth'); nextGo='home'; }
     $('#loginbtn').addEventListener('click',function(){ openAuth('home'); });
     $('#aclose').addEventListener('click',closeAuth);
-    function entered(r){ var g=nextGo||'home'; setSess(r.token,r.user); document.body.classList.remove('showauth'); nextGo='home'; prefill(); tab('login'); try{ location.hash=g; }catch(e){} show(g); window.dispatchEvent(new Event('resize')); }
+    function entered(r){ var g=nextGo||'home'; setSess(r.token,r.user); document.body.classList.remove('showauth'); nextGo='home'; prefill(); tab('login'); try{ location.hash=g; }catch(e){} show(g); try{ pmLoad(); }catch(e){} window.dispatchEvent(new Event('resize')); }
     function prefill(){ try{ var c=$('#b-contact'); if(c&&!c.value&&me&&me.social) c.value=me.social; }catch(e){} }
     $('#s-user').addEventListener('blur',function(){
       var u=this.value.normalize('NFC').trim().toLowerCase(); if(!rx.test(u)) return;
@@ -2131,11 +2163,11 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
       noPlaneMsg:function(){ return !!me&&me.role!=='admin'&&!String(me.planeMsg||'').trim(); }, isAdmin:function(){ return !!me&&me.role==='admin'; }, logged:function(){ return !!me; }, open:openAuth,
       enter:function(v){ if(v==='profile') fillProfile(); else if(v==='myhist') fillMy(); else if(v==='admin') fillAdmin(); },
       record:function(a,o){ return B('addDonation',{amount:a,noGift:!!o.noGift,slipData:o.slipData}); },
-      call:function(a,d){ return B(a,d,a==='summary'||a==='adminEvent'); },
+      call:function(a,d){ return B(a,d,a==='summary'||a==='adminEvent'||a==='promoStatus'); },
       /* ข้อความบนป้ายเครื่องบิน: ดึงตามชื่อใน leaderboard (ไม่พบ = ใช้ข้อความเดิม) */
     };
   })();
-  AU.init().then(function(){ return Promise.race([loadSummary().catch(function(){}), new Promise(function(r){ setTimeout(r,8000); })]); }).then(function(){ show(location.hash.replace('#','')||'home'); var L=document.getElementById('loader'); if(L) L.classList.add('done'); });
+  AU.init().then(function(){ pmLoad(); }).then(function(){ return Promise.race([loadSummary().catch(function(){}), new Promise(function(r){ setTimeout(r,8000); })]); }).then(function(){ show(location.hash.replace('#','')||'home'); var L=document.getElementById('loader'); if(L) L.classList.add('done'); });
 })();
 </script>
 </body>
