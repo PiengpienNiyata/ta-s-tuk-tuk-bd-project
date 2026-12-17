@@ -1790,24 +1790,22 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
   var PM={on:false,dog:0,truck:0,end:0}, pmOff=0, pmBusy=false;
   function pmDraw(){
     var el=document.getElementById('promo'); if(!el) return;
-    var adm=AU.isAdmin(), left=PM.end-(Date.now()+pmOff);
-    var show=adm ? (AU.logged()&&$('#v-home').classList.contains('on')) : (PM.on&&(PM.dog+PM.truck)>0&&left>0&&AU.logged()&&$('#v-home').classList.contains('on'));
+    var left=PM.end-(Date.now()+pmOff);
+    var show=PM.on&&(PM.dog+PM.truck)>0&&left>0&&AU.logged()&&$('#v-home').classList.contains('on');
     el.hidden=!show; document.body.classList.toggle('promoOn',show);
     var hl=document.querySelector('.headline'), want='';
     if(show&&isMob()) want=(el.offsetTop+el.offsetHeight+6)+'px';        /* มือถือ: กล่องอยู่ตรงที่จำนวนตุ๊กๆ แล้วดันจำนวนตุ๊กๆ ลงมาข้างล่าง */
     if(hl&&hl.style.top!==want){ hl.style.top=want; try{ window.dispatchEvent(new Event('resize')); }catch(e){} }
     if(!show) return;
     var s=Math.floor(left/1000), p=function(n){return (n<10?'0':'')+n;};
-    $('#pm-t').textContent=adm?'แอดมิน: กดได้ไม่จำกัด':'สิทธิ์หมดใน '+p(Math.floor(s/3600))+':'+p(Math.floor(s/60)%60)+':'+p(s%60);
+    $('#pm-t').textContent='สิทธิ์หมดใน '+p(Math.floor(s/3600))+':'+p(Math.floor(s/60)%60)+':'+p(s%60);
     var bd=$('#pm-dog'), bt=$('#pm-truck');
-    if(adm){ bd.textContent='🐱 เรียกคุกกี้'; bt.textContent='🚚 เรียกรถบรรทุก'; bd.style.display=bt.style.display=''; bd.disabled=bt.disabled=false; return; }
-    bd.textContent='🐱 เรียกคุกกี้ (เหลือ '+PM.dog+')'; bd.style.display=PM.dog>0?'':'none'; bd.disabled=pmBusy;
-    bt.textContent='🚚 เรียกรถบรรทุก (เหลือ '+PM.truck+')'; bt.style.display=PM.truck>0?'':'none'; bt.disabled=pmBusy;
+    bd.textContent='เรียกคุกกี้ (เหลือ '+PM.dog+')'; bd.style.display=PM.dog>0?'':'none'; bd.disabled=pmBusy;
+    bt.textContent='เรียกรถบรรทุก (เหลือ '+PM.truck+')'; bt.style.display=PM.truck>0?'':'none'; bt.disabled=pmBusy;
   }
   function pmSet(r){ if(!r||!r.ok) return; PM.on=!!r.eligible; PM.dog=r.dog||0; PM.truck=r.truck||0; PM.end=r.endsAt||0; if(r.now) pmOff=r.now-Date.now(); pmDraw(); }
-  function pmLoad(){ if(!AU.logged()||AU.isAdmin()){ PM.on=false; pmDraw(); return; } AU.call('promoStatus',{}).then(pmSet,function(){}); }
+  function pmLoad(){ if(!AU.logged()){ PM.on=false; pmDraw(); return; } AU.call('promoStatus',{}).then(pmSet,function(){}); }
   function pmCall(type){
-    if(AU.isAdmin()){ adminFire(type); return; }
     if(pmBusy) return; pmBusy=true; pmDraw();
     AU.call('promoCall',{type:type}).then(function(r){
       pmBusy=false;
