@@ -353,7 +353,7 @@ main{flex:1;display:flex;flex-direction:column}
 .qrdl:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #14161a}
 .chk{display:flex!important;align-items:center;gap:8px;margin:12px 0 4px!important;font-weight:600;color:#14161a!important;cursor:pointer}
 .chk input{width:20px;height:20px;accent-color:var(--pink,#ff4fb8)}
-.promo{position:fixed;left:12px;bottom:12px;z-index:45;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:10px 12px;display:flex;flex-direction:column;gap:6px;max-width:min(300px,86vw);font-size:.9rem}
+.promo{position:absolute;left:50%;top:12%;transform:translateX(-50%);z-index:7;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:10px 12px;display:flex;flex-direction:column;gap:6px;max-width:min(300px,86vw);font-size:.9rem}
 .promo[hidden]{display:none}.promo div{display:flex;gap:6px;flex-wrap:wrap}.promo .pmt{font-variant-numeric:tabular-nums;font-weight:700;color:#d6201f}.promo .abtn:disabled{opacity:.4}
 .pnotice{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);padding:18px 20px;width:min(380px,90vw);text-align:center;display:flex;flex-direction:column;gap:10px}
 .pnotice b{font-size:1.1em}.pnotice div{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
@@ -1792,7 +1792,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     var el=document.getElementById('promo'); if(!el) return;
     var adm=AU.isAdmin(), left=PM.end-(Date.now()+pmOff);
     var show=adm ? (AU.logged()&&$('#v-home').classList.contains('on')) : (PM.on&&(PM.dog+PM.truck)>0&&left>0&&AU.logged()&&$('#v-home').classList.contains('on'));
-    el.hidden=!show; if(!show) return;
+    el.hidden=!show; document.body.classList.toggle('promoOn',show); if(!show) return;
     var s=Math.floor(left/1000), p=function(n){return (n<10?'0':'')+n;};
     $('#pm-t').textContent=adm?'แอดมิน: กดได้ไม่จำกัด':'สิทธิ์หมดใน '+p(Math.floor(s/3600))+':'+p(Math.floor(s/60)%60)+':'+p(s%60);
     var bd=$('#pm-dog'), bt=$('#pm-truck');
@@ -1812,6 +1812,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
     },function(){ pmBusy=false; pmDraw(); });
   }
   document.addEventListener('click',function(e){ var t=e.target; if(t&&t.id==='pm-dog') pmCall('dog'); else if(t&&t.id==='pm-truck') pmCall('truck'); });
+  try{ var hh=document.querySelector('.hero'), pe=document.getElementById('promo'); if(hh&&pe) hh.appendChild(pe); }catch(e){}
   setInterval(pmDraw,1000); setInterval(pmLoad,60000); window.addEventListener('hashchange',pmDraw);
   window.__pmLoad=pmLoad;
   function planeNotice(){
@@ -2170,5 +2171,18 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
   AU.init().then(function(){ pmLoad(); }).then(function(){ return Promise.race([loadSummary().catch(function(){}), new Promise(function(r){ setTimeout(r,8000); })]); }).then(function(){ show(location.hash.replace('#','')||'home'); var L=document.getElementById('loader'); if(L) L.classList.add('done'); });
 })();
 </script>
+<style>
+/* กล่องสิทธิ์พิเศษอยู่กลางจอ (ตรงที่จำนวนตุ๊กๆ อยู่บนมือถือ) แล้วเขยิบ "ขณะนี้ มีตุ๊กๆ N คัน" ไปด้านข้าง */
+.promo{width:max-content;max-width:min(320px,46%)}
+.promo .abtn{padding:6px 10px;font-size:.85rem;width:auto!important;flex:1 1 auto;margin:0;white-space:nowrap}
+@media (max-width:699px),(max-height:499px){
+  .promo{top:46px;left:8px;transform:none;max-width:calc(100% - 170px);padding:6px 8px;font-size:.78rem;gap:4px}
+  .promo .abtn{padding:3px 6px;font-size:.7rem;white-space:normal}
+  .promo b{font-size:.8rem}
+  body.promoOn .headline{left:auto;right:8px;width:150px;text-align:right}
+  body.promoOn .headline h1{display:block;margin:0;font-size:1rem}
+  body.promoOn .headline .rate{margin:4px 0 0 auto}
+}
+</style>
 </body>
 </html>
