@@ -2171,7 +2171,7 @@ html body .qr img{display:block;width:100%;height:100%;object-fit:contain;image-
       noPlaneMsg:function(){ return !!me&&me.role!=='admin'&&!String(me.planeMsg||'').trim(); }, isAdmin:function(){ return !!me&&me.role==='admin'; }, logged:function(){ return !!me; }, open:openAuth,
       enter:function(v){ if(v==='profile') fillProfile(); else if(v==='myhist') fillMy(); else if(v==='admin') fillAdmin(); },
       record:function(a,o){ return B('addDonation',{amount:a,noGift:!!o.noGift,slipData:o.slipData}); },
-      call:function(a,d){ return B(a,d,a==='summary'||a==='adminEvent'||a==='promoStatus'); },
+      call:function(a,d){ return B(a,d,a==='summary'||a==='adminEvent'||a==='promoStatus'||a==='promoCall'); },
       /* ข้อความบนป้ายเครื่องบิน: ดึงตามชื่อใน leaderboard (ไม่พบ = ใช้ข้อความเดิม) */
     };
   })();
